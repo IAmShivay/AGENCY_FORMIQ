@@ -68,4 +68,4 @@ Allow: /_next/static/
 Allow: /llms.txt
 
 # Sitemap location
-Sitemap: https://formiqstudio.in/sitemap.xml
+Sitemap: https://www.formiqstudio.in/sitemap.xml

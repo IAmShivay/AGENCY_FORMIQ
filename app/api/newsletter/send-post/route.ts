@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getBlogPost } from '@/lib/blog';
+import { SEO_CONSTANTS } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
 const BREVO_API_KEY = process.env.BREVO_API_KEY;
 const BREVO_LIST_ID = parseInt(process.env.BREVO_LIST_ID || '2', 10);
 const WEBHOOK_SECRET = process.env.SUPABASE_WEBHOOK_SECRET;
-const SITE_URL = 'https://formiqstudio.in';
+const SITE_URL = SEO_CONSTANTS.SITE_URL;
 const NEW_POST_TEMPLATE_ID = 2;
 
 async function getTemplateHtml(templateId: number, params: Record<string, string>): Promise<string> {

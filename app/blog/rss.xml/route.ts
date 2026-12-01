@@ -1,8 +1,9 @@
 import { getBlogPosts } from '@/lib/blog';
+import { SEO_CONSTANTS } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
-const SITE_URL = 'https://formiqstudio.in';
+const SITE_URL = SEO_CONSTANTS.SITE_URL;
 
 export async function GET() {
   const posts = await getBlogPosts();

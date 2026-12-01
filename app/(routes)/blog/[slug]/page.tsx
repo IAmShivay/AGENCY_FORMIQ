@@ -3,8 +3,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
-import { getBlogPost, getRelatedPosts, getBlogPosts, BlogPost } from '@/lib/blog';
+import { getBlogPost, getRelatedPosts, getBlogPosts, slugifyTaxonomy, BlogPost } from '@/lib/blog';
 import { sanitizeHtml } from '@/lib/sanitize';
+import { SEO_CONSTANTS } from '@/lib/seo';
 import StructuredData from '@/components/seo/StructuredData';
 
 export const dynamic = 'force-dynamic';
@@ -28,14 +29,16 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     notFound();
   }
 
+  const canonicalUrl = `${SEO_CONSTANTS.SITE_URL}/blog/${post.slug}`;
+
   return {
     title: `${post.title} | formiqstudio Blog`,
     description: post.excerpt,
-    metadataBase: new URL('https://formiqstudio.in'),
+    metadataBase: new URL(SEO_CONSTANTS.SITE_URL),
     openGraph: {
       title: post.title,
       description: post.excerpt,
-      url: `https://formiqstudio.in/blog/${post.slug}`,
+      url: canonicalUrl,
       siteName: 'formiqstudio',
       images: [
         {
@@ -45,7 +48,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
           alt: post.title,
         },
       ],
-      locale: 'en_US',
+      locale: 'en_IN',
       type: 'article',
       publishedTime: post.date,
       authors: [post.author.name],
@@ -58,7 +61,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
       images: [post.coverImage],
     },
     alternates: {
-      canonical: `https://formiqstudio.in/blog/${post.slug}`,
+      canonical: canonicalUrl,
     },
   };
 }
@@ -73,6 +76,8 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
 
   const relatedPosts = await getRelatedPosts(post.slug, post.category);
   const safeContent = await sanitizeHtml(post.content);
+  const postUrl = `${SEO_CONSTANTS.SITE_URL}/blog/${post.slug}`;
+  const categorySlug = slugifyTaxonomy(post.category);
 
   const formattedDate = new Date(post.date).toLocaleDateString('en-US', {
     month: 'long',
@@ -92,14 +97,14 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
           dateModified: post.date,
           author: {
             name: post.author.name,
-            url: `https://formiqstudio.in/team/${post.author.name.toLowerCase().replace(' ', '-')}`,
+            url: `${SEO_CONSTANTS.SITE_URL}/team/${post.author.name.toLowerCase().replace(' ', '-')}`,
             image: post.author.avatar,
           },
           publisher: {
             name: "FormiqStudio",
-            logo: "https://formiqstudio.in/images/logo.png"
+            logo: `${SEO_CONSTANTS.SITE_URL}/images/logo.png`
           },
-          url: `https://formiqstudio.in/blog/${post.slug}`,
+          url: postUrl,
           tags: post.tags,
           wordCount: post.content.replace(/<[^>]*>/g, ' ').split(/\s+/).length,
           timeRequired: `PT${post.readingTime}M`,
@@ -109,10 +114,10 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
         type="breadcrumb"
         data={{
           items: [
-            { name: "Home", url: "https://formiqstudio.in" },
-            { name: "Blog", url: "https://formiqstudio.in/blog" },
-            { name: post.category, url: `https://formiqstudio.in/blog/category/${post.category.toLowerCase().replace(/ /g, '-')}` },
-            { name: post.title, url: `https://formiqstudio.in/blog/${post.slug}` },
+            { name: "Home", url: SEO_CONSTANTS.SITE_URL },
+            { name: "Blog", url: `${SEO_CONSTANTS.SITE_URL}/blog` },
+            { name: post.category, url: `${SEO_CONSTANTS.SITE_URL}/blog/category/${categorySlug}` },
+            { name: post.title, url: postUrl },
           ]
         }}
       />
@@ -124,7 +129,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
             <div className="lg:col-span-2 flex flex-col justify-center">
               <div className="flex flex-wrap items-center gap-2 mb-4">
                 <Link
-                  href={`/blog/category/${post.category.toLowerCase().replace(/ /g, '-')}`}
+                  href={`/blog/category/${categorySlug}`}
                   className="font-mono text-[11px] uppercase tracking-[0.16em] text-foreground rounded-sm link-draw focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   {post.category}
@@ -168,7 +173,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
                 </p>
                 <div className="flex space-x-3">
                   <a
-                    href={`https://www.facebook.com/sharer/sharer.php?u=https://formiqstudio.in/blog/${post.slug}`}
+                    href={`https://www.facebook.com/sharer/sharer.php?u=${postUrl}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-11 h-11 inline-flex items-center justify-center rounded-full border border-border text-foreground hover:border-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -177,7 +182,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
                     <Facebook className="w-5 h-5" />
                   </a>
                   <a
-                    href={`https://twitter.com/intent/tweet?url=https://formiqstudio.in/blog/${post.slug}&text=${post.title}`}
+                    href={`https://twitter.com/intent/tweet?url=${postUrl}&text=${post.title}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-11 h-11 inline-flex items-center justify-center rounded-full border border-border text-foreground hover:border-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -186,7 +191,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
                     <Twitter className="w-5 h-5" />
                   </a>
                   <a
-                    href={`https://www.linkedin.com/shareArticle?mini=true&url=https://formiqstudio.in/blog/${post.slug}&title=${post.title}&summary=${post.excerpt}`}
+                    href={`https://www.linkedin.com/shareArticle?mini=true&url=${postUrl}&title=${post.title}&summary=${post.excerpt}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-11 h-11 inline-flex items-center justify-center rounded-full border border-border text-foreground hover:border-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -226,7 +231,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
                   <p className="font-medium mb-4 text-foreground">Share</p>
                   <div className="flex flex-col space-y-3">
                     <a
-                      href={`https://www.facebook.com/sharer/sharer.php?u=https://formiqstudio.in/blog/${post.slug}`}
+                      href={`https://www.facebook.com/sharer/sharer.php?u=${postUrl}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-11 h-11 inline-flex items-center justify-center rounded-full border border-border text-foreground hover:border-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -235,7 +240,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
                       <Facebook className="w-5 h-5" />
                     </a>
                     <a
-                      href={`https://twitter.com/intent/tweet?url=https://formiqstudio.in/blog/${post.slug}&text=${post.title}`}
+                      href={`https://twitter.com/intent/tweet?url=${postUrl}&text=${post.title}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-11 h-11 inline-flex items-center justify-center rounded-full border border-border text-foreground hover:border-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -244,7 +249,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
                       <Twitter className="w-5 h-5" />
                     </a>
                     <a
-                      href={`https://www.linkedin.com/shareArticle?mini=true&url=https://formiqstudio.in/blog/${post.slug}&title=${post.title}&summary=${post.excerpt}`}
+                      href={`https://www.linkedin.com/shareArticle?mini=true&url=${postUrl}&title=${post.title}&summary=${post.excerpt}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-11 h-11 inline-flex items-center justify-center rounded-full border border-border text-foreground hover:border-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -268,7 +273,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
                     {post.tags.map((tag) => (
                       <Link
                         key={tag}
-                        href={`/blog/tag/${tag.toLowerCase().replace(/ /g, '-')}`}
+                        href={`/blog/tag/${slugifyTaxonomy(tag)}`}
                         className="inline-flex min-h-9 items-center px-4 rounded-full border border-border text-sm hover:border-foreground/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                       >
                         #{tag}

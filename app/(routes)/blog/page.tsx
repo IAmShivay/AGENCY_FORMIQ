@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Metadata } from 'next';
 import { getBlogPostsPaginated } from '@/lib/blog';
+import { SEO_CONSTANTS } from '@/lib/seo';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import PageHeader from '@/components/studio/PageHeader';
 import { CONTAINER, EYEBROW, FOCUS_RING } from '@/components/studio/ui';
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Blog | formiqstudio - Insights on Web Development, Design & Digital Marketing',
     description: 'Explore the latest insights, trends, and tips on web development, design, digital marketing, and technology from the formiqstudio team.',
-    url: 'https://formiqstudio.in/blog',
+    url: `${SEO_CONSTANTS.SITE_URL}/blog`,
     siteName: 'formiqstudio',
     images: [
       {
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     type: 'website',
   },
-  alternates: { canonical: 'https://formiqstudio.in/blog' },
+  alternates: { canonical: `${SEO_CONSTANTS.SITE_URL}/blog` },
 };
 
 export const dynamic = 'force-dynamic';

@@ -2,7 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 
 import { Metadata } from 'next';
-import { getBlogPostsByTag, getAllTags } from '@/lib/blog';
+import { getBlogPostsByTag, getAllTags, slugifyTaxonomy, type BlogPost } from '@/lib/blog';
+import { SEO_CONSTANTS } from '@/lib/seo';
 import PageHeader from '@/components/studio/PageHeader';
 import { BTN_PRIMARY, CONTAINER } from '@/components/studio/ui';
 import PostGrid from '../../components/PostGrid';
@@ -12,34 +13,46 @@ export const revalidate = 0;
 import { notFound } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 
+function resolveTagDisplay(tagSlug: string, posts: BlogPost[]): string {
+  const targetSlug = slugifyTaxonomy(tagSlug);
+  const matched = posts[0]?.tags.find((t) => slugifyTaxonomy(t) === targetSlug);
+  if (matched) return matched;
+  return tagSlug
+    .split('-')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
+
 export async function generateStaticParams(): Promise<{ tag: string }[]> {
   const tags = await getAllTags();
 
   return tags.map((tag: string) => ({
-    tag: tag.toLowerCase().replace(/ /g, '-'),
+    tag: slugifyTaxonomy(tag),
   }));
 }
 
 export async function generateMetadata(props: { params: Promise<{ tag: string }> }): Promise<Metadata> {
   const params = await props.params;
   const tag = params.tag;
-  const formattedTag = tag
-    .split('-')
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
 
   const posts = await getBlogPostsByTag(tag);
   if (posts.length === 0) {
     notFound();
   }
 
+  const formattedTag = resolveTagDisplay(tag, posts);
+  const canonicalUrl = `${SEO_CONSTANTS.SITE_URL}/blog/tag/${tag}`;
+
   return {
     title: `${formattedTag} Articles | formiqstudio Blog`,
     description: `Explore our collection of articles tagged with ${formattedTag} - insights and expertise from the formiqstudio team.`,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
       title: `${formattedTag} Articles | formiqstudio Blog`,
       description: `Explore our collection of articles tagged with ${formattedTag} - insights and expertise from the formiqstudio team.`,
-      url: `https://formiqstudio.in/blog/tag/${tag}`,
+      url: canonicalUrl,
       siteName: 'formiqstudio',
       images: [
         {
@@ -49,7 +62,7 @@ export async function generateMetadata(props: { params: Promise<{ tag: string }>
           alt: `${formattedTag} Articles`,
         },
       ],
-      locale: 'en_US',
+      locale: 'en_IN',
       type: 'website',
     },
   };
@@ -58,16 +71,14 @@ export async function generateMetadata(props: { params: Promise<{ tag: string }>
 export default async function TagPage(props: { params: Promise<{ tag: string }> }) {
   const params = await props.params;
   const tag = params.tag;
-  const formattedTag = tag
-    .split('-')
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
 
   const posts = await getBlogPostsByTag(tag);
 
   if (posts.length === 0) {
     notFound();
   }
+
+  const formattedTag = resolveTagDisplay(tag, posts);
 
   return (
     <div className="bg-background text-foreground">

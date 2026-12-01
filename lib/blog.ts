@@ -356,25 +356,63 @@ function MyComponent() {
   },
 ];
 
+const BLOG_POST_SELECT = `
+  id,
+  title,
+  slug,
+  excerpt,
+  content,
+  created_at,
+  cover_image,
+  category,
+  tags,
+  reading_time,
+  author_id,
+  blog_authors:author_id(id, name, role, avatar, bio)
+`;
+
+/** Normalizes a blog category or tag into a URL-safe slug segment. */
+export function slugifyTaxonomy(value: string): string {
+  return value.trim().toLowerCase().replace(/\s+/g, '-');
+}
+
+function normalizeAuthor(rawAuthor: unknown): Author {
+  const candidate = Array.isArray(rawAuthor) ? rawAuthor[0] : rawAuthor;
+  if (candidate && typeof candidate === 'object') {
+    const a = candidate as Record<string, unknown>;
+    return {
+      id: typeof a.id === 'string' ? a.id : '',
+      name: typeof a.name === 'string' ? a.name : '',
+      role: typeof a.role === 'string' ? a.role : '',
+      avatar: typeof a.avatar === 'string' ? a.avatar : '',
+      bio: typeof a.bio === 'string' ? a.bio : '',
+    };
+  }
+  return fallbackAuthors.john;
+}
+
+function mapSupabasePost(post: any): BlogPost {
+  return {
+    id: post.id,
+    title: post.title,
+    slug: post.slug,
+    excerpt: post.excerpt,
+    content: post.content,
+    date: post.created_at,
+    coverImage: post.cover_image,
+    category: post.category,
+    tags: post.tags || [],
+    readingTime: post.reading_time,
+    author: normalizeAuthor(post.blog_authors),
+  };
+}
+
 // Function to get all blog posts
 export async function getBlogPosts(): Promise<BlogPost[]> {
   try {
     const { data, error } = await supabase
       .from('blog_posts')
-      .select(`
-        id,
-        title,
-        slug,
-        excerpt,
-        content,
-        created_at,
-        cover_image,
-        category,
-        tags,
-        reading_time,
-        author_id,
-        blog_authors:author_id(id, name, role, avatar, bio)
-      `)
+      .select(BLOG_POST_SELECT)
       .order('created_at', { ascending: false });
 
     if (error) {
@@ -382,28 +420,7 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
       return fallbackPosts;
     }
 
-    // Transform the data to match the BlogPost interface
-    const posts = data.map((post:any) => ({
-      id: post.id,
-      title: post.title,
-      slug: post.slug,
-      excerpt: post.excerpt,
-      content: post.content,
-      date: post.created_at,
-      coverImage: post.cover_image,
-      category: post.category,
-      tags: post.tags || [],
-      readingTime: post.reading_time,
-      author: {
-        id: post.blog_authors.id,
-        name: post.blog_authors.name,
-        role: post.blog_authors.role,
-        avatar: post.blog_authors.avatar,
-        bio: post.blog_authors.bio
-      }
-    }));
-
-    return posts;
+    return (data || []).map(mapSupabasePost);
   } catch (error) {
     console.error('Error in getBlogPosts:', error);
     return fallbackPosts;
@@ -420,20 +437,7 @@ export async function getBlogPostsPaginated(page: number = 1): Promise<{ posts: 
   try {
     const { data, error, count } = await supabase
       .from('blog_posts')
-      .select(`
-        id,
-        title,
-        slug,
-        excerpt,
-        content,
-        created_at,
-        cover_image,
-        category,
-        tags,
-        reading_time,
-        author_id,
-        blog_authors:author_id(id, name, role, avatar, bio)
-      `, { count: 'exact' })
+      .select(BLOG_POST_SELECT, { count: 'exact' })
       .order('created_at', { ascending: false })
       .range(from, to);
 
@@ -443,26 +447,7 @@ export async function getBlogPostsPaginated(page: number = 1): Promise<{ posts: 
       return { posts: sliced, total: fallbackPosts.length, perPage: POSTS_PER_PAGE };
     }
 
-    const posts = (data || []).map((post: any) => ({
-      id: post.id,
-      title: post.title,
-      slug: post.slug,
-      excerpt: post.excerpt,
-      content: post.content,
-      date: post.created_at,
-      coverImage: post.cover_image,
-      category: post.category,
-      tags: post.tags || [],
-      readingTime: post.reading_time,
-      author: {
-        id: post.blog_authors?.id || '',
-        name: post.blog_authors?.name || '',
-        role: post.blog_authors?.role || '',
-        avatar: post.blog_authors?.avatar || '',
-        bio: post.blog_authors?.bio || '',
-      },
-    }));
-
+    const posts = (data || []).map(mapSupabasePost);
     return { posts, total: count ?? 0, perPage: POSTS_PER_PAGE };
   } catch (error) {
     console.error('Error in getBlogPostsPaginated:', error);
@@ -473,24 +458,10 @@ export async function getBlogPostsPaginated(page: number = 1): Promise<{ posts: 
 
 // Function to get a single blog post by slug
 export async function getBlogPost(slug: string): Promise<BlogPost | null> {
-  console.log('Getting blog post with slug:', slug);
   try {
     const { data, error } = await supabase
       .from('blog_posts')
-      .select(`
-        id,
-        title,
-        slug,
-        excerpt,
-        content,
-        created_at,
-        cover_image,
-        category,
-        tags,
-        reading_time,
-        author_id,
-        blog_authors:author_id(id, name, role, avatar, bio)
-      `)
+      .select(BLOG_POST_SELECT)
       .eq('slug', slug)
       .single();
 
@@ -499,122 +470,18 @@ export async function getBlogPost(slug: string): Promise<BlogPost | null> {
       return fallbackPosts.find(post => post.slug === slug) || null;
     }
 
-    // Log the data structure for debugging
-    console.log('Blog post data structure:', JSON.stringify(data, null, 2));
-
-    // Check if blog_authors exists and has the expected structure
-    let author: Author;
-    if (data.blog_authors) {
-      // Handle both array and object formats
-      if (Array.isArray(data.blog_authors)) {
-        // It's an array, use the first item
-        if (data.blog_authors.length > 0) {
-          author = {
-            id: data.blog_authors[0].id || '',
-            name: data.blog_authors[0].name || '',
-            role: data.blog_authors[0].role || '',
-            avatar: data.blog_authors[0].avatar || '',
-            bio: data.blog_authors[0].bio || ''
-          };
-        } else {
-          // Empty array, use fallback
-          author = fallbackAuthors.john;
-        }
-      } else {
-        // It's an object - use type assertion to handle TypeScript error
-        const authorData = data.blog_authors as any;
-        author = {
-          id: authorData.id || '',
-          name: authorData.name || '',
-          role: authorData.role || '',
-          avatar: authorData.avatar || '',
-          bio: authorData.bio || ''
-        };
-      }
-    } else {
-      // No author data, use fallback
-      author = fallbackAuthors.john;
-    }
-
-    // Transform the data to match the BlogPost interface
-    const post: BlogPost = {
-      id: data.id,
-      title: data.title,
-      slug: data.slug,
-      excerpt: data.excerpt,
-      content: data.content,
-      date: data.created_at,
-      coverImage: data.cover_image,
-      category: data.category,
-      tags: data.tags || [],
-      readingTime: data.reading_time,
-      author: author
-    };
-
-    return post;
+    return mapSupabasePost(data);
   } catch (error) {
     console.error('Error in getBlogPost:', error);
     return fallbackPosts.find(post => post.slug === slug) || null;
   }
 }
 
-// Function to get blog posts by category
+// Function to get blog posts by category (case- and hyphen-insensitive)
 export async function getBlogPostsByCategory(category: string): Promise<BlogPost[]> {
-  try {
-    // Convert category to normalized form for comparison
-    const normalizedCategory = category.toLowerCase().replace(/-/g, ' ');
-
-    const { data, error } = await supabase
-      .from('blog_posts')
-      .select(`
-        id,
-        title,
-        slug,
-        excerpt,
-        content,
-        created_at,
-        cover_image,
-        category,
-        tags,
-        reading_time,
-        author_id,
-        blog_authors:author_id(id, name, role, avatar, bio)
-      `)
-      .ilike('category', normalizedCategory)
-      .order('created_at', { ascending: false });
-
-    if (error) {
-      console.error('Error fetching blog posts by category:', error);
-      return fallbackPosts.filter(post => post.category.toLowerCase() === normalizedCategory);
-    }
-
-    // Transform the data to match the BlogPost interface
-    const posts = data.map((post:any) => ({
-      id: post.id,
-      title: post.title,
-      slug: post.slug,
-      excerpt: post.excerpt,
-      content: post.content,
-      date: post.created_at,
-      coverImage: post.cover_image,
-      category: post.category,
-      tags: post.tags || [],
-      readingTime: post.reading_time,
-      author: {
-        id: post.blog_authors.id,
-        name: post.blog_authors.name,
-        role: post.blog_authors.role,
-        avatar: post.blog_authors.avatar,
-        bio: post.blog_authors.bio
-      }
-    }));
-
-    return posts;
-  } catch (error) {
-    console.error('Error in getBlogPostsByCategory:', error);
-    const normalizedCategory = category.toLowerCase().replace(/-/g, ' ');
-    return fallbackPosts.filter(post => post.category.toLowerCase() === normalizedCategory);
-  }
+  const targetSlug = slugifyTaxonomy(category);
+  const posts = await getBlogPosts();
+  return posts.filter((post) => slugifyTaxonomy(post.category) === targetSlug);
 }
 
 // Function to get related posts (same category, excluding the current post)
@@ -622,20 +489,7 @@ export async function getRelatedPosts(currentSlug: string, category: string): Pr
   try {
     const { data, error } = await supabase
       .from('blog_posts')
-      .select(`
-        id,
-        title,
-        slug,
-        excerpt,
-        content,
-        created_at,
-        cover_image,
-        category,
-        tags,
-        reading_time,
-        author_id,
-        blog_authors:author_id(id, name, role, avatar, bio)
-      `)
+      .select(BLOG_POST_SELECT)
       .eq('category', category)
       .neq('slug', currentSlug)
       .order('created_at', { ascending: false })
@@ -648,28 +502,7 @@ export async function getRelatedPosts(currentSlug: string, category: string): Pr
         .slice(0, 3);
     }
 
-    // Transform the data to match the BlogPost interface
-    const posts = data.map((post:any) => ({
-      id: post.id,
-      title: post.title,
-      slug: post.slug,
-      excerpt: post.excerpt,
-      content: post.content,
-      date: post.created_at,
-      coverImage: post.cover_image,
-      category: post.category,
-      tags: post.tags || [],
-      readingTime: post.reading_time,
-      author: {
-        id: post.blog_authors.id,
-        name: post.blog_authors.name,
-        role: post.blog_authors.role,
-        avatar: post.blog_authors.avatar,
-        bio: post.blog_authors.bio
-      }
-    }));
-
-    return posts;
+    return (data || []).map(mapSupabasePost);
   } catch (error) {
     console.error('Error in getRelatedPosts:', error);
     return fallbackPosts
@@ -678,67 +511,13 @@ export async function getRelatedPosts(currentSlug: string, category: string): Pr
   }
 }
 
-// Function to get blog posts by tag
+// Function to get blog posts by tag (case- and hyphen-insensitive)
 export async function getBlogPostsByTag(tag: string): Promise<BlogPost[]> {
-  try {
-    // Convert tag to normalized form for comparison
-    const normalizedTag = tag.toLowerCase().replace(/-/g, ' ');
-
-    const { data, error } = await supabase
-      .from('blog_posts')
-      .select(`
-        id,
-        title,
-        slug,
-        excerpt,
-        content,
-        created_at,
-        cover_image,
-        category,
-        tags,
-        reading_time,
-        author_id,
-        blog_authors:author_id(id, name, role, avatar, bio)
-      `)
-      .contains('tags', [normalizedTag])
-      .order('created_at', { ascending: false });
-
-    if (error) {
-      console.error('Error fetching blog posts by tag:', error);
-      return fallbackPosts.filter(post =>
-        post.tags.some(postTag => postTag.toLowerCase() === normalizedTag)
-      );
-    }
-
-    // Transform the data to match the BlogPost interface
-    const posts = data.map((post:any) => ({
-      id: post.id,
-      title: post.title,
-      slug: post.slug,
-      excerpt: post.excerpt,
-      content: post.content,
-      date: post.created_at,
-      coverImage: post.cover_image,
-      category: post.category,
-      tags: post.tags || [],
-      readingTime: post.reading_time,
-      author: {
-        id: post.blog_authors.id,
-        name: post.blog_authors.name,
-        role: post.blog_authors.role,
-        avatar: post.blog_authors.avatar,
-        bio: post.blog_authors.bio
-      }
-    }));
-
-    return posts;
-  } catch (error) {
-    console.error('Error in getBlogPostsByTag:', error);
-    const normalizedTag = tag.toLowerCase().replace(/-/g, ' ');
-    return fallbackPosts.filter(post =>
-      post.tags.some(postTag => postTag.toLowerCase() === normalizedTag)
-    );
-  }
+  const targetSlug = slugifyTaxonomy(tag);
+  const posts = await getBlogPosts();
+  return posts.filter((post) =>
+    post.tags.some((postTag) => slugifyTaxonomy(postTag) === targetSlug)
+  );
 }
 
 // Function to search blog posts
@@ -748,20 +527,7 @@ export async function searchBlogPosts(query: string): Promise<BlogPost[]> {
 
     const { data, error } = await supabase
       .from('blog_posts')
-      .select(`
-        id,
-        title,
-        slug,
-        excerpt,
-        content,
-        created_at,
-        cover_image,
-        category,
-        tags,
-        reading_time,
-        author_id,
-        blog_authors:author_id(id, name, role, avatar, bio)
-      `)
+      .select(BLOG_POST_SELECT)
       .or(`title.ilike.%${searchTerm}%,excerpt.ilike.%${searchTerm}%,content.ilike.%${searchTerm}%`)
       .order('created_at', { ascending: false });
 
@@ -775,28 +541,7 @@ export async function searchBlogPosts(query: string): Promise<BlogPost[]> {
       );
     }
 
-    // Transform the data to match the BlogPost interface
-    const posts = data.map((post:any) => ({
-      id: post.id,
-      title: post.title,
-      slug: post.slug,
-      excerpt: post.excerpt,
-      content: post.content,
-      date: post.created_at,
-      coverImage: post.cover_image,
-      category: post.category,
-      tags: post.tags || [],
-      readingTime: post.reading_time,
-      author: {
-        id: post.blog_authors.id,
-        name: post.blog_authors.name,
-        role: post.blog_authors.role,
-        avatar: post.blog_authors.avatar,
-        bio: post.blog_authors.bio
-      }
-    }));
-
-    return posts;
+    return (data || []).map(mapSupabasePost);
   } catch (error) {
     console.error('Error in searchBlogPosts:', error);
     const searchTerm = query.toLowerCase();
@@ -809,48 +554,30 @@ export async function searchBlogPosts(query: string): Promise<BlogPost[]> {
   }
 }
 
-// Function to get all categories
+// Function to get all unique categories (deduplicated by slug)
 export async function getAllCategories(): Promise<string[]> {
-  try {
-    const { data, error } = await supabase
-      .from('blog_posts')
-      .select('category')
-      .order('category');
-
-    if (error) {
-      console.error('Error fetching categories:', error);
-      return Array.from(new Set(fallbackPosts.map(post => post.category)));
+  const posts = await getBlogPosts();
+  const bySlug = new Map<string, string>();
+  for (const post of posts) {
+    const slug = slugifyTaxonomy(post.category);
+    if (slug && !bySlug.has(slug)) {
+      bySlug.set(slug, post.category.trim());
     }
-
-    // Extract unique categories
-    const categories = Array.from(new Set(data.map(post => post.category)));
-    return categories;
-  } catch (error) {
-    console.error('Error in getAllCategories:', error);
-    return Array.from(new Set(fallbackPosts.map(post => post.category)));
   }
+  return Array.from(bySlug.values()).sort();
 }
 
-// Function to get all tags
+// Function to get all unique tags (deduplicated by slug)
 export async function getAllTags(): Promise<string[]> {
-  try {
-    const { data, error } = await supabase
-      .from('blog_posts')
-      .select('tags');
-
-    if (error) {
-      console.error('Error fetching tags:', error);
-      return Array.from(new Set(fallbackPosts.flatMap(post => post.tags)));
+  const posts = await getBlogPosts();
+  const bySlug = new Map<string, string>();
+  for (const post of posts) {
+    for (const tag of post.tags) {
+      const slug = slugifyTaxonomy(tag);
+      if (slug && !bySlug.has(slug)) {
+        bySlug.set(slug, tag.trim());
+      }
     }
-
-    // Extract all tags and flatten the array
-    const allTags = data.flatMap(post => post.tags || []);
-
-    // Get unique tags
-    const uniqueTags = Array.from(new Set(allTags));
-    return uniqueTags;
-  } catch (error) {
-    console.error('Error in getAllTags:', error);
-    return Array.from(new Set(fallbackPosts.flatMap(post => post.tags)));
   }
+  return Array.from(bySlug.values());
 }

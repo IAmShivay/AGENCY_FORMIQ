@@ -1,8 +1,9 @@
 import { CAREERS_ROUTE, getOpenRoles, roleHref } from '@/lib/careers';
 import { SECTIONS, caseHref, loadSection, type SectionKey } from '@/lib/portfolio-cases';
 import { MetadataRoute } from 'next';
-import { getBlogPosts, getAllTags, getAllCategories } from '@/lib/blog';
+import { getBlogPosts, getAllTags, getAllCategories, slugifyTaxonomy } from '@/lib/blog';
 import { DEAD_PUBLIC_ROUTES, matchesPathPrefix } from '@/lib/route-config';
+import { SEO_CONSTANTS } from '@/lib/seo';
 import { WORK, WORK_ROUTE } from '@/lib/work';
 
 const STATIC_PAGES_LAST_MODIFIED = new Date('2026-11-05');
@@ -13,7 +14,7 @@ function isDeadRoute(url: string): boolean {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://formiqstudio.in';
+  const baseUrl = SEO_CONSTANTS.SITE_URL;
   
   // Static pages — priority tuned for local SEO & AI discovery
   const staticPages: MetadataRoute.Sitemap = [
@@ -169,7 +170,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Blog tag pages
     const tags = await getAllTags();
     tagPages = tags.map((tag) => ({
-      url: `${baseUrl}/blog/tag/${tag.toLowerCase().replace(/ /g, '-')}`,
+      url: `${baseUrl}/blog/tag/${slugifyTaxonomy(tag)}`,
       lastModified: new Date(),
       changeFrequency: 'weekly' as const,
       priority: 0.6,
@@ -178,7 +179,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Blog category pages
     const categories = await getAllCategories();
     categoryPages = categories.map((category) => ({
-      url: `${baseUrl}/blog/category/${category.toLowerCase().replace(/ /g, '-')}`,
+      url: `${baseUrl}/blog/category/${slugifyTaxonomy(category)}`,
       lastModified: new Date(),
       changeFrequency: 'weekly' as const,
       priority: 0.6,
@@ -204,6 +205,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
+  const seen = new Set<string>();
   return [
     ...staticPages,
     ...casePages,
@@ -211,5 +213,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...blogPages,
     ...tagPages,
     ...categoryPages,
-  ].filter((entry) => !isDeadRoute(entry.url));
+  ].filter((entry) => {
+    if (isDeadRoute(entry.url) || seen.has(entry.url)) return false;
+    seen.add(entry.url);
+    return true;
+  });
 }

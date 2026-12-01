@@ -23,10 +23,10 @@ export const metadata: Metadata = {
     'FormiqStudio',
     'FormiqStudio reviews',
   ],
-  authors: [{ name: 'FormiqStudio Team', url: 'https://formiqstudio.in/about' }],
+  authors: [{ name: 'FormiqStudio Team', url: `${SEO_CONSTANTS.SITE_URL}/about` }],
   creator: 'FormiqStudio',
   publisher: 'FormiqStudio',
-  metadataBase: new URL('https://formiqstudio.in'),
+  metadataBase: new URL(SEO_CONSTANTS.SITE_URL),
   alternates: {
     canonical: '/',
     languages: {
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: 'https://formiqstudio.in',
+    url: SEO_CONSTANTS.SITE_URL,
     siteName: 'FormiqStudio',
     title: 'FormiqStudio — Brand, website & Shopify studio',
     description: SEO_CONSTANTS.DEFAULT_DESCRIPTION,
@@ -94,8 +94,8 @@ export default function RootLayout({
           type="organization"
           data={{
             name: "FormiqStudio",
-            url: "https://formiqstudio.in",
-            logo: "https://formiqstudio.in/images/logo.png",
+            url: SEO_CONSTANTS.SITE_URL,
+            logo: `${SEO_CONSTANTS.SITE_URL}/images/logo.png`,
             description: SEO_CONSTANTS.DEFAULT_DESCRIPTION,
             contactPoint: {
               telephone: "+91 8918349445",
@@ -116,8 +116,8 @@ export default function RootLayout({
           type="localBusiness"
           data={{
             name: "FormiqStudio",
-            url: "https://formiqstudio.in",
-            logo: "https://formiqstudio.in/images/logo.png",
+            url: SEO_CONSTANTS.SITE_URL,
+            logo: `${SEO_CONSTANTS.SITE_URL}/images/logo.png`,
             description: SEO_CONSTANTS.DEFAULT_DESCRIPTION,
             telephone: "+91 8918349445",
             email: "hello@formiqstudio.in",
@@ -145,11 +145,11 @@ export default function RootLayout({
           type="website"
           data={{
             name: "FormiqStudio",
-            url: "https://formiqstudio.in",
+            url: SEO_CONSTANTS.SITE_URL,
             description: "Brand identity, websites and Shopify stores for growing brands. Fixed quotes, clear timelines.",
             publisher: {
               name: "FormiqStudio",
-              url: "https://formiqstudio.in"
+              url: SEO_CONSTANTS.SITE_URL
             }
           }}
         />

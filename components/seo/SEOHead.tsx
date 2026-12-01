@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import { SEO_CONSTANTS } from '@/lib/seo';
 
 interface SEOProps {
   title: string;
@@ -27,7 +28,7 @@ export default function SEOHead({
   noindex = false,
   nofollow = false,
 }: SEOProps) {
-  const baseUrl = 'https://formiqstudio.in';
+  const baseUrl = SEO_CONSTANTS.SITE_URL;
   const fullCanonical = canonical ? `${baseUrl}${canonical}` : baseUrl;
   const fullOgImage = ogImage.startsWith('http') ? ogImage : `${baseUrl}${ogImage}`;
 

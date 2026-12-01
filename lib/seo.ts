@@ -3,7 +3,7 @@ import { STUDIO_ADDRESS } from '@/lib/studio-facts';
 
 export const SEO_CONSTANTS = {
   SITE_NAME: 'FormiqStudio',
-  SITE_URL: 'https://formiqstudio.in',
+  SITE_URL: 'https://www.formiqstudio.in',
   DEFAULT_TITLE: 'FormiqStudio - Website, Ads & Social Media for Local Businesses',
   DEFAULT_DESCRIPTION: 'Independent design and development studio based in India. Brand identity, websites and Shopify stores for growing brands. Fixed quotes, clear timelines.',
   KEYWORDS: [

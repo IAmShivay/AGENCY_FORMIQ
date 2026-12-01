@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { META_PIXEL_ID } from '@/lib/meta-pixel';
+import { SEO_CONSTANTS } from '@/lib/seo';
 
 const ACCESS_TOKEN = process.env.META_CAPI_ACCESS_TOKEN || '';
 const GRAPH_API_VERSION = 'v21.0';
-const DEFAULT_SOURCE_URL = 'https://formiqstudio.in';
+const DEFAULT_SOURCE_URL = SEO_CONSTANTS.SITE_URL;
 const ACTION_SOURCE = 'website';
 
 function hashSHA256(value: string): string {

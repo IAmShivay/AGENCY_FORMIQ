@@ -1,7 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
-import { getBlogPostsByCategory, getAllCategories } from '@/lib/blog';
+import { getBlogPostsByCategory, getAllCategories, slugifyTaxonomy } from '@/lib/blog';
+import { SEO_CONSTANTS } from '@/lib/seo';
 import PageHeader from '@/components/studio/PageHeader';
 import { CONTAINER, FOCUS_RING } from '@/components/studio/ui';
 import PostGrid from '../../components/PostGrid';
@@ -14,7 +15,7 @@ export async function generateStaticParams(): Promise<{ category: string }[]> {
   const categories = await getAllCategories();
 
   return categories.map((category: string) => ({
-    category: category.toLowerCase().replace(/ /g, '-'),
+    category: slugifyTaxonomy(category),
   }));
 }
 
@@ -31,13 +32,18 @@ export async function generateMetadata(props: { params: Promise<{ category: stri
     notFound();
   }
 
+  const canonicalUrl = `${SEO_CONSTANTS.SITE_URL}/blog/category/${category}`;
+
   return {
     title: `${formattedCategory} Articles | formiqstudio Blog`,
     description: `Explore our collection of articles about ${formattedCategory.toLowerCase()} - tips, trends, and insights from the formiqstudio team.`,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
       title: `${formattedCategory} Articles | formiqstudio Blog`,
       description: `Explore our collection of articles about ${formattedCategory.toLowerCase()} - tips, trends, and insights from the formiqstudio team.`,
-      url: `https://formiqstudio.in/blog/category/${category}`,
+      url: canonicalUrl,
       siteName: 'formiqstudio',
       images: [
         {
@@ -47,7 +53,7 @@ export async function generateMetadata(props: { params: Promise<{ category: stri
           alt: `${formattedCategory} Articles`,
         },
       ],
-      locale: 'en_US',
+      locale: 'en_IN',
       type: 'website',
     },
   };
