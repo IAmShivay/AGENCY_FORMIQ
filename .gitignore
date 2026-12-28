@@ -43,3 +43,4 @@ scripts/leads-serp.*
 scripts/leads.*
 scripts/outreach/out/
 config.bat
+.env*
