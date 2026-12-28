@@ -6,7 +6,7 @@ import { ExternalLink, Users, ThumbsUp, Play, Briefcase } from 'lucide-react';
 const platforms = [
   {
     name: 'Instagram',
-    handle: '@formiqstudio',
+    handle: '@formiqstudio_',
     href: 'https://www.instagram.com/formiqstudio_/',
     icon: <FaInstagram className="w-6 h-6" />,
     color: 'from-[#833AB4] via-[#E1306C] to-[#F77737]',
@@ -33,7 +33,7 @@ const platforms = [
   {
     name: 'YouTube',
     handle: '@formiqstudio',
-    href: 'https://www.youtube.com/@formiq-studio',
+    href: 'https://www.youtube.com/@formiqstudio',
     icon: <FaYoutube className="w-6 h-6" />,
     color: 'from-[#FF0000] to-[#CC0000]',
     iconColor: 'text-[#FF0000]',

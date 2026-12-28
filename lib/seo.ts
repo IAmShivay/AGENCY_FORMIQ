@@ -135,7 +135,7 @@ export function generateLocalBusinessStructuredData() {
       'https://www.linkedin.com/company/formiqstudio',
       'https://twitter.com/formiqstudio',
       'https://www.facebook.com/formiqstudio',
-      'https://www.instagram.com/formiqstudio',
+      'https://www.instagram.com/formiqstudio_/',
     ],
   };
 }
@@ -178,7 +178,7 @@ export function generateOrganizationStructuredData() {
       'https://www.linkedin.com/company/formiqstudio',
       'https://twitter.com/formiqstudio',
       'https://www.facebook.com/formiqstudio',
-      'https://www.instagram.com/formiqstudio',
+      'https://www.instagram.com/formiqstudio_/',
     ],
   };
 }

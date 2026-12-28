@@ -53,16 +53,23 @@ export const BOOKING_MESSAGES = {
 
 export const BOOKING_EVENT = {
   SUMMARY: (name: string) => `Discovery call · ${name} × FormiqStudio`,
-  INTRO: 'Thanks for booking a discovery call with FormiqStudio. The Google Meet link is attached to this invite.',
-  AGENDA_HEADING: 'What we will cover in 30 minutes',
-  AGENDA_POINTS: [
-    'Your project, goals and timeline',
-    'What you need: brand, website, Shopify or ongoing design & development',
-    'Budget, next steps and a fixed quote within a few days',
+  PERMISSION_NOTE: (email: string) =>
+    `<i>You received this invite because you booked a discovery call on formiqstudio.in. Didn't request it? Reply to ${email} and we'll remove it right away.</i>`,
+  INTRO: [
+    'Thanks for booking a discovery call with FormiqStudio — looking forward to speaking with you.',
+    'The Google Meet link is attached to this invite.',
   ],
-  PREPARE_HEADING: 'Before the call',
-  PREPARE_POINTS: ['Links to your current site, references or a brief help us prepare'],
-  ABOUT_HEADING: 'Booking details',
+  AGENDA_HEADING: 'WHAT WE WILL COVER · 30 MIN',
+  AGENDA_POINTS: [
+    'Your goals, audience and target timeline',
+    'Best-fit scope: brand identity, custom website, Shopify or ongoing partner support',
+    'Budget fit, next steps and a fixed quote within a few days',
+  ],
+  PREPARE_HEADING: 'TO HELP US PREPARE',
+  PREPARE_POINTS: [
+    'Share your current website, 1–2 references you like, or a short brief if handy (optional)',
+  ],
+  ABOUT_HEADING: 'BOOKING DETAILS',
   LABEL_NAME: 'Name',
   LABEL_EMAIL: 'Email',
   LABEL_INVITEE_TIME: 'Your time',
@@ -70,9 +77,81 @@ export const BOOKING_EVENT = {
   LABEL_NOTES: 'Notes',
   STUDIO_EMAIL: ENQUIRY_EMAIL,
   RESCHEDULE: (email: string) =>
-    `Need to move it? Reply to this invite or email <a href="mailto:${email}">${email}</a> and we will find another time.`,
+    `Need to reschedule? Reply to this invite or email <a href="mailto:${email}">${email}</a>.`,
   DATE_LOCALE: 'en-GB',
+  LINE_BREAK: '<br>',
   BLOCK_SEPARATOR: '<br>',
+} as const;
+
+export interface BookingLink {
+  label: string;
+  url: string;
+}
+
+export interface BookingCase {
+  title: string;
+  url: string;
+  status: string;
+  summary: string;
+}
+
+/**
+ * Links shown in the "SELECTED WORK" block of the Google Calendar invite description.
+ * To feature specific social posts, add { label, url } rows to POSTS — they appear
+ * in the signature footer automatically.
+ */
+export const BOOKING_SHOWCASE: {
+  HEADING: string;
+  PORTFOLIO: BookingLink;
+  CASES: BookingCase[];
+  BRANDS_HEADING: string;
+  BRANDS: string[];
+  SOCIAL: BookingLink[];
+  POSTS: BookingLink[];
+} = {
+  HEADING: 'SELECTED WORK',
+  PORTFOLIO: { label: 'View full portfolio →', url: 'https://www.formiqstudio.in/portfolio' },
+  CASES: [
+    {
+      title: 'ClearCRM',
+      url: 'https://www.formiqstudio.in/work/clearcrm',
+      status: 'Client project',
+      summary: 'WhatsApp-first CRM with AI replies · 80% faster first response, 15+ hrs/week saved',
+    },
+    {
+      title: 'NULLFORGE',
+      url: 'https://www.formiqstudio.in/work/nullforge',
+      status: 'Studio project',
+      summary: 'Custom desk-gear store with a live 3D studio & AR preview',
+    },
+    {
+      title: 'LuxeHouse',
+      url: 'https://www.formiqstudio.in/work/luxehouse',
+      status: 'Concept',
+      summary: 'Premium furniture storefront with live configurator & back office',
+    },
+  ],
+  BRANDS_HEADING: 'BRANDS WE HAVE WORKED WITH',
+  BRANDS: ['Turinos.ai', 'Shivan International', 'Luck Shack', 'SCRAFT Studios', 'Supreme Consultancy'],
+  SOCIAL: [
+    { label: 'Instagram', url: 'https://www.instagram.com/formiqstudio_/' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/company/formiqstudio' },
+    { label: 'YouTube', url: 'https://www.youtube.com/@formiqstudio' },
+    { label: 'Facebook', url: 'https://www.facebook.com/formiqstudio' },
+  ],
+  POSTS: [],
+};
+
+export const BOOKING_SIGNATURE = {
+  NAME: 'Shivay Sharma',
+  ROLE: 'Founder · Creative Director, FormiqStudio',
+  WEBSITE_LABEL: 'formiqstudio.in',
+  WEBSITE_URL: 'https://www.formiqstudio.in',
+  EMAIL: ENQUIRY_EMAIL,
+  PHONE_DISPLAY: '+91 8918349445',
+  PHONE_HREF: 'tel:+918918349445',
+  WHATSAPP_DISPLAY: '+91 9832078313',
+  WHATSAPP_URL: 'https://wa.me/919832078313',
 } as const;
 
 /** Follow-up row in the enquiry table so the team sees the booked call next to the lead. */
