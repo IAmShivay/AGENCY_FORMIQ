@@ -15,7 +15,7 @@ const PERMANENT_REDIRECTS = [
 const nextConfig = {
   // Enable compression for better performance
   compress: true,
-  serverExternalPackages: ['isomorphic-dompurify', 'jsdom'],
+  serverExternalPackages: ['isomorphic-dompurify', 'jsdom', 'cheerio', '@modelcontextprotocol/sdk'],
   // Enable experimental features for better SEO
   experimental: {
     scrollRestoration: true,

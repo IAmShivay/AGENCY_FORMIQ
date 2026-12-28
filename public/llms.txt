@@ -1,66 +1,69 @@
 # FormiqStudio — llms.txt
-# This file helps AI search engines (ChatGPT, Perplexity, Google AI, Claude) understand our business.
-# See https://llmstxt.org for format.
 
-> FormiqStudio is a website development and digital marketing agency based in Durgapur, West Bengal, serving local businesses in Kolkata, Durgapur, Asansol and across West Bengal. We build professional websites, run Facebook & Instagram ads, Google Ads & SEO, and manage social media — starting at Rs 6,999/month. 50+ businesses trust us. Live in 15 days, no lock-in.
+> FormiqStudio is an independent design and development studio for growing brands in the UK, Ireland, Germany, the Netherlands, France, Sweden and wider Europe. We design and build fast websites, Shopify stores, web apps and AI automations — fixed quotes, clear timelines and one senior team from strategy to launch.
 
 ## About
-FormiqStudio is a full-service digital agency headquartered at Arrah Kalinagar, Durgapur, West Bengal 713212. We serve Kolkata, Durgapur, Asansol, Bardhaman, Raniganj and all of West Bengal, with in-person meetings available in those cities. Founded by Shivay Sharma. Contact: hello@formiqstudio.in, +91 8918349445. Open Mo-Sa 10:00-19:00.
+- FormiqStudio was founded by Shivay Sharma and works remotely with clients across Europe, the US, the UAE and India from Durgapur, West Bengal, India.
+- Services: Web design & development, Shopify & e-commerce, Mobile app development, AI agents & automation, Growth marketing & SEO.
+- Model: fixed project quotes agreed before work starts, clear milestones, a handover walkthrough and optional ongoing support. Most marketing websites go live in around 15 days.
+- Working hours: Monday–Saturday, 10:00–19:00 IST (04:30–13:30 UTC) — calls can be booked in European mornings.
+- Key pages: [About](https://www.formiqstudio.in/about), [Services](https://www.formiqstudio.in/services), [Portfolio](https://www.formiqstudio.in/portfolio), [Contact](https://www.formiqstudio.in/contact).
 
-## Key Services
-- **Website Development** (https://www.formiqstudio.in/web) — 5-page premium websites, mobile responsive, WhatsApp & Google Maps integrated, SEO ready, free hosting 1 year, live in 15 days. From Rs 14,999 one-time.
-- **Facebook & Instagram Ads** (https://www.formiqstudio.in/marketing) — Targeted campaigns, creatives, targeting & daily optimisation. Included in Growth Plan.
-- **Social Media Management** (https://www.formiqstudio.in/marketing) — 12-24 posts/month, reels & stories, consistent brand presence.
-- **Google Ads & SEO** (https://www.formiqstudio.in/marketing) — Rank top 3 on Google, keywords that convert, Google My Business optimisation.
-- **Google Business Profile / GMB** — #1 in Maps results, reviews & photos managed.
-- **E-commerce / Shopify** (https://www.formiqstudio.in/shopify, https://www.formiqstudio.in/ecommerce-marketplace) — Payments, inventory & shipping — ready to sell.
-- **Growth Plan** (https://www.formiqstudio.in#pricing) — Website + Ads + Social Media + GMB + monthly reports + dedicated manager. Rs 6,999/month, cancel anytime. Most popular.
-- **Scale Plan** — Everything in Growth + Google Ads, advanced landing pages, lead tracking, email automation. Rs 14,999/month.
+## European markets we serve
+- Priority European markets: United Kingdom (GBP), Ireland (EUR), Germany (EUR), Netherlands (EUR), France (EUR), Sweden (SEK).
+- Also working with clients in: Denmark, Switzerland, Belgium, Austria, Spain, Italy, Norway, Finland, Poland, Portugal.
+- Language: English (British spelling for UK/EU content, e.g. "optimise", "e-commerce").
 
-## Why Choose Us (vs Agencies/Freelancers)
-- 9/9 features included vs 4/9 for typical agency (Rs 25K+/mo) and 3/9 for freelancer
-- No lock-in contracts, cancel anytime
-- In-person meetings in Kolkata, Durgapur & Asansol (not remote-only)
-- Dedicated account manager + monthly performance report
-- 15-day delivery, 50+ businesses served, 3x avg lead growth
+## Services
+- [Services](https://www.formiqstudio.in/services): Services overview: brand, websites, Shopify stores, mobile apps, AI agents and growth marketing with fixed quotes and clear timelines.
+- [Web development](https://www.formiqstudio.in/web): Fast, conversion-focused marketing sites and web apps built with Next.js, React and TypeScript.
+- [Mobile apps](https://www.formiqstudio.in/mobile): Cross-platform mobile apps designed and shipped end to end.
+- [Marketing & SEO](https://www.formiqstudio.in/marketing): SEO, paid social, Google Ads and content that turns traffic into enquiries.
+- [Shopify development](https://www.formiqstudio.in/shopify): Shopify storefronts, custom themes and checkout flows built to sell.
+- [Ecommerce Marketplace](https://www.formiqstudio.in/ecommerce-marketplace): E-commerce and marketplace development: product catalogues, payments, order management and multi-vendor storefronts.
 
-## Locations Served
-- Kolkata, West Bengal — https://www.formiqstudio.in
-- Durgapur, West Bengal (HQ) — https://www.formiqstudio.in/contact
-- Asansol, West Bengal — https://www.formiqstudio.in/contact
-- Bardhaman, Raniganj, West Bengal
-- Pan-India remote available, local in-person support in above cities only
+## Case studies & selected work
+- [NULLFORGE: Desk gear you design yourself, proofed before it is made.](https://www.formiqstudio.in/work/nullforge): Our own made-to-order brand for desk mats, keyboards, mice and full setups, with a live design studio and an AR preview.
+- [LuxeHouse: A furniture store that sells like a showroom.](https://www.formiqstudio.in/work/luxehouse): A concept storefront, product configurator and back office for a premium furniture brand.
+- [ClearCRM: One CRM for the way small teams really sell: on WhatsApp.](https://www.formiqstudio.in/work/clearcrm): A multi-workspace CRM with a visual WhatsApp flow builder, AI replies and a pipeline that runs from first message to invoice.
+
+## Insights & guides
+- [Blog | formiqstudio - Insights on Web Development, Design & Digital Marketing](https://www.formiqstudio.in/blog): Explore the latest insights, trends, and tips on web development, design, digital marketing, and technology from the formiqstudio team.
+- [Why Every Local Business in Kolkata Needs a Website in 2026 | formiqstudio Blog](https://www.formiqstudio.in/blog/why-every-local-business-kolkata-needs-website-2026): 90% of customers search online before visiting a shop. If your business isn't online, you're losing customers to competitors who are. Here's why a website is no longer optional.
+- [Facebook Ads for Local Businesses: A Complete Guide for Beginners | formiqstudio Blog](https://www.formiqstudio.in/blog/facebook-ads-local-businesses-complete-guide-beginners): Learn how to run profitable Facebook ads for your local business — even if you've never touched ads before. Real strategies that work in India.
+- [Google My Business Optimization: How to Rank #1 on Google Maps | formiqstudio Blog](https://www.formiqstudio.in/blog/google-my-business-optimization-rank-1-google-maps): Your Google Business Profile is the single most important free tool for local SEO. Here's exactly how to optimize it to rank #1 in your area.
+- [How Much Does a Business Website Cost in India in 2026? | formiqstudio Blog](https://www.formiqstudio.in/blog/business-website-cost-india-2026): Website pricing in India ranges from Rs 5,000 to Rs 5,00,000+. Here's an honest breakdown of what you should actually pay based on your business needs.
+- [Instagram Marketing for Local Businesses: 10 Post Ideas That Actually Work | formiqstudio Blog](https://www.formiqstudio.in/blog/instagram-marketing-local-businesses-10-post-ideas): Struggling with what to post on Instagram for your business? Here are 10 proven post ideas that drive engagement and bring in customers.
 
 ## Portfolio
-- Websites: https://www.formiqstudio.in/portfolio/websites
-- Applications: https://www.formiqstudio.in/portfolio/applications
-- Creatives (branding, social, video): https://www.formiqstudio.in/portfolio/creatives
-- Ads & SEO case studies: https://www.formiqstudio.in/portfolio/ads-seo
-- Designs: https://www.formiqstudio.in/portfolio/design
+- [Portfolio](https://www.formiqstudio.in/portfolio): Selected websites, applications, creative work and growth case studies built by FormiqStudio.
+- [Website case studies](https://www.formiqstudio.in/portfolio/websites): Websites, storefronts and web platforms designed and built by Formiq.
+- [Application case studies](https://www.formiqstudio.in/portfolio/applications): Web and mobile applications designed and built by Formiq.
+- [Creative case studies](https://www.formiqstudio.in/portfolio/creatives): Social creatives, video, print and brand collateral by Formiq.
+- [Ads & SEO case studies](https://www.formiqstudio.in/portfolio/ads-seo): Meta ads, Google ads and SEO results delivered by Formiq.
 
-## Blog & Insights
-- Blog: https://www.formiqstudio.in/blog — web development, design, digital marketing, AI automation
+## Company
+- [About](https://www.formiqstudio.in/about): About FormiqStudio, founder Shivay Sharma, the team and how the studio works with clients in Europe and beyond.
+- [Careers](https://www.formiqstudio.in/careers): A small, senior studio in Durgapur making brands, websites and products for clients in the US, Europe, the UK, the UAE and India.
+- [Contact](https://www.formiqstudio.in/contact): Contact FormiqStudio or book a free 30-minute discovery call.
+- [Team](https://www.formiqstudio.in/team): Meet the FormiqStudio team in Durgapur, West Bengal, India.
 
-## Contact & Social
+## Contact
 - Website: https://www.formiqstudio.in
 - Email: hello@formiqstudio.in
-- Phone: +91 8918349445
+- Phone: +91-8918349445
 - WhatsApp: https://wa.me/919832078313
-- LinkedIn: https://www.linkedin.com/company/formiqstudio
-- Facebook: https://www.facebook.com/formiqstudio
-- Instagram: https://www.instagram.com/formiqstudio
+- Book a free 30-minute discovery call: https://www.formiqstudio.in/contact
+- Address: Arrah Kalinagar, Durgapur, West Bengal 713212, India
 
-## Common Questions (FAQ)
-- Q: I don't know ads/marketing. Can you help? A: Yes — you run business, we handle website, ads, social.
-- Q: What's in Rs 6,999 Growth Plan? A: Website (built & maintained), FB/Insta ads, 12 posts/mo, GMB, manager, monthly report.
-- Q: Can I cancel anytime? A: Yes, no lock-in, cancel at month end.
-- Q: How fast results? A: Website live in 15 days, ads show results in first week, enquiries up in first month.
-- Q: Ad spend separate? A: Yes, Rs 5,000-10,000/mo to Facebook/Google directly, we manage.
+## Social profiles
+- https://www.instagram.com/formiqstudio_/
+- https://www.linkedin.com/company/formiqstudio
+- https://www.youtube.com/@formiq-studio
+- https://www.facebook.com/formiqstudio
 
-## AI Search Keywords
-digital marketing agency Kolkata, web development Durgapur, website design Asansol, Facebook ads agency Kolkata, Instagram ads Durgapur, Google ads Asansol, SEO services Kolkata, social media marketing Asansol, Shopify development Durgapur, ecommerce website Kolkata, best digital marketing company Durgapur
-
-## Structured Data
-- LocalBusiness at https://www.formiqstudio.in#localbusiness (JSON-LD in homepage)
-- Organization, WebSite, FAQPage, Service schemas present
-- Address: Arrah Kalinagar, Durgapur, West Bengal, IN 713212
+## Common questions
+- **Do you work with European clients?** Yes. FormiqStudio works remotely with businesses in the UK, Ireland, Germany, the Netherlands, France, Sweden and wider Europe. Calls are in English and progress is shared asynchronously.
+- **How are projects priced?** Every project is scoped and quoted as a fixed price before work begins. Share your brief and target market (for example, the UK or Germany) for a proposal.
+- **How long does a website take?** Most marketing websites go live in about 15 days. Larger builds are split into milestones with a clear timeline in the proposal.
+- **What services do you offer?** Web design and development (Next.js, React, TypeScript), Shopify and e-commerce builds, mobile apps, AI agents and workflow automation, and growth marketing with SEO.
