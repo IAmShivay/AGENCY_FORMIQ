@@ -3,32 +3,19 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Metadata } from 'next';
 import { getBlogPostsPaginated } from '@/lib/blog';
-import { SEO_CONSTANTS } from '@/lib/seo';
+import { SEO_CONSTANTS, buildPageMetadata } from '@/lib/seo';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import PageHeader from '@/components/studio/PageHeader';
 import { CONTAINER, EYEBROW, FOCUS_RING } from '@/components/studio/ui';
 
-export const metadata: Metadata = {
-  title: 'Blog | formiqstudio - Insights on Web Development, Design & Digital Marketing',
-  description: 'Explore the latest insights, trends, and tips on web development, design, digital marketing, and technology from the formiqstudio team.',
-  openGraph: {
-    title: 'Blog | formiqstudio - Insights on Web Development, Design & Digital Marketing',
-    description: 'Explore the latest insights, trends, and tips on web development, design, digital marketing, and technology from the formiqstudio team.',
-    url: `${SEO_CONSTANTS.SITE_URL}/blog`,
-    siteName: 'formiqstudio',
-    images: [
-      {
-        url: '/images/blog/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'formiqstudio Blog',
-      },
-    ],
-    locale: 'en_IN',
-    type: 'website',
-  },
-  alternates: { canonical: `${SEO_CONSTANTS.SITE_URL}/blog` },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Insights on Web, Design & Marketing',
+  description:
+    'Practical insights on web development, design, Shopify and digital marketing from the FormiqStudio team.',
+  path: '/blog',
+  image: '/images/blog/og-image.jpg',
+  imageAlt: 'FormiqStudio Blog',
+});
 
 export const dynamic = 'force-dynamic';
 

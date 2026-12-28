@@ -12,12 +12,12 @@ import FAQSection from '@/components/landing/FAQSection';
 import FinalCTA from '@/components/landing/FinalCTA';
 
 export const metadata: Metadata = {
-  title: 'FormiqStudio — Brand, website & Shopify studio',
+  title: { absolute: 'FormiqStudio — Brand, website & Shopify studio' },
   description: SEO_CONSTANTS.DEFAULT_DESCRIPTION,
   keywords: ['FormiqStudio', ...SEO_CONSTANTS.KEYWORDS],
   alternates: { canonical: SEO_CONSTANTS.SITE_URL },
   openGraph: {
-    title: 'Formiq — Brand, website & Shopify studio',
+    title: 'FormiqStudio — Brand, website & Shopify studio',
     description: 'Independent design studio for brand identity, websites and Shopify stores. Fixed quotes, clear timelines.',
     url: SEO_CONSTANTS.SITE_URL,
     siteName: 'FormiqStudio',

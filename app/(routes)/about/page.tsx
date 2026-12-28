@@ -1,4 +1,6 @@
+import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
+import { buildPageMetadata } from '@/lib/seo';
 import PageHeader from '@/components/studio/PageHeader';
 import Magnetic from '@/components/studio/Magnetic';
 import { BTN_PRIMARY, CONTAINER, EYEBROW, H2, SECTION_Y, pad2 } from '@/components/studio/ui';
@@ -9,6 +11,13 @@ import OpenSheetButton from '@/components/OpenSheetButton';
 
 
 const WEBSITE_TIMELINE = PRICING_PLANS.find((p) => p.id === 'website')?.timeline ?? '';
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'About Our Studio',
+  description:
+    'Meet FormiqStudio, an independent design and development studio building accessible websites, Shopify stores and digital products for growing brands.',
+  path: '/about',
+});
 
 const facts = [
   { value: String(CLIENT_REGIONS.length), label: `Regions we work with (${CLIENT_REGIONS.join(', ')})` },

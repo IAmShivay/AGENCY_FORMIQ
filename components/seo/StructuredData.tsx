@@ -1,5 +1,3 @@
-import Script from 'next/script';
-
 interface OrganizationData {
   name: string;
   url: string;
@@ -286,12 +284,14 @@ export default function StructuredData({ type, data }: StructuredDataProps) {
 
   const structuredData = generateStructuredData();
 
+  // Render a plain <script> tag (not next/script) so the JSON-LD is present in the
+  // server-rendered HTML that search engines and AI crawlers read.
   return (
-    <Script
+    <script
       id={`structured-data-${type}`}
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(structuredData),
+        __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
       }}
     />
   );

@@ -23,17 +23,18 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (work) {
     const url = `${SEO_CONSTANTS.SITE_URL}${WORK_ROUTE}/${work.slug}`;
     return {
-      title: `${work.client}: ${work.headline} | Formiq`,
+      title: { absolute: `${work.client} Case Study | FormiqStudio` },
       description: work.summary,
       alternates: { canonical: url },
-      openGraph: { title: `${work.client} — Case study`, description: work.summary, url, images: [{ url: work.desktop[0].src, alt: work.desktop[0].alt }] },
+      openGraph: { title: `${work.client} Case Study — FormiqStudio`, description: work.summary, url, images: [{ url: work.desktop[0].src, alt: work.desktop[0].alt }] },
     };
   }
   const study = getCaseStudy(slug);
   if (!study || !isPublished(study)) return {};
   return {
-    title: `${study.client} — Case study | Formiq`,
+    title: { absolute: `${study.client} Case Study | FormiqStudio` },
     description: study.summary,
+    alternates: { canonical: `${SEO_CONSTANTS.SITE_URL}${WORK_ROUTE}/${study.slug}` },
     robots: study.example ? { index: false, follow: false } : undefined,
   };
 }

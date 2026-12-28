@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { Plus, ArrowUpRight } from 'lucide-react';
-import Script from 'next/script';
 import { ENQUIRY_EMAIL } from '@/lib/enquiry-options';
 import { CLIENT_REGIONS_PHRASE } from '@/lib/studio-facts';
 
@@ -53,10 +52,11 @@ const FAQSection = () => {
 
   return (
     <section id="faq" aria-labelledby="faq-title" className="relative pt-10 pb-14 sm:py-28">
-      <Script
+      {/* Plain <script> so the FAQPage JSON-LD is in the server-rendered HTML, not injected after hydration. */}
+      <script
         id="faq-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-[0.85fr,1.15fr] gap-8 md:gap-12 lg:gap-20 items-start">

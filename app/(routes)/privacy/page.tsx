@@ -2,11 +2,14 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, Shield, Lock, Calendar, Mail, Eye, Database, UserCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Privacy Policy | FormiqStudio',
   description: 'Privacy policy explaining how FormiqStudio collects, uses, and protects your personal information.',
-};
+  path: '/privacy',
+  absoluteTitle: true,
+});
 
 export default function PrivacyPage() {
   return (

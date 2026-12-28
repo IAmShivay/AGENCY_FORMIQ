@@ -27,17 +27,11 @@ export const metadata: Metadata = {
   creator: 'FormiqStudio',
   publisher: 'FormiqStudio',
   metadataBase: new URL(SEO_CONSTANTS.SITE_URL),
-  alternates: {
-    canonical: '/',
-    languages: {
-      'en-IN': '/',
-      'en': '/',
-    },
-  },
+  // Canonical URLs are defined per page (see buildPageMetadata in lib/seo.ts) so
+  // child routes never inherit the homepage URL. The homepage sets its own canonical.
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: SEO_CONSTANTS.SITE_URL,
     siteName: 'FormiqStudio',
     title: 'FormiqStudio — Brand, website & Shopify studio',
     description: SEO_CONSTANTS.DEFAULT_DESCRIPTION,

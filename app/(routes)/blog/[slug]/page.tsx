@@ -31,8 +31,12 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
 
   const canonicalUrl = `${SEO_CONSTANTS.SITE_URL}/blog/${post.slug}`;
 
+  // The root layout appends " | FormiqStudio"; only add the brand when the post title is short enough.
+  const title =
+    post.title.length <= 45 ? `${post.title} | FormiqStudio` : post.title.length <= 60 ? post.title : `${post.title.slice(0, 57).trimEnd()}…`;
+
   return {
-    title: `${post.title} | formiqstudio Blog`,
+    title: { absolute: title },
     description: post.excerpt,
     metadataBase: new URL(SEO_CONSTANTS.SITE_URL),
     openGraph: {

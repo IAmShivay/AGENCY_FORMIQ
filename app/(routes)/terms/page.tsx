@@ -2,11 +2,14 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, Shield, FileText, Calendar, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Terms and Conditions | FormiqStudio',
   description: 'Terms and conditions for using FormiqStudio services and website.',
-};
+  path: '/terms',
+  absoluteTitle: true,
+});
 
 export default function TermsPage() {
   return (

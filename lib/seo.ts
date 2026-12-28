@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { STUDIO_ADDRESS } from '@/lib/studio-facts';
 // SEO utility functions and constants
 
@@ -15,7 +16,7 @@ export const SEO_CONSTANTS = {
     'website design Dubai',
     'web design agency UK',
   ],
-  AREA_SERVED: ['European Union', 'United Kingdom', 'United Arab Emirates', 'India'],
+  AREA_SERVED: ['European Union', 'United Kingdom', 'United States', 'United Arab Emirates', 'India'],
   DEFAULT_OG_IMAGE: '/images/og-image.jpg',
   /** Schema.org price tier; real prices depend on the visitor's currency. */
   PRICE_RANGE: '$$',
@@ -58,6 +59,56 @@ export function generateOGImageUrl(imagePath?: string): string {
   
   const cleanPath = imagePath.startsWith('/') ? imagePath : `/${imagePath}`;
   return `${SEO_CONSTANTS.SITE_URL}${cleanPath}`;
+}
+
+export interface PageMetadataOptions {
+  /** Page title; the root layout appends " | FormiqStudio" unless `absoluteTitle` is set. */
+  title: string;
+  description: string;
+  /** Route path starting with "/" — used for the page's own canonical URL. */
+  path: string;
+  keywords?: string[];
+  type?: 'website' | 'article';
+  image?: string;
+  imageAlt?: string;
+  /** Set when `title` already contains the brand name and should not get the layout suffix. */
+  absoluteTitle?: boolean;
+}
+
+/**
+ * Per-page metadata with a self-referencing canonical and matching Open Graph / Twitter tags.
+ * Keeps the root layout from leaking the homepage canonical to every route.
+ */
+export function buildPageMetadata(options: PageMetadataOptions): Metadata {
+  const canonical =
+    options.path === '/' ? SEO_CONSTANTS.SITE_URL : generateCanonicalUrl(options.path);
+  const socialTitle = options.title.includes('FormiqStudio')
+    ? options.title
+    : `${options.title} | ${SEO_CONSTANTS.SITE_NAME}`;
+  const image = options.image ?? SEO_CONSTANTS.DEFAULT_OG_IMAGE;
+  const imageAlt = options.imageAlt ?? 'FormiqStudio, brand, website and Shopify studio';
+
+  return {
+    title: options.absoluteTitle ? { absolute: options.title } : options.title,
+    description: options.description,
+    ...(options.keywords?.length ? { keywords: options.keywords } : {}),
+    alternates: { canonical },
+    openGraph: {
+      title: socialTitle,
+      description: options.description,
+      url: canonical,
+      siteName: SEO_CONSTANTS.SITE_NAME,
+      images: [{ url: image, width: 1200, height: 630, alt: imageAlt }],
+      locale: 'en_IN',
+      type: options.type ?? 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: socialTitle,
+      description: options.description,
+      images: [image],
+    },
+  };
 }
 
 export function generateBreadcrumbStructuredData(breadcrumbs: Array<{ name: string; url: string }>) {
