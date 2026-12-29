@@ -37,6 +37,11 @@ Allow: /portfolio/creatives
 Allow: /portfolio/ads-seo
 Allow: /portfolio/design
 
+# Europe market landing pages
+Allow: /europe
+Allow: /web-design-uk
+Allow: /shopify-agency-germany
+
 # Disallow admin and user areas
 Disallow: /admin
 Disallow: /user

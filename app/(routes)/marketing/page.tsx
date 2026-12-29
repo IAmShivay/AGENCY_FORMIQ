@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import DigitalSolutionsServices from "@/components/genral";
 import { buildPageMetadata } from '@/lib/seo';
+import PageSeoContent from '@/components/seo/PageSeoContent';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Digital Marketing',
@@ -10,5 +11,8 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function DigitalMarketingPage() {
-    return <DigitalSolutionsServices />;
+    return <>
+      <DigitalSolutionsServices />
+      <PageSeoContent path="/marketing" />
+    </>;
 }

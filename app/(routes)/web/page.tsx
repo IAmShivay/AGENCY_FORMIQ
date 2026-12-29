@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import ProcessPage from "@/components/web";
 import { buildPageMetadata } from '@/lib/seo';
+import PageSeoContent from '@/components/seo/PageSeoContent';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Web Development',
@@ -10,5 +11,8 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function WebDevelopmentPage() {
-  return <ProcessPage />;
+  return <>
+      <ProcessPage />
+      <PageSeoContent path="/web" />
+    </>;
 }

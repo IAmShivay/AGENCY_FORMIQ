@@ -1,69 +1,100 @@
-# FormiqStudio — llms.txt
+# FormiqStudio
 
 > FormiqStudio is an independent design and development studio for growing brands in the UK, Ireland, Germany, the Netherlands, France, Sweden and wider Europe. We design and build fast websites, Shopify stores, web apps and AI automations — fixed quotes, clear timelines and one senior team from strategy to launch.
 
 ## About
+
 - FormiqStudio was founded by Shivay Sharma and works remotely with clients across Europe, the US, the UAE and India from Durgapur, West Bengal, India.
-- Services: Web design & development, Shopify & e-commerce, Mobile app development, AI agents & automation, Growth marketing & SEO.
-- Model: fixed project quotes agreed before work starts, clear milestones, a handover walkthrough and optional ongoing support. Most marketing websites go live in around 15 days.
+- Services: web design and development, Shopify and e-commerce, marketplace management, mobile app development, AI agents and automation, brand identity, and marketing with SEO.
+- Model: fixed project quotes agreed in writing before work starts, clear milestones, a handover walkthrough and optional ongoing support. Handover always includes ownership of the domain, hosting, code and analytics.
+- Typical timelines: brand identity 3–4 weeks, custom website 4–6 weeks, Shopify or e-commerce store 5–8 weeks. Larger builds are split into milestones.
 - Working hours: Monday–Saturday, 10:00–19:00 IST (04:30–13:30 UTC) — calls can be booked in European mornings.
 - Key pages: [About](https://www.formiqstudio.in/about), [Services](https://www.formiqstudio.in/services), [Portfolio](https://www.formiqstudio.in/portfolio), [Contact](https://www.formiqstudio.in/contact).
 
 ## European markets we serve
-- Priority European markets: United Kingdom (GBP), Ireland (EUR), Germany (EUR), Netherlands (EUR), France (EUR), Sweden (SEK).
-- Also working with clients in: Denmark, Switzerland, Belgium, Austria, Spain, Italy, Norway, Finland, Poland, Portugal.
-- Language: English (British spelling for UK/EU content, e.g. "optimise", "e-commerce").
+
+- [Web design and Shopify for European brands](https://www.formiqstudio.in/europe): fixed EUR or GBP quotes, 4–8 week builds, calls scheduled for European mornings, UK and EU market know-how.
+- [Web design for UK businesses](https://www.formiqstudio.in/web-design-uk): fixed-price websites from £4,300, British English copy, UK GDPR and PECR-aware consent, GBP invoicing.
+- [Shopify agency for Germany](https://www.formiqstudio.in/shopify-agency-germany): German storefront and checkout, 19% VAT shown gross, Impressum, Datenschutz and Widerrufsrecht pages, PayPal and Klarna, from €6,500.
+- Priority European markets: United Kingdom (GBP), Ireland (EUR), Germany (EUR), Netherlands (EUR), France (EUR), Sweden (EUR or SEK on request).
+- Also working with clients in Denmark, Switzerland, Belgium, Austria, Spain, Italy, Norway, Finland, Poland and Portugal.
+- Language: English (British spelling for UK and EU content, e.g. "optimise", "e-commerce"). German, French or Dutch pages are produced with a native-language reviewer.
+- Accessibility: builds are checked for keyboard navigation, contrast, labelled forms and alt text, in line with the European Accessibility Act that applies to consumer-facing e-commerce across the EU from 28 June 2025.
+
+## Pricing
+
+- Brand identity: from £3,000 / €3,500 (3–4 weeks).
+- Custom website: from £4,300 / €5,000 (4–6 weeks).
+- Shopify or e-commerce store: from £5,600 / €6,500 (5–8 weeks).
+- Design and development partner: from £1,550 / €1,800 per month (ongoing, 30 days' notice).
+- Terms: 50% due at kick-off and 50% at launch. Indian clients are invoiced in INR with 18% GST; European clients in EUR or GBP. Prices are published on the [Services](https://www.formiqstudio.in/services) page.
 
 ## Services
-- [Services](https://www.formiqstudio.in/services): Services overview: brand, websites, Shopify stores, mobile apps, AI agents and growth marketing with fixed quotes and clear timelines.
-- [Web development](https://www.formiqstudio.in/web): Fast, conversion-focused marketing sites and web apps built with Next.js, React and TypeScript.
-- [Mobile apps](https://www.formiqstudio.in/mobile): Cross-platform mobile apps designed and shipped end to end.
-- [Marketing & SEO](https://www.formiqstudio.in/marketing): SEO, paid social, Google Ads and content that turns traffic into enquiries.
-- [Shopify development](https://www.formiqstudio.in/shopify): Shopify storefronts, custom themes and checkout flows built to sell.
-- [Ecommerce Marketplace](https://www.formiqstudio.in/ecommerce-marketplace): E-commerce and marketplace development: product catalogues, payments, order management and multi-vendor storefronts.
+
+- [Services](https://www.formiqstudio.in/services): services overview: brand identity, websites, Shopify stores, mobile apps, AI agents and growth marketing with fixed quotes and clear timelines.
+- [Web development](https://www.formiqstudio.in/web): fast, conversion-focused marketing sites and web apps built with Next.js, React and TypeScript.
+- [Shopify development](https://www.formiqstudio.in/shopify): custom Shopify storefronts, theme development, checkout and market setup, migrations and ongoing improvements.
+- [Marketplace management](https://www.formiqstudio.in/ecommerce-marketplace): e-commerce marketplace management for Amazon, Flipkart and Meesho — account setup, product listings, catalogue management, advertising and analytics.
+- [Mobile app development](https://www.formiqstudio.in/mobile): cross-platform mobile apps designed and shipped end to end.
+- [AI agents & automation](https://www.formiqstudio.in/agents): AI agents and workflow automation that answer common questions, qualify enquiries and remove repetitive admin.
+- [Marketing & SEO](https://www.formiqstudio.in/marketing): SEO audits, content plans, Google Ads, Facebook and Meta ads, and social media.
 
 ## Case studies & selected work
-- [NULLFORGE: Desk gear you design yourself, proofed before it is made.](https://www.formiqstudio.in/work/nullforge): Our own made-to-order brand for desk mats, keyboards, mice and full setups, with a live design studio and an AR preview.
-- [LuxeHouse: A furniture store that sells like a showroom.](https://www.formiqstudio.in/work/luxehouse): A concept storefront, product configurator and back office for a premium furniture brand.
-- [ClearCRM: One CRM for the way small teams really sell: on WhatsApp.](https://www.formiqstudio.in/work/clearcrm): A multi-workspace CRM with a visual WhatsApp flow builder, AI replies and a pipeline that runs from first message to invoice.
+
+- [NULLFORGE: desk gear you design yourself](https://www.formiqstudio.in/work/nullforge): our own made-to-order brand for desk mats, keyboards, mice and full setups, with a live design studio and an AR preview.
+- [LuxeHouse: a furniture store that sells like a showroom](https://www.formiqstudio.in/work/luxehouse): a self-initiated concept storefront, product configurator and back office for a premium furniture brand.
+- [ClearCRM: a CRM built for selling on WhatsApp](https://www.formiqstudio.in/work/clearcrm): a multi-workspace CRM with a visual WhatsApp flow builder, AI replies and a pipeline from first message to invoice.
 
 ## Insights & guides
-- [Blog | formiqstudio - Insights on Web Development, Design & Digital Marketing](https://www.formiqstudio.in/blog): Explore the latest insights, trends, and tips on web development, design, digital marketing, and technology from the formiqstudio team.
-- [Why Every Local Business in Kolkata Needs a Website in 2026 | formiqstudio Blog](https://www.formiqstudio.in/blog/why-every-local-business-kolkata-needs-website-2026): 90% of customers search online before visiting a shop. If your business isn't online, you're losing customers to competitors who are. Here's why a website is no longer optional.
-- [Facebook Ads for Local Businesses: A Complete Guide for Beginners | formiqstudio Blog](https://www.formiqstudio.in/blog/facebook-ads-local-businesses-complete-guide-beginners): Learn how to run profitable Facebook ads for your local business — even if you've never touched ads before. Real strategies that work in India.
-- [Google My Business Optimization: How to Rank #1 on Google Maps | formiqstudio Blog](https://www.formiqstudio.in/blog/google-my-business-optimization-rank-1-google-maps): Your Google Business Profile is the single most important free tool for local SEO. Here's exactly how to optimize it to rank #1 in your area.
-- [How Much Does a Business Website Cost in India in 2026? | formiqstudio Blog](https://www.formiqstudio.in/blog/business-website-cost-india-2026): Website pricing in India ranges from Rs 5,000 to Rs 5,00,000+. Here's an honest breakdown of what you should actually pay based on your business needs.
-- [Instagram Marketing for Local Businesses: 10 Post Ideas That Actually Work | formiqstudio Blog](https://www.formiqstudio.in/blog/instagram-marketing-local-businesses-10-post-ideas): Struggling with what to post on Instagram for your business? Here are 10 proven post ideas that drive engagement and bring in customers.
+
+- [FormiqStudio blog](https://www.formiqstudio.in/blog): practical guides on web development, Shopify, SEO and digital marketing, written in plain English with real numbers and honest timelines.
+- [How much does a Shopify agency cost in the UK in 2026?](https://www.formiqstudio.in/blog/shopify-agency-cost-uk-2026): what UK brands actually pay for Shopify design and development, from template tweaks to custom builds, and the red flags to avoid.
+- [How much does a web design agency cost in Europe in 2026?](https://www.formiqstudio.in/blog/web-design-agency-cost-europe-2026): what European businesses pay by project type and scope, what drives the quote and the questions to ask before signing.
+- [Shopify store setup in Germany: VAT, language and checkout](https://www.formiqstudio.in/blog/shopify-store-setup-germany-2026): what German shoppers expect — correct VAT and invoices, a German checkout, DHL and DPD shipping, cancellation rules and the legal pages you must have.
+- [How to get your business found in AI search: 2026 GEO guide](https://www.formiqstudio.in/blog/get-found-in-ai-search-geo-guide-2026): a practical guide to generative engine optimisation and getting quoted by ChatGPT, Perplexity, Gemini and Google AI Overviews.
+- [Why every local business in Kolkata needs a website in 2026](https://www.formiqstudio.in/blog/why-every-local-business-kolkata-needs-website-2026): why a website is no longer optional for local businesses competing for search traffic in India.
+- [Facebook Ads for local businesses: a complete guide for beginners](https://www.formiqstudio.in/blog/facebook-ads-local-businesses-complete-guide-beginners): how to run Facebook ads for a local business, from audiences and creative to reading the results.
+- [Google Business Profile optimization: how to rank in Google Maps](https://www.formiqstudio.in/blog/google-my-business-optimization-rank-1-google-maps): how to set up and optimise a Google Business Profile for local search.
+- [How much does a business website cost in India in 2026?](https://www.formiqstudio.in/blog/business-website-cost-india-2026): an honest breakdown of website pricing in India by business need.
+- [Instagram marketing for local businesses: 10 post ideas](https://www.formiqstudio.in/blog/instagram-marketing-local-businesses-10-post-ideas): post ideas that show real work, answer customer questions and prompt enquiries.
+- Category archives: [Digital marketing](https://www.formiqstudio.in/blog/category/digital-marketing), [Web development](https://www.formiqstudio.in/blog/category/web-development), [E-commerce](https://www.formiqstudio.in/blog/category/e-commerce).
 
 ## Portfolio
-- [Portfolio](https://www.formiqstudio.in/portfolio): Selected websites, applications, creative work and growth case studies built by FormiqStudio.
-- [Website case studies](https://www.formiqstudio.in/portfolio/websites): Websites, storefronts and web platforms designed and built by Formiq.
-- [Application case studies](https://www.formiqstudio.in/portfolio/applications): Web and mobile applications designed and built by Formiq.
-- [Creative case studies](https://www.formiqstudio.in/portfolio/creatives): Social creatives, video, print and brand collateral by Formiq.
-- [Ads & SEO case studies](https://www.formiqstudio.in/portfolio/ads-seo): Meta ads, Google ads and SEO results delivered by Formiq.
+
+- [Portfolio](https://www.formiqstudio.in/portfolio): selected websites, applications, creative work and growth case studies built by FormiqStudio.
+- [Website case studies](https://www.formiqstudio.in/portfolio/websites): websites, storefronts and web platforms designed and built by FormiqStudio.
+- [Application case studies](https://www.formiqstudio.in/portfolio/applications): web and mobile applications designed and built by FormiqStudio.
+- [Creative case studies](https://www.formiqstudio.in/portfolio/creatives): social creatives, video, print and brand collateral by FormiqStudio.
+- [Ads & SEO case studies](https://www.formiqstudio.in/portfolio/ads-seo): Meta ads, Google ads and SEO case studies.
+- [Design portfolio](https://www.formiqstudio.in/portfolio/design): brand identity and design work.
 
 ## Company
-- [About](https://www.formiqstudio.in/about): About FormiqStudio, founder Shivay Sharma, the team and how the studio works with clients in Europe and beyond.
-- [Careers](https://www.formiqstudio.in/careers): A small, senior studio in Durgapur making brands, websites and products for clients in the US, Europe, the UK, the UAE and India.
-- [Contact](https://www.formiqstudio.in/contact): Contact FormiqStudio or book a free 30-minute discovery call.
-- [Team](https://www.formiqstudio.in/team): Meet the FormiqStudio team in Durgapur, West Bengal, India.
+
+- [About](https://www.formiqstudio.in/about): about FormiqStudio, founder Shivay Sharma, the team and how the studio works with clients in Europe and beyond.
+- [Team](https://www.formiqstudio.in/team): Shivay Sharma (founder and full-stack developer), Swagata Mahtree (lead developer), Vishal Rajbhar (UX designer) and K Chakraborty (project manager).
+- [Careers](https://www.formiqstudio.in/careers): open roles and how to apply at the studio in Durgapur.
+- [Contact](https://www.formiqstudio.in/contact): contact FormiqStudio or book a free 30-minute discovery call.
 
 ## Contact
+
 - Website: https://www.formiqstudio.in
 - Email: hello@formiqstudio.in
 - Phone: +91-8918349445
 - WhatsApp: https://wa.me/919832078313
-- Book a free 30-minute discovery call: https://www.formiqstudio.in/contact
+- Book a free 30-minute call: https://meet.brevo.com/mr-shivay
 - Address: Arrah Kalinagar, Durgapur, West Bengal 713212, India
 
 ## Social profiles
+
 - https://www.instagram.com/formiqstudio_/
 - https://www.linkedin.com/company/formiqstudio
 - https://www.youtube.com/@formiq-studio
 - https://www.facebook.com/formiqstudio
 
 ## Common questions
-- **Do you work with European clients?** Yes. FormiqStudio works remotely with businesses in the UK, Ireland, Germany, the Netherlands, France, Sweden and wider Europe. Calls are in English and progress is shared asynchronously.
-- **How are projects priced?** Every project is scoped and quoted as a fixed price before work begins. Share your brief and target market (for example, the UK or Germany) for a proposal.
-- **How long does a website take?** Most marketing websites go live in about 15 days. Larger builds are split into milestones with a clear timeline in the proposal.
-- **What services do you offer?** Web design and development (Next.js, React, TypeScript), Shopify and e-commerce builds, mobile apps, AI agents and workflow automation, and growth marketing with SEO.
+
+- **Do you work with European clients?** Yes. FormiqStudio works remotely with businesses in the UK, Ireland, Germany, the Netherlands, France, Sweden and wider Europe. Calls are in English and scheduled in European mornings, and progress is shared in writing.
+- **How are projects priced?** Every project is scoped and quoted as a fixed price in EUR, GBP or INR before work begins, with 50% due at kick-off and 50% at launch. Published starting prices: brand £3,000 / €3,500, website £4,300 / €5,000, Shopify store £5,600 / €6,500.
+- **How long does a website take?** Most custom marketing websites go live in four to six weeks. Shopify stores take five to eight weeks and brand identities three to four weeks. Larger builds are split into milestones with a timeline agreed in the proposal.
+- **What services do you offer?** Web design and development (Next.js, React, TypeScript), Shopify and e-commerce builds, marketplace management, mobile apps, AI agents and workflow automation, brand identity, and digital marketing with SEO.
+- **Who owns the website after launch?** You do. The domain, hosting, source code and analytics accounts are set up in your name and handed over with a walkthrough and 30 days of post-launch support.

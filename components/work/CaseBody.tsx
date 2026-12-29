@@ -20,8 +20,9 @@ interface CaseBodyProps {
   onStart?: () => void;
 }
 
+/** Section labels double as real h2 headings so the page keeps an h1 → h2 → h3 outline. */
 const Label = ({ index, children }: { index: number; children: string }) => (
-  <p className={`${EYEBROW} lg:col-span-4`}>({pad2(index)}) {children}</p>
+  <h2 className={`${EYEBROW} lg:col-span-4`}>({pad2(index)}) {children}</h2>
 );
 
 export default function CaseBody({ project, titleId, asPage = false, onNext, onStart }: CaseBodyProps) {

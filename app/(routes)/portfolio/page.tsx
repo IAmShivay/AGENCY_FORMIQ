@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Portfolio from '@/components/Portfolio';
 import { buildPageMetadata } from '@/lib/seo';
+import PageSeoContent from '@/components/seo/PageSeoContent';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Portfolio & Case Studies',
@@ -10,5 +11,8 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function PortfolioPage() {
-  return <Portfolio />;
+  return <>
+      <Portfolio />
+      <PageSeoContent path="/portfolio" />
+    </>;
 }

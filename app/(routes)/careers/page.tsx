@@ -5,18 +5,18 @@ import ApplyForm from '@/components/careers/ApplyForm';
 import { CAREERS_INTRO, HIRING_STEPS, NO_ROLES_COPY, PRINCIPLES } from '@/components/careers/careers-copy';
 import { CONTAINER, EYEBROW, FOCUS_RING, H1, H2, SECTION_Y, pad2 } from '@/components/studio/ui';
 import { CAREERS_ROUTE, getOpenRoles, roleHref, type JobOpening } from '@/lib/careers';
-import { SEO_CONSTANTS } from '@/lib/seo';
+import { buildPageMetadata } from '@/lib/seo';
 
 export const revalidate = 0;
 
 const APPLY_ANCHOR = 'apply';
 
-export const metadata: Metadata = {
-  title: 'Careers',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Careers at FormiqStudio — Design & Development Roles',
   description: CAREERS_INTRO,
-  alternates: { canonical: `${SEO_CONSTANTS.SITE_URL}${CAREERS_ROUTE}` },
-  openGraph: { title: 'Careers at Formiq', description: CAREERS_INTRO, url: `${SEO_CONSTANTS.SITE_URL}${CAREERS_ROUTE}` },
-};
+  path: CAREERS_ROUTE,
+  absoluteTitle: true,
+});
 
 const groupByTeam = (roles: JobOpening[]) =>
   roles.reduce<Record<string, JobOpening[]>>((acc, r) => ({ ...acc, [r.team]: [...(acc[r.team] ?? []), r] }), {});

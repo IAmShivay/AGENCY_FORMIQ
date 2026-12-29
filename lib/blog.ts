@@ -1,4 +1,5 @@
 import { supabase } from './supabaseClient';
+import { LOCAL_BLOG_POSTS } from '@/content/blog/posts';
 
 // Types for blog data
 export interface Author {
@@ -9,6 +10,11 @@ export interface Author {
   bio: string;
 }
 
+export interface BlogFaq {
+  question: string;
+  answer: string;
+}
+
 export interface BlogPost {
   id: string;
   title: string;
@@ -16,11 +22,14 @@ export interface BlogPost {
   excerpt: string;
   content: string;
   date: string;
+  updated?: string;
   coverImage: string;
   category: string;
   tags: string[];
   author: Author;
   readingTime: number;
+  /** Genuine Q&A pairs, emitted as FAQPage JSON-LD. */
+  faqs?: BlogFaq[];
 }
 
 // Sample authors for fallback data
@@ -363,6 +372,7 @@ const BLOG_POST_SELECT = `
   excerpt,
   content,
   created_at,
+  updated_at,
   cover_image,
   category,
   tags,
@@ -399,12 +409,34 @@ function mapSupabasePost(post: any): BlogPost {
     excerpt: post.excerpt,
     content: post.content,
     date: post.created_at,
+    updated: post.updated_at ?? undefined,
     coverImage: post.cover_image,
     category: post.category,
     tags: post.tags || [],
     readingTime: post.reading_time,
     author: normalizeAuthor(post.blog_authors),
+    faqs: Array.isArray(post.faqs) ? post.faqs : undefined,
   };
+}
+
+/** Newest first, by publish and last-updated date. */
+function byNewest(a: BlogPost, b: BlogPost): number {
+  const aTime = new Date(a.updated || a.date).getTime();
+  const bTime = new Date(b.updated || b.date).getTime();
+  return bTime - aTime;
+}
+
+/**
+ * Merge repo-local editorial posts with posts from Supabase.
+ * A Supabase post wins if both share a slug, so editors can override a local article from the CMS.
+ */
+function withLocalPosts(posts: BlogPost[]): BlogPost[] {
+  const merged = new Map<string, BlogPost>();
+  for (const post of posts) merged.set(post.slug, post);
+  for (const post of LOCAL_BLOG_POSTS) {
+    if (!merged.has(post.slug)) merged.set(post.slug, post);
+  }
+  return Array.from(merged.values()).sort(byNewest);
 }
 
 // Function to get all blog posts
@@ -417,13 +449,13 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
 
     if (error) {
       console.error('Error fetching blog posts:', error);
-      return fallbackPosts;
+      return withLocalPosts(fallbackPosts);
     }
 
-    return (data || []).map(mapSupabasePost);
+    return withLocalPosts((data || []).map(mapSupabasePost));
   } catch (error) {
     console.error('Error in getBlogPosts:', error);
-    return fallbackPosts;
+    return withLocalPosts(fallbackPosts);
   }
 }
 
@@ -431,29 +463,10 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
 const POSTS_PER_PAGE = 9;
 
 export async function getBlogPostsPaginated(page: number = 1): Promise<{ posts: BlogPost[]; total: number; perPage: number }> {
+  // Paginate in memory so local editorial posts and CMS posts share one ordering.
+  const posts = await getBlogPosts();
   const from = (page - 1) * POSTS_PER_PAGE;
-  const to = from + POSTS_PER_PAGE - 1;
-
-  try {
-    const { data, error, count } = await supabase
-      .from('blog_posts')
-      .select(BLOG_POST_SELECT, { count: 'exact' })
-      .order('created_at', { ascending: false })
-      .range(from, to);
-
-    if (error) {
-      console.error('Error fetching paginated blog posts:', error);
-      const sliced = fallbackPosts.slice(from, to + 1);
-      return { posts: sliced, total: fallbackPosts.length, perPage: POSTS_PER_PAGE };
-    }
-
-    const posts = (data || []).map(mapSupabasePost);
-    return { posts, total: count ?? 0, perPage: POSTS_PER_PAGE };
-  } catch (error) {
-    console.error('Error in getBlogPostsPaginated:', error);
-    const sliced = fallbackPosts.slice(from, to + 1);
-    return { posts: sliced, total: fallbackPosts.length, perPage: POSTS_PER_PAGE };
-  }
+  return { posts: posts.slice(from, from + POSTS_PER_PAGE), total: posts.length, perPage: POSTS_PER_PAGE };
 }
 
 // Function to get a single blog post by slug
@@ -463,18 +476,14 @@ export async function getBlogPost(slug: string): Promise<BlogPost | null> {
       .from('blog_posts')
       .select(BLOG_POST_SELECT)
       .eq('slug', slug)
-      .single();
+      .maybeSingle();
 
-    if (error || !data) {
-      console.error('Error fetching blog post:', error);
-      return fallbackPosts.find(post => post.slug === slug) || null;
-    }
-
-    return mapSupabasePost(data);
+    if (!error && data) return mapSupabasePost(data);
+    if (error) console.error('Error fetching blog post:', error);
   } catch (error) {
     console.error('Error in getBlogPost:', error);
-    return fallbackPosts.find(post => post.slug === slug) || null;
   }
+  return LOCAL_BLOG_POSTS.find((post) => post.slug === slug) || fallbackPosts.find((post) => post.slug === slug) || null;
 }
 
 // Function to get blog posts by category (case- and hyphen-insensitive)
@@ -486,29 +495,11 @@ export async function getBlogPostsByCategory(category: string): Promise<BlogPost
 
 // Function to get related posts (same category, excluding the current post)
 export async function getRelatedPosts(currentSlug: string, category: string): Promise<BlogPost[]> {
-  try {
-    const { data, error } = await supabase
-      .from('blog_posts')
-      .select(BLOG_POST_SELECT)
-      .eq('category', category)
-      .neq('slug', currentSlug)
-      .order('created_at', { ascending: false })
-      .limit(3);
-
-    if (error) {
-      console.error('Error fetching related posts:', error);
-      return fallbackPosts
-        .filter(post => post.category === category && post.slug !== currentSlug)
-        .slice(0, 3);
-    }
-
-    return (data || []).map(mapSupabasePost);
-  } catch (error) {
-    console.error('Error in getRelatedPosts:', error);
-    return fallbackPosts
-      .filter(post => post.category === category && post.slug !== currentSlug)
-      .slice(0, 3);
-  }
+  const targetSlug = slugifyTaxonomy(category);
+  const posts = await getBlogPosts();
+  return posts
+    .filter((post) => post.slug !== currentSlug && slugifyTaxonomy(post.category) === targetSlug)
+    .slice(0, 3);
 }
 
 // Function to get blog posts by tag (case- and hyphen-insensitive)
@@ -522,36 +513,14 @@ export async function getBlogPostsByTag(tag: string): Promise<BlogPost[]> {
 
 // Function to search blog posts
 export async function searchBlogPosts(query: string): Promise<BlogPost[]> {
-  try {
-    const searchTerm = query.toLowerCase();
-
-    const { data, error } = await supabase
-      .from('blog_posts')
-      .select(BLOG_POST_SELECT)
-      .or(`title.ilike.%${searchTerm}%,excerpt.ilike.%${searchTerm}%,content.ilike.%${searchTerm}%`)
-      .order('created_at', { ascending: false });
-
-    if (error) {
-      console.error('Error searching blog posts:', error);
-      return fallbackPosts.filter(post =>
-        post.title.toLowerCase().includes(searchTerm) ||
-        post.excerpt.toLowerCase().includes(searchTerm) ||
-        post.content.toLowerCase().includes(searchTerm) ||
-        post.tags.some(tag => tag.toLowerCase().includes(searchTerm))
-      );
-    }
-
-    return (data || []).map(mapSupabasePost);
-  } catch (error) {
-    console.error('Error in searchBlogPosts:', error);
-    const searchTerm = query.toLowerCase();
-    return fallbackPosts.filter(post =>
-      post.title.toLowerCase().includes(searchTerm) ||
-      post.excerpt.toLowerCase().includes(searchTerm) ||
-      post.content.toLowerCase().includes(searchTerm) ||
-      post.tags.some(tag => tag.toLowerCase().includes(searchTerm))
-    );
-  }
+  const searchTerm = query.toLowerCase();
+  const posts = await getBlogPosts();
+  return posts.filter(post =>
+    post.title.toLowerCase().includes(searchTerm) ||
+    post.excerpt.toLowerCase().includes(searchTerm) ||
+    post.content.toLowerCase().includes(searchTerm) ||
+    post.tags.some(tag => tag.toLowerCase().includes(searchTerm))
+  );
 }
 
 // Function to get all unique categories (deduplicated by slug)
@@ -580,4 +549,25 @@ export async function getAllTags(): Promise<string[]> {
     }
   }
   return Array.from(bySlug.values());
+}
+
+/**
+ * Tags that deserve a place in the sitemap: only those with at least two posts.
+ * Single-post tag pages still exist, but are noindexed to avoid thin archive pages.
+ */
+export async function getIndexableTags(): Promise<string[]> {
+  const posts = await getBlogPosts();
+  const counts = new Map<string, { label: string; count: number }>();
+  for (const post of posts) {
+    for (const tag of post.tags) {
+      const slug = slugifyTaxonomy(tag);
+      if (!slug) continue;
+      const entry = counts.get(slug);
+      if (entry) entry.count += 1;
+      else counts.set(slug, { label: tag.trim(), count: 1 });
+    }
+  }
+  return Array.from(counts.values())
+    .filter((entry) => entry.count >= 2)
+    .map((entry) => entry.label);
 }

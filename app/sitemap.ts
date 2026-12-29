@@ -1,13 +1,13 @@
 import { CAREERS_ROUTE, getOpenRoles, roleHref } from '@/lib/careers';
 import { SECTIONS, caseHref, loadSection, type SectionKey } from '@/lib/portfolio-cases';
 import { MetadataRoute } from 'next';
-import { getBlogPosts, getAllTags, getAllCategories, slugifyTaxonomy } from '@/lib/blog';
+import { getBlogPosts, getIndexableTags, getAllCategories, slugifyTaxonomy } from '@/lib/blog';
 import { DEAD_PUBLIC_ROUTES, matchesPathPrefix } from '@/lib/route-config';
 import { SEO_CONSTANTS } from '@/lib/seo';
 import { WORK, WORK_ROUTE } from '@/lib/work';
+import { MARKET_PAGES } from '@/content/seo/market-pages';
 
-const STATIC_PAGES_LAST_MODIFIED = new Date('2026-11-05');
-
+const STATIC_PAGES_LAST_MODIFIED = new Date('2026-12-29');
 
 function isDeadRoute(url: string): boolean {
   return matchesPathPrefix(new URL(url).pathname, DEAD_PUBLIC_ROUTES);
@@ -15,8 +15,47 @@ function isDeadRoute(url: string): boolean {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SEO_CONSTANTS.SITE_URL;
-  
-  // Static pages — priority tuned for local SEO & AI discovery
+
+  // Dynamic blog pages. Authors publish in code or in the CMS, so the newest post sets
+  // the lastmod date for /blog and the taxonomy archives.
+  let blogPages: MetadataRoute.Sitemap = [];
+  let tagPages: MetadataRoute.Sitemap = [];
+  let categoryPages: MetadataRoute.Sitemap = [];
+  let blogLastModified = STATIC_PAGES_LAST_MODIFIED;
+
+  try {
+    const posts = await getBlogPosts();
+    if (posts.length > 0) {
+      blogLastModified = new Date(posts[0].updated || posts[0].date);
+    }
+    blogPages = posts.map((post) => ({
+      url: `${baseUrl}/blog/${post.slug}`,
+      lastModified: new Date(post.updated || post.date),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    }));
+
+    // Only tags with two or more posts are indexable and listed here; single-post tags are noindex.
+    const tags = await getIndexableTags();
+    tagPages = tags.map((tag) => ({
+      url: `${baseUrl}/blog/tag/${slugifyTaxonomy(tag)}`,
+      lastModified: blogLastModified,
+      changeFrequency: 'weekly' as const,
+      priority: 0.5,
+    }));
+
+    const categories = await getAllCategories();
+    categoryPages = categories.map((category) => ({
+      url: `${baseUrl}/blog/category/${slugifyTaxonomy(category)}`,
+      lastModified: blogLastModified,
+      changeFrequency: 'weekly' as const,
+      priority: 0.7,
+    }));
+  } catch (error) {
+    console.error('Error fetching blog data for sitemap:', error);
+  }
+
+  // Static pages — priority tuned for search & AI discovery. Primary pages come first.
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
@@ -47,6 +86,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: STATIC_PAGES_LAST_MODIFIED,
       changeFrequency: 'monthly' as const,
       priority: 0.8,
+    })),
+    // Europe market landing pages
+    ...Object.values(MARKET_PAGES).map((page) => ({
+      url: `${baseUrl}${page.path}`,
+      lastModified: STATIC_PAGES_LAST_MODIFIED,
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
     })),
     {
       url: `${baseUrl}${CAREERS_ROUTE}`,
@@ -87,7 +133,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/blog`,
-      lastModified: STATIC_PAGES_LAST_MODIFIED,
+      lastModified: blogLastModified,
       changeFrequency: 'daily' as const,
       priority: 0.9,
     },
@@ -139,54 +185,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     },
-    {
-      url: `${baseUrl}/privacy`,
-      lastModified: STATIC_PAGES_LAST_MODIFIED,
-      changeFrequency: 'yearly' as const,
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/terms`,
-      lastModified: STATIC_PAGES_LAST_MODIFIED,
-      changeFrequency: 'yearly' as const,
-      priority: 0.3,
-    },
+    // /privacy and /terms stay crawlable and linked in the footer, but are left out of the
+    // sitemap because they are legal reference pages rather than search targets.
   ];
-
-  // Dynamic blog pages
-  let blogPages: MetadataRoute.Sitemap = [];
-  let tagPages: MetadataRoute.Sitemap = [];
-  let categoryPages: MetadataRoute.Sitemap = [];
-  
-  try {
-    const posts = await getBlogPosts();
-    blogPages = posts.map((post) => ({
-      url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: new Date(post.date),
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    }));
-
-    // Blog tag pages
-    const tags = await getAllTags();
-    tagPages = tags.map((tag) => ({
-      url: `${baseUrl}/blog/tag/${slugifyTaxonomy(tag)}`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.6,
-    }));
-
-    // Blog category pages
-    const categories = await getAllCategories();
-    categoryPages = categories.map((category) => ({
-      url: `${baseUrl}/blog/category/${slugifyTaxonomy(category)}`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.6,
-    }));
-  } catch (error) {
-    console.error('Error fetching blog data for sitemap:', error);
-  }
 
   const [caseGroups, roles] = await Promise.all([
     Promise.all((Object.keys(SECTIONS) as SectionKey[]).map(loadSection)),
@@ -210,9 +211,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticPages,
     ...casePages,
     ...rolePages,
+    ...categoryPages,
     ...blogPages,
     ...tagPages,
-    ...categoryPages,
   ].filter((entry) => {
     if (isDeadRoute(entry.url) || seen.has(entry.url)) return false;
     seen.add(entry.url);

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { SEO_CONSTANTS } from '@/lib/seo';
+import { SEO_CONSTANTS, HOME_HREFLANG_LANGUAGES } from '@/lib/seo';
 import Hero from '@/components/Hero';
 import ServicesBand from '@/components/studio/ServicesBand';
 import HowItWorks from '@/components/landing/HowItWorks';
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: { absolute: 'FormiqStudio — Brand, website & Shopify studio' },
   description: SEO_CONSTANTS.DEFAULT_DESCRIPTION,
   keywords: ['FormiqStudio', ...SEO_CONSTANTS.KEYWORDS],
-  alternates: { canonical: SEO_CONSTANTS.SITE_URL },
+  alternates: { canonical: SEO_CONSTANTS.SITE_URL, languages: HOME_HREFLANG_LANGUAGES },
   openGraph: {
     title: 'FormiqStudio — Brand, website & Shopify studio',
     description: 'Independent design studio for brand identity, websites and Shopify stores. Fixed quotes, clear timelines.',

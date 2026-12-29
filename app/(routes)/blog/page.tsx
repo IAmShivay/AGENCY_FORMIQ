@@ -2,22 +2,75 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Metadata } from 'next';
-import { getBlogPostsPaginated } from '@/lib/blog';
-import { SEO_CONSTANTS, buildPageMetadata } from '@/lib/seo';
+import { getBlogPostsPaginated, getAllCategories, slugifyTaxonomy } from '@/lib/blog';
+import { SEO_CONSTANTS, buildPageMetadata, fitMetaDescription, generateFAQStructuredData } from '@/lib/seo';
+import { getCategoryContent } from '@/content/seo/taxonomy-content';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import PageHeader from '@/components/studio/PageHeader';
-import { CONTAINER, EYEBROW, FOCUS_RING } from '@/components/studio/ui';
+import { CONTAINER, EYEBROW, FOCUS_RING, SECTION_Y } from '@/components/studio/ui';
+import { SeoFaqBlock, SeoRelatedLinks, SeoSectionBlock, jsonLdProps } from '@/components/seo/PageSeoContent';
+import type { SeoSection } from '@/content/seo/page-content';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Insights on Web, Design & Marketing',
-  description:
-    'Practical insights on web development, design, Shopify and digital marketing from the FormiqStudio team.',
+  description: fitMetaDescription(
+    'Practical guides on web development, Shopify, SEO and digital marketing from the FormiqStudio team, written in plain English with real numbers and honest timelines.',
+  ),
   path: '/blog',
   image: '/images/blog/og-image.jpg',
   imageAlt: 'FormiqStudio Blog',
 });
 
 export const dynamic = 'force-dynamic';
+
+const HUB_SECTIONS: SeoSection[] = [
+  {
+    heading: 'What do we write about on the FormiqStudio blog?',
+    lead: 'Notes from a small studio that designs, builds and markets websites for clients in India, the UK, Europe, the US and the UAE. Every article is written by the people doing the work, with real prices, honest timelines and no filler.',
+    body: [
+      'The blog is split into three broad themes, so you can go straight to what you need:',
+    ],
+    bullets: [
+      '<strong>Pricing and scope.</strong> What websites, Shopify stores and campaigns cost in the UK, Europe and India, what changes the quote and where businesses tend to overspend. Start with <a href="/blog/shopify-agency-cost-uk-2026">Shopify agency costs in the UK</a> or <a href="/blog/web-design-agency-cost-europe-2026">web design agency costs in Europe</a>.',
+      '<strong>Platforms and build guides.</strong> How Shopify, Next.js and marketplaces work in practice, written from live projects such as the <a href="/work/luxehouse">LuxeHouse storefront</a> and <a href="/work/clearcrm">ClearCRM</a>. See our <a href="/web">web development</a> and <a href="/shopify">Shopify development</a> services for the full scope.',
+      '<strong>Local search, marketing and AI search.</strong> Google Business Profile, reviews, Facebook ads and how to get cited by ChatGPT, Perplexity and Google AI Overviews. Read the <a href="/blog/get-found-in-ai-search-geo-guide-2026">GEO guide for 2026</a> or browse the <a href="/blog/category/digital-marketing">digital marketing articles</a>.',
+    ],
+  },
+  {
+    heading: 'How do we choose what to publish?',
+    lead: 'We only publish articles that answer a question a real client or business owner has asked us. That keeps the archive useful instead of padded.',
+    body: [
+      'Each guide starts from a question we hear on calls, in briefs or in search queries: what does this cost, how long does it take, which platform should I pick, is this worth paying for? We answer it in the opening paragraph, then add the detail that helps you make a decision. Prices come from our <a href="/services">published pricing</a>, not from thin air.',
+      'We update articles when prices or rules change, and we date every post so you can see how current it is. If you spot something out of date, email us at hello@formiqstudio.in and we will fix it.',
+    ],
+  },
+];
+
+const HUB_FAQS = [
+  {
+    question: 'Who writes the FormiqStudio blog?',
+    answer:
+      'Articles are written by Shivay Sharma, founder and full-stack developer at FormiqStudio, with input from the designers and developers who deliver the client work. Every guide is checked against live projects and our published pricing before it goes out.',
+  },
+  {
+    question: 'Can I quote or repurpose an article?',
+    answer:
+      'Yes, for short quotes with a credit and a link back to the original page. For full reproductions or translations, ask us first by email at hello@formiqstudio.in.',
+  },
+  {
+    question: 'Do you accept guest posts or paid links?',
+    answer:
+      'No. We do not sell links or publish sponsored articles. If you have a useful case study or original data relevant to our readers, you can send a short pitch to hello@formiqstudio.in and we will take a look.',
+  },
+];
+
+const HUB_RELATED = [
+  { href: '/services', label: 'Services and pricing' },
+  { href: '/europe', label: 'Working with European brands' },
+  { href: '/portfolio', label: 'Portfolio and case studies' },
+  { href: '/about', label: 'About the studio' },
+  { href: '/contact', label: 'Book a free 30-minute call' },
+];
 
 interface BlogPageProps {
   searchParams: Promise<{ page?: string }>;
@@ -29,28 +82,49 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
   const { posts, total, perPage } = await getBlogPostsPaginated(currentPage);
   const totalPages = Math.max(1, Math.ceil(total / perPage));
 
+  // Derive the nav from categories that actually have posts, so no pill links to a 404.
+  const allCategories = await getAllCategories();
   const categories = [
     { name: 'All', slug: 'all' },
-    { name: 'Web Development', slug: 'web-development' },
-    { name: 'Design', slug: 'design' },
-    { name: 'Digital Marketing', slug: 'digital-marketing' },
-    { name: 'Technology', slug: 'technology' },
+    ...allCategories.map((name) => {
+      const slug = slugifyTaxonomy(name);
+      return { name: getCategoryContent(slug, name).label, slug };
+    }),
   ];
 
   const featured = currentPage === 1 && posts.length > 0 ? posts[0] : null;
   const gridPosts = currentPage === 1 ? posts.slice(1) : posts;
 
   const formatDate = (d: string) =>
-    new Date(d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    new Date(d).toLocaleDateString('en-GB', { month: 'long', day: 'numeric', year: 'numeric' });
   const pageHref = (p: number) => (p === 1 ? '/blog' : `/blog?page=${p}`);
   const PILL = `inline-flex min-h-11 items-center px-5 rounded-full border text-sm font-medium transition-colors duration-300 ${FOCUS_RING}`;
 
+  const blogSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: 'FormiqStudio Blog',
+    description: 'Practical guides on web development, Shopify, SEO and digital marketing from the FormiqStudio team.',
+    url: `${SEO_CONSTANTS.SITE_URL}/blog`,
+    publisher: { '@type': 'Organization', name: SEO_CONSTANTS.SITE_NAME, url: SEO_CONSTANTS.SITE_URL },
+    blogPost: posts.slice(0, 10).map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.title,
+      url: `${SEO_CONSTANTS.SITE_URL}/blog/${post.slug}`,
+      datePublished: post.date,
+      dateModified: post.updated ?? post.date,
+      author: { '@type': 'Person', name: post.author.name },
+    })),
+  };
+
   return (
     <div className="bg-background text-foreground">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdProps(blogSchema)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdProps(generateFAQStructuredData(HUB_FAQS))} />
       <PageHeader
         eyebrow="(01) Journal"
         title={<>Notes on building for <span className="text-primary">growth</span></>}
-        intro="Insights, trends, and tips on web development, design, digital marketing, and technology."
+        intro="Practical guides on web development, Shopify, SEO and digital marketing, written by the people who do the work."
       >
         <nav aria-label="Blog categories" className="mt-10 flex flex-wrap gap-2">
           {categories.map((category) => (
@@ -182,6 +256,23 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
           </p>
         )}
       </div>
+
+      <section className={`border-t border-border ${SECTION_Y}`}>
+        <div className={CONTAINER}>
+          <p className={`${EYEBROW} mb-10 sm:mb-14`}>(02) About the journal</p>
+          <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
+            <div className="space-y-14 sm:space-y-16 lg:col-span-8">
+              {HUB_SECTIONS.map((section) => (
+                <SeoSectionBlock key={section.heading} section={section} />
+              ))}
+              <SeoFaqBlock faqs={HUB_FAQS} />
+            </div>
+            <aside className="lg:col-span-3 lg:col-start-10">
+              <SeoRelatedLinks links={HUB_RELATED} />
+            </aside>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

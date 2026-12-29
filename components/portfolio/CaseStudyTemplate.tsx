@@ -8,6 +8,7 @@ import { CONTAINER, EYEBROW, FOCUS_RING, H1, H2, SECTION_Y, pad2 } from '@/compo
 import { SECTIONS, caseHref, type CaseItem } from '@/lib/portfolio-cases';
 import { PORTFOLIO_ROUTE, hostOf, isNamedClient, initials, isShort, paragraphs, splitQuote } from '@/lib/portfolio-format';
 import { SEO_CONSTANTS, generateBreadcrumbStructuredData } from '@/lib/seo';
+import CaseStudySeoSections, { caseStudyFaqSchema } from './CaseStudySeoSections';
 
 const HERO_SIZES = '(min-width: 1600px) 1568px, 100vw';
 const HALF_SIZES = '(min-width: 768px) 46vw, 92vw';
@@ -71,6 +72,7 @@ export default function CaseStudyTemplate({ item, index, total, next }: CaseStud
       { name: section.label, url: `${SEO_CONSTANTS.SITE_URL}${section.route}` },
       { name: item.title, url },
     ]),
+    caseStudyFaqSchema(item),
   ];
 
   return (
@@ -226,6 +228,8 @@ export default function CaseStudyTemplate({ item, index, total, next }: CaseStud
           </a>
         </section>
       )}
+
+      <CaseStudySeoSections item={item} />
 
       {next && (
         <section className="border-t border-border">

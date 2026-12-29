@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { getBlogPost, getRelatedPosts, getBlogPosts, slugifyTaxonomy, BlogPost } from '@/lib/blog';
 import { sanitizeHtml } from '@/lib/sanitize';
-import { SEO_CONSTANTS } from '@/lib/seo';
+import { SEO_CONSTANTS, fitMetaDescription, fitTitleWithBrand } from '@/lib/seo';
 import StructuredData from '@/components/seo/StructuredData';
 
 export const dynamic = 'force-dynamic';
@@ -31,17 +31,17 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
 
   const canonicalUrl = `${SEO_CONSTANTS.SITE_URL}/blog/${post.slug}`;
 
-  // The root layout appends " | FormiqStudio"; only add the brand when the post title is short enough.
-  const title =
-    post.title.length <= 45 ? `${post.title} | FormiqStudio` : post.title.length <= 60 ? post.title : `${post.title.slice(0, 57).trimEnd()}…`;
+  // Document title fits 30–60 characters including the brand; the snippet description fits 120–160.
+  const title = fitTitleWithBrand(post.title);
+  const description = fitMetaDescription(post.excerpt, { pad: ' Read more on the FormiqStudio blog.' });
 
   return {
     title: { absolute: title },
-    description: post.excerpt,
+    description,
     metadataBase: new URL(SEO_CONSTANTS.SITE_URL),
     openGraph: {
       title: post.title,
-      description: post.excerpt,
+      description,
       url: canonicalUrl,
       siteName: 'formiqstudio',
       images: [
@@ -52,16 +52,17 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
           alt: post.title,
         },
       ],
-      locale: 'en_IN',
+      locale: 'en_GB',
       type: 'article',
       publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
       authors: [post.author.name],
       tags: post.tags,
     },
     twitter: {
       card: 'summary_large_image',
       title: post.title,
-      description: post.excerpt,
+      description,
       images: [post.coverImage],
     },
     alternates: {
@@ -83,11 +84,16 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
   const postUrl = `${SEO_CONSTANTS.SITE_URL}/blog/${post.slug}`;
   const categorySlug = slugifyTaxonomy(post.category);
 
-  const formattedDate = new Date(post.date).toLocaleDateString('en-US', {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric'
-  });
+  const formatDate = (d: string) =>
+    new Date(d).toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
+  const formattedDate = formatDate(post.date);
+  const formattedUpdated = post.updated ? formatDate(post.updated) : null;
+  const wasUpdated = Boolean(formattedUpdated && formattedUpdated !== formattedDate);
+  const faqs = post.faqs && post.faqs.length > 0 ? post.faqs : null;
 
   return (
     <>
@@ -98,10 +104,10 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
           description: post.excerpt,
           image: post.coverImage,
           datePublished: post.date,
-          dateModified: post.date,
+          dateModified: post.updated ?? post.date,
           author: {
             name: post.author.name,
-            url: `${SEO_CONSTANTS.SITE_URL}/team/${post.author.name.toLowerCase().replace(' ', '-')}`,
+            url: `${SEO_CONSTANTS.SITE_URL}/team`,
             image: post.author.avatar,
           },
           publisher: {
@@ -125,6 +131,17 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
           ]
         }}
       />
+      {faqs && (
+        <StructuredData
+          type="faqPage"
+          data={{
+            mainEntity: faqs.map((faq) => ({
+              name: faq.question,
+              acceptedAnswer: { text: faq.answer },
+            })),
+          }}
+        />
+      )}
 
       <div className="bg-background text-foreground pt-28 sm:pt-32 md:pt-40 pb-20 sm:pb-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -140,10 +157,15 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
                 </Link>
                 <span className="text-muted-foreground">•</span>
                 <span className="text-muted-foreground text-sm flex items-center">
-                  <Calendar className="w-4 h-4 mr-1" />
-                  {formattedDate}
+                  <Calendar className="w-4 h-4 mr-1" aria-hidden="true" />
+                  <time dateTime={post.date}>{formattedDate}</time>
                 </span>
               </div>
+              {wasUpdated && (
+                <p className="text-sm text-muted-foreground mb-4">
+                  Updated <time dateTime={post.updated}>{formattedUpdated}</time>
+                </p>
+              )}
 
               <h1 className="font-display text-[2.4rem] leading-[1] sm:text-5xl lg:text-6xl font-bold tracking-[-0.045em] mb-6 text-foreground break-words">
                 {post.title}

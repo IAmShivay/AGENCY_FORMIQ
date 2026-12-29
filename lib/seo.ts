@@ -73,7 +73,25 @@ export interface PageMetadataOptions {
   imageAlt?: string;
   /** Set when `title` already contains the brand name and should not get the layout suffix. */
   absoluteTitle?: boolean;
+  /** hreflang alternates, keyed by language/region (e.g. { en: url, 'en-GB': url, 'x-default': url }). */
+  languages?: Record<string, string>;
+  /** Open Graph locale, defaults to en_IN. Use en_GB for Europe/UK market pages. */
+  locale?: string;
 }
+
+/**
+ * Default hreflang map for the single English site serving several markets.
+ * Every locale points at the homepage, which is the canonical English version.
+ */
+export const HOME_HREFLANG_LANGUAGES: Record<string, string> = {
+  en: SEO_CONSTANTS.SITE_URL,
+  'en-GB': SEO_CONSTANTS.SITE_URL,
+  'en-IE': SEO_CONSTANTS.SITE_URL,
+  'en-US': SEO_CONSTANTS.SITE_URL,
+  'en-AE': SEO_CONSTANTS.SITE_URL,
+  'en-IN': SEO_CONSTANTS.SITE_URL,
+  'x-default': SEO_CONSTANTS.SITE_URL,
+};
 
 /**
  * Per-page metadata with a self-referencing canonical and matching Open Graph / Twitter tags.
@@ -92,14 +110,17 @@ export function buildPageMetadata(options: PageMetadataOptions): Metadata {
     title: options.absoluteTitle ? { absolute: options.title } : options.title,
     description: options.description,
     ...(options.keywords?.length ? { keywords: options.keywords } : {}),
-    alternates: { canonical },
+    alternates: {
+      canonical,
+      ...(options.languages ? { languages: options.languages } : {}),
+    },
     openGraph: {
       title: socialTitle,
       description: options.description,
       url: canonical,
       siteName: SEO_CONSTANTS.SITE_NAME,
       images: [{ url: image, width: 1200, height: 630, alt: imageAlt }],
-      locale: 'en_IN',
+      locale: options.locale ?? 'en_IN',
       type: options.type ?? 'website',
     },
     twitter: {
@@ -109,6 +130,65 @@ export function buildPageMetadata(options: PageMetadataOptions): Metadata {
       images: [image],
     },
   };
+}
+
+/** Truncates text at a word boundary so it never exceeds `maxLength` characters. */
+export function truncateAtWord(text: string, maxLength: number): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLength) return clean;
+  if (maxLength <= 1) return '…'.slice(0, maxLength);
+  const cut = clean.slice(0, maxLength - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  const body = lastSpace > maxLength * 0.6 ? cut.slice(0, lastSpace) : cut;
+  return `${body.replace(/[\s,;:.—–-]+$/, '')}…`;
+}
+
+/**
+ * Fits text into the 120–160 character window search snippets and the SEO audit expect.
+ * Long text is truncated at a word boundary; short text gets the optional `pad` suffix
+ * (a natural phrase such as " Read more on the FormiqStudio blog.") and is then clamped.
+ */
+export function fitMetaDescription(
+  text: string,
+  options: { min?: number; max?: number; pad?: string } = {},
+): string {
+  const { min = 120, max = 160, pad = '' } = options;
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length >= min && clean.length <= max) return clean;
+
+  let candidate = clean;
+  if (candidate.length < min && pad) {
+    const joiner = /[.!?…]$/.test(candidate) ? '' : '.';
+    candidate = `${candidate}${joiner}${pad}`;
+    if (candidate.length < min && pad.length) candidate = `${candidate}${pad}`;
+  }
+  if (candidate.length > max) return truncateAtWord(candidate, max);
+  return candidate;
+}
+
+/**
+ * Builds a complete document title that includes the brand and fits 30–60 characters.
+ * Falls back from "<title> — <descriptor> | FormiqStudio" to "<title> | FormiqStudio"
+ * and finally truncates the title at a word boundary.
+ */
+export function fitTitleWithBrand(
+  title: string,
+  options: { descriptor?: string; brand?: string; max?: number } = {},
+): string {
+  const { descriptor, brand = SEO_CONSTANTS.SITE_NAME, max = 60 } = options;
+  const suffix = ` | ${brand}`;
+  const clean = title.replace(/\s+/g, ' ').trim();
+  const candidates = [
+    descriptor ? `${clean} — ${descriptor}${suffix}` : '',
+    `${clean}${suffix}`,
+    descriptor ? `${clean} — ${descriptor}` : '',
+    clean,
+  ].filter(Boolean);
+  const fitting = candidates.find((candidate) => candidate.length <= max && candidate.length >= 30);
+  if (fitting) return fitting;
+  const shortest = candidates.find((candidate) => candidate.length <= max);
+  if (shortest) return shortest;
+  return truncateAtWord(clean, max);
 }
 
 export function generateBreadcrumbStructuredData(breadcrumbs: Array<{ name: string; url: string }>) {

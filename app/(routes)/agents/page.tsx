@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import AIAgentsProcess from "@/components/aiml";
 import { buildPageMetadata } from '@/lib/seo';
+import PageSeoContent from '@/components/seo/PageSeoContent';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'AI Agents & Machine Learning',
@@ -10,5 +11,8 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function AIAgentsPage() {
-    return <AIAgentsProcess />;
+    return <>
+      <AIAgentsProcess />
+      <PageSeoContent path="/agents" />
+    </>;
 }

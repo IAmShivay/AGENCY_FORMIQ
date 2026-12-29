@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import MobileAppDevelopment from "@/components/mobile";
 import { buildPageMetadata } from '@/lib/seo';
+import PageSeoContent from '@/components/seo/PageSeoContent';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Mobile App Development',
@@ -10,5 +11,8 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function MobileAppDevelopmentPage() {
-  return <MobileAppDevelopment  />;
+  return <>
+      <MobileAppDevelopment  />
+      <PageSeoContent path="/mobile" />
+    </>;
 }

@@ -1,60 +1,57 @@
 import React from 'react';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { getBlogPostsByCategory, getAllCategories, slugifyTaxonomy } from '@/lib/blog';
-import { SEO_CONSTANTS } from '@/lib/seo';
+import { SEO_CONSTANTS, fitMetaDescription, fitTitleWithBrand } from '@/lib/seo';
+import { getCategoryContent } from '@/content/seo/taxonomy-content';
 import PageHeader from '@/components/studio/PageHeader';
-import { CONTAINER, FOCUS_RING } from '@/components/studio/ui';
+import { CONTAINER, EYEBROW, FOCUS_RING } from '@/components/studio/ui';
+import { SeoRelatedLinks, SeoSectionBlock, jsonLdProps } from '@/components/seo/PageSeoContent';
 import PostGrid from '../../components/PostGrid';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
-import { notFound } from 'next/navigation';
 
 export async function generateStaticParams(): Promise<{ category: string }[]> {
   const categories = await getAllCategories();
-
-  return categories.map((category: string) => ({
-    category: slugifyTaxonomy(category),
-  }));
+  return categories.map((category: string) => ({ category: slugifyTaxonomy(category) }));
 }
 
 export async function generateMetadata(props: { params: Promise<{ category: string }> }): Promise<Metadata> {
   const params = await props.params;
   const category = params.category;
-  const formattedCategory = category
-    .split('-')
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
 
   const posts = await getBlogPostsByCategory(category);
   if (posts.length === 0) {
     notFound();
   }
 
+  const content = getCategoryContent(category, posts[0].category);
   const canonicalUrl = `${SEO_CONSTANTS.SITE_URL}/blog/category/${category}`;
+  const title = fitTitleWithBrand(`${content.label} articles`);
+  const description = fitMetaDescription(
+    `${content.label} articles and guides from FormiqStudio, written in plain English for business owners: practical advice, real numbers and clear timelines.`,
+  );
 
   return {
-    title: `${formattedCategory} Articles | formiqstudio Blog`,
-    description: `Explore our collection of articles about ${formattedCategory.toLowerCase()} - tips, trends, and insights from the formiqstudio team.`,
-    alternates: {
-      canonical: canonicalUrl,
-    },
+    title: { absolute: title },
+    description,
+    alternates: { canonical: canonicalUrl },
     openGraph: {
-      title: `${formattedCategory} Articles | formiqstudio Blog`,
-      description: `Explore our collection of articles about ${formattedCategory.toLowerCase()} - tips, trends, and insights from the formiqstudio team.`,
+      title,
+      description,
       url: canonicalUrl,
-      siteName: 'formiqstudio',
-      images: [
-        {
-          url: '/images/blog/og-image.jpg',
-          width: 1200,
-          height: 630,
-          alt: `${formattedCategory} Articles`,
-        },
-      ],
-      locale: 'en_IN',
+      siteName: SEO_CONSTANTS.SITE_NAME,
+      images: [{ url: '/images/blog/og-image.jpg', width: 1200, height: 630, alt: `${content.label} articles on the FormiqStudio blog` }],
+      locale: 'en_GB',
       type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ['/images/blog/og-image.jpg'],
     },
   };
 }
@@ -62,31 +59,63 @@ export async function generateMetadata(props: { params: Promise<{ category: stri
 export default async function CategoryPage(props: { params: Promise<{ category: string }> }) {
   const params = await props.params;
   const category = params.category;
-  const formattedCategory = category
-    .split('-')
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
 
   const posts = await getBlogPostsByCategory(category);
-
   if (posts.length === 0) {
     notFound();
   }
 
+  const content = getCategoryContent(category, posts[0].category);
+  const url = `${SEO_CONSTANTS.SITE_URL}/blog/category/${category}`;
+
+  // Build the nav from categories that actually have posts, so no pill links to a 404.
+  const allCategories = await getAllCategories();
   const categories = [
     { name: 'All', slug: 'all' },
-    { name: 'Web Development', slug: 'web-development' },
-    { name: 'Design', slug: 'design' },
-    { name: 'Digital Marketing', slug: 'digital-marketing' },
-    { name: 'Technology', slug: 'technology' },
+    ...allCategories.map((name) => {
+      const slug = slugifyTaxonomy(name);
+      return { name: getCategoryContent(slug, name).label, slug };
+    }),
+  ];
+
+  const structured = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: `${content.label} articles`,
+      description: content.intro,
+      url,
+      isPartOf: { '@type': 'Blog', name: 'FormiqStudio Blog', url: `${SEO_CONSTANTS.SITE_URL}/blog` },
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: posts.slice(0, 10).map((post, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          url: `${SEO_CONSTANTS.SITE_URL}/blog/${post.slug}`,
+          name: post.title,
+        })),
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SEO_CONSTANTS.SITE_URL },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SEO_CONSTANTS.SITE_URL}/blog` },
+        { '@type': 'ListItem', position: 3, name: content.label, item: url },
+      ],
+    },
   ];
 
   return (
     <div className="bg-background text-foreground">
+      {structured.map((data, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={jsonLdProps(data)} />
+      ))}
       <PageHeader
-        eyebrow="(01) Journal / Category"
-        title={<>{formattedCategory} <span className="text-primary">articles</span></>}
-        intro={<>Explore our collection of articles about {formattedCategory.toLowerCase()}.</>}
+        eyebrow="(02) Journal / Category"
+        title={<>{content.label} <span className="text-primary">articles</span></>}
+        intro={content.intro}
       >
         <nav aria-label="Blog categories" className="mt-10 flex flex-wrap gap-2">
           {categories.map((cat) => (
@@ -108,6 +137,20 @@ export default async function CategoryPage(props: { params: Promise<{ category: 
         <div className="border-t border-border pt-12 sm:pt-16">
           <PostGrid posts={posts} />
         </div>
+
+        <section className="mt-16 border-t border-border pt-14 sm:mt-24 sm:pt-16">
+          <p className={`${EYEBROW} mb-10`}>About this category</p>
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+            <div className="space-y-12 lg:col-span-8">
+              {content.sections.map((section) => (
+                <SeoSectionBlock key={section.heading} section={section} />
+              ))}
+            </div>
+            <aside className="lg:col-span-3 lg:col-start-10">
+              <SeoRelatedLinks links={content.related} />
+            </aside>
+          </div>
+        </section>
       </div>
     </div>
   );

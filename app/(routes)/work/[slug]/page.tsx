@@ -3,9 +3,10 @@ import { notFound } from 'next/navigation';
 import CaseStudyPage, { type CaseStudyMedia } from '@/components/case-study/CaseStudyPage';
 import { OruHero, OruIdentity, OruPackaging, OruStore } from '@/components/case-study/example/OruVisuals';
 import CaseBody from '@/components/work/CaseBody';
+import PageSeoContent from '@/components/seo/PageSeoContent';
 import { CASE_STUDIES, getCaseStudy, isPublished } from '@/lib/case-studies';
 import { WORK, WORK_ROUTE, getWork } from '@/lib/work';
-import { SEO_CONSTANTS } from '@/lib/seo';
+import { SEO_CONSTANTS, fitMetaDescription } from '@/lib/seo';
 
 const CASE_MEDIA: Record<string, CaseStudyMedia> = {
   'example-oru': { hero: <OruHero />, identity: <OruIdentity />, packaging: <OruPackaging />, web: <OruStore /> },
@@ -22,18 +23,20 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const work = getWork(slug);
   if (work) {
     const url = `${SEO_CONSTANTS.SITE_URL}${WORK_ROUTE}/${work.slug}`;
+    const description = fitMetaDescription(work.summary, { pad: ' A case study by FormiqStudio.' });
     return {
       title: { absolute: `${work.client} Case Study | FormiqStudio` },
-      description: work.summary,
+      description,
       alternates: { canonical: url },
-      openGraph: { title: `${work.client} Case Study — FormiqStudio`, description: work.summary, url, images: [{ url: work.desktop[0].src, alt: work.desktop[0].alt }] },
+      openGraph: { title: `${work.client} Case Study — FormiqStudio`, description, url, images: [{ url: work.desktop[0].src, alt: work.desktop[0].alt }] },
+      twitter: { card: 'summary_large_image', title: `${work.client} Case Study — FormiqStudio`, description, images: [work.desktop[0].src] },
     };
   }
   const study = getCaseStudy(slug);
   if (!study || !isPublished(study)) return {};
   return {
     title: { absolute: `${study.client} Case Study | FormiqStudio` },
-    description: study.summary,
+    description: fitMetaDescription(study.summary, { pad: ' A case study by FormiqStudio.' }),
     alternates: { canonical: `${SEO_CONSTANTS.SITE_URL}${WORK_ROUTE}/${study.slug}` },
     robots: study.example ? { index: false, follow: false } : undefined,
   };
@@ -44,9 +47,12 @@ export default async function CaseStudyRoute({ params }: Params) {
   const work = getWork(slug);
   if (work) {
     return (
-      <div className="pt-24 sm:pt-28">
-        <CaseBody project={work} asPage />
-      </div>
+      <>
+        <div className="pt-24 sm:pt-28">
+          <CaseBody project={work} asPage />
+        </div>
+        <PageSeoContent path={`${WORK_ROUTE}/${work.slug}`} />
+      </>
     );
   }
   const study = getCaseStudy(slug);

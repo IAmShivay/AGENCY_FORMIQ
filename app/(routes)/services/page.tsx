@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Services from '@/components/Services';
 import { buildPageMetadata } from '@/lib/seo';
+import PageSeoContent from '@/components/seo/PageSeoContent';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Web, Shopify & Marketing Services',
@@ -10,5 +11,8 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function ServicesPage() {
-  return <Services headingLevel="h1" />;
+  return <>
+      <Services headingLevel="h1" />
+      <PageSeoContent path="/services" />
+    </>;
 }

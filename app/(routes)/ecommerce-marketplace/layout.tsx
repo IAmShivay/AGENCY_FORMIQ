@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import PageSeoContent from '@/components/seo/PageSeoContent';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -9,5 +10,10 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function EcommerceMarketplaceLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      {children}
+      <PageSeoContent path="/ecommerce-marketplace" />
+    </>
+  );
 }

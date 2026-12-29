@@ -8,6 +8,7 @@ import { CLIENT_REGIONS } from '@/lib/studio-facts';
 // import StudioGallery from '@/components/about/StudioGallery';
 import { PRICING_PLANS } from '@/lib/pricing';
 import OpenSheetButton from '@/components/OpenSheetButton';
+import PageSeoContent from '@/components/seo/PageSeoContent';
 
 
 const WEBSITE_TIMELINE = PRICING_PLANS.find((p) => p.id === 'website')?.timeline ?? '';
@@ -172,6 +173,8 @@ export default function AboutPage() {
           </Magnetic>
         </div>
       </section>
+
+      <PageSeoContent path="/about" />
     </div>
   );
 }

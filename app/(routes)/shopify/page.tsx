@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import ShopifyDevelopmentPage from "@/components/shopify";
 import { buildPageMetadata } from '@/lib/seo';
+import PageSeoContent from '@/components/seo/PageSeoContent';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Shopify Development',
@@ -10,5 +11,8 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function ShopifyPage() {
-    return <ShopifyDevelopmentPage  />;
+    return <>
+      <ShopifyDevelopmentPage  />
+      <PageSeoContent path="/shopify" />
+    </>;
   }
