@@ -1,12 +1,13 @@
 import type { SeoFaq, SeoRelatedLink, SeoSection } from './page-content';
 
 /**
- * Copy and metadata for the three Europe-focused landing pages rendered by
- * components/seo/MarketLandingPage.tsx: /europe, /web-design-uk and /shopify-agency-germany.
+ * Copy and metadata for the market landing pages rendered by
+ * components/seo/MarketLandingPage.tsx: /europe, /web-design-uk, /shopify-agency-germany
+ * and the local page /web-design-durgapur.
  *
- * House rules: British spelling, prices from lib/pricing.ts, honest about working remotely
- * from Durgapur, no invented client names or statistics, legal notes presented as general
- * information rather than advice.
+ * House rules: British spelling (Indian English on the Durgapur page), prices from
+ * lib/pricing.ts, honest about working remotely from Durgapur, no invented client names or
+ * statistics, legal notes presented as general information rather than advice.
  */
 
 export interface MarketFact {
@@ -33,7 +34,10 @@ export interface MarketPageContent {
   service: { name: string; description: string; serviceType: string; areaServed: string };
 }
 
-export const MARKET_PAGES: Record<'/europe' | '/web-design-uk' | '/shopify-agency-germany', MarketPageContent> = {
+export const MARKET_PAGES: Record<
+  '/europe' | '/web-design-uk' | '/shopify-agency-germany' | '/web-design-durgapur',
+  MarketPageContent
+> = {
   /* ------------------------------------------------------------------ /europe */
   '/europe': {
     path: '/europe',
@@ -428,6 +432,147 @@ export const MARKET_PAGES: Record<'/europe' | '/web-design-uk' | '/shopify-agenc
         'Custom Shopify stores for brands selling in Germany: German storefront and checkout, VAT and payment setup, legal page structure and launch support. From €6,500.',
       serviceType: 'Shopify development',
       areaServed: 'Germany',
+    },
+  },
+
+  /* ------------------------------------------------------------------ /web-design-durgapur */
+  '/web-design-durgapur': {
+    path: '/web-design-durgapur',
+    metaTitle: 'Web Design Agency in Durgapur | FormiqStudio',
+    metaDescription:
+      'Web design agency in Durgapur: fixed INR quotes, websites from ₹90,000 in 4–6 weeks, Shopify stores from ₹1,20,000. Book a free 30-minute call.',
+    eyebrow: '(01) Durgapur',
+    h1: 'Web design agency in Durgapur',
+    h1Accent: 'Durgapur',
+    lead: 'FormiqStudio is a design and development studio based in Arrah Kalinagar, Durgapur. We build custom websites (from ₹90,000, 4–6 weeks), Shopify stores (from ₹1,20,000, 5–8 weeks) and brand identities (from ₹60,000, 3–4 weeks) for businesses in Durgapur and across West Bengal. Every project starts with a free 30-minute call and a fixed written quote before work begins.',
+    facts: [
+      { label: 'Websites from', value: '₹90,000' },
+      { label: 'Typical build', value: '4–6 weeks' },
+      { label: 'Based in', value: 'Durgapur' },
+      { label: 'Studio hours', value: '10:00–19:00 IST' },
+    ],
+    sections: [
+      {
+        heading: 'What can FormiqStudio build for your Durgapur business?',
+        lead: 'Most businesses we meet in Durgapur need one of four things: a website that looks credible to customers outside the city, a Shopify store that takes payments without friction, a brand that does not look like every competitor, or a marketing setup that brings in enquiries from Google. We take on fewer projects at a time so the same senior people work on yours from the first call to launch.',
+        bullets: [
+          '<strong>Custom websites.</strong> Next.js or Webflow builds designed around what your customers need to see first. See <a href="/web">web development</a>.',
+          '<strong>Shopify and e-commerce stores.</strong> Theme development, payments, shipping and product setup. See <a href="/shopify">Shopify development</a>.',
+          '<strong>Brand identity.</strong> Logo, colour and type systems, guidelines and social templates.',
+          '<strong>Local visibility.</strong> On-page local SEO and Google Business Profile setup, covered by our <a href="/marketing">marketing services</a>.',
+          '<strong>AI agents and automation.</strong> Enquiry chat, lead qualification and repetitive admin removed. See <a href="/agents">AI agents</a>.',
+        ],
+      },
+      {
+        heading: 'Have you worked with organisations in Durgapur?',
+        lead: 'Yes. Our public work includes the website for the State Institute of Hotel Management, Durgapur (SIHM), a society under the Tourism Department, Government of West Bengal.',
+        body: [
+          'The site at wbsihm.in handles admissions, departments, academics, notices and results, with an admission enquiry system and a staff admin panel. It was built in 2025 with React, Express, MongoDB and Tailwind CSS.',
+          'You can read the full <a href="/portfolio/websites/53ada381-01a1-4ff6-9e91-c249fb13d5ad">SIHM case study</a> and browse more <a href="/portfolio/websites">website case studies</a>.',
+        ],
+      },
+      {
+        heading: 'How much does a website cost in Durgapur?',
+        lead: 'Prices are fixed per project and quoted in INR before any work starts. The figures below are the same published starting prices you will find on our <a href="/services">services page</a>.',
+        table: {
+          headers: ['Project', 'From (INR)', 'Usual timeline'],
+          rows: [
+            ['Brand identity', '₹60,000', '3–4 weeks'],
+            ['Custom website', '₹90,000', '4–6 weeks'],
+            ['Shopify / e-commerce store', '₹1,20,000', '5–8 weeks'],
+            ['Design & development partner', '₹35,000 / month', 'Ongoing, 30 days’ notice'],
+          ],
+        },
+        body: [
+          'Payment is 50% at kick-off and 50% at launch. Indian invoices include 18% GST. The final quote depends on page count, content, integrations and the number of languages; you get it in writing after a free 30-minute call. For a deeper breakdown, read <a href="/blog/business-website-cost-india-2026">how much a business website costs in India</a>.',
+        ],
+      },
+      {
+        heading: 'How does a project run from first call to launch?',
+        lead: 'A typical website or Shopify project has four stages. Each one ends with something you can open and approve, so there are no big reveals at the end.',
+        bullets: [
+          '<strong>Discovery call (30 minutes).</strong> We talk through what you sell, who buys from you and what the site needs to do. You leave with a clear next step whether or not you work with us.',
+          '<strong>Fixed quote and plan.</strong> You receive a written scope, fixed price, timeline and milestone list. Once you approve, the 50% kick-off payment is invoiced.',
+          '<strong>Design and build.</strong> You see a staging link updated weekly, a short written progress note and direct access to the people building the site. Two revision rounds per stage are included.',
+          '<strong>Launch and handover.</strong> We test on real phones, check page speed and forms, and hand over in your name: domain, hosting, source code, CMS and analytics. You get a walkthrough video, a short guide and 30 days of post-launch support.',
+        ],
+      },
+      {
+        heading: 'How do you help a Durgapur business get found on Google?',
+        lead: 'A website only helps if customers can find it. As part of the build we set up Google Analytics 4, Search Console and the on-page foundations: titles, descriptions, heading structure, local business structured data and fast loading on mobile.',
+        body: [
+          'For local searches ("near me", "[service] in Durgapur") we set up or optimise your Google Business Profile: correct category, service area, hours, photos and a simple routine for collecting reviews. Our guide to <a href="/blog/google-my-business-optimization-rank-1-google-maps">ranking in Google Maps</a> explains the basics. We do not guarantee rankings; anyone who does is guessing.',
+        ],
+      },
+      {
+        heading: 'Which areas do you serve?',
+        lead: 'Our studio is in Arrah Kalinagar, Durgapur, West Bengal 713212. We meet clients from Durgapur, Asansol, Bardhaman, Bolpur, Bankura, Purulia and Kolkata in person by appointment, and work remotely with businesses across India and internationally.',
+        body: [
+          'Calls and site visits are by appointment Monday to Saturday, 10:00–19:00 IST. Our <a href="/about">about page</a> introduces the team you will work with.',
+        ],
+      },
+      {
+        heading: 'Why work with a Durgapur studio on your website?',
+        lead: 'You get a local team you can meet in person, published prices in INR and a fixed quote before work starts.',
+        body: [
+          'Being based in Durgapur means we can sit down with you, look at your current site or store and explain the plan face to face. The people on that first call design and build your project; there is no account manager relaying messages to a separate production team.',
+          'We are honest about what we are not. We do not promise a number-one ranking or sell a bought template with a new coat of paint. If you want a clear scope, weekly milestones and a site your team can edit after handover, <a href="/contact">book a free 30-minute call</a> and we will tell you plainly whether we are the right fit.',
+        ],
+      },
+      {
+        heading: 'How do you start a project?',
+        lead: 'Book a free 30-minute discovery call, email hello@formiqstudio.in or message us on WhatsApp at +91 8918349445.',
+        body: [
+          'If you already have a brief or an existing site, share the link. We usually reply within one working day. You can also see our <a href="/services">services and pricing</a> or read more <a href="/about">about the studio</a>.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How much does a website cost in Durgapur?',
+        answer:
+          'Custom websites start at ₹90,000, Shopify stores at ₹1,20,000 and brand identity at ₹60,000. Every quote is fixed in INR after a free 30-minute call, with 50% at kick-off and 50% at launch; Indian invoices include 18% GST.',
+      },
+      {
+        question: 'How long does a website take?',
+        answer:
+          'Most marketing websites are live in 4–6 weeks, Shopify stores in 5–8 weeks and brand identity projects in 3–4 weeks. Larger builds are split into milestones agreed in writing.',
+      },
+      {
+        question: 'Can I meet you in person in Durgapur?',
+        answer:
+          'Yes. Our studio is at Arrah Kalinagar, Durgapur 713212. Visits are by appointment Monday to Saturday, 10:00–19:00 IST, so please call or book a slot first.',
+      },
+      {
+        question: 'Do you build Shopify stores for Indian sellers?',
+        answer:
+          'Yes. We build custom Shopify themes with payment, shipping and tax setup. For stores selling abroad, we also set up currency, language and market requirements for those countries.',
+      },
+      {
+        question: 'Can you manage my Google Business Profile?',
+        answer:
+          'Yes. Setup and optimisation are part of our local SEO work. We help with categories, service areas, hours, photos and a review process.',
+      },
+      {
+        question: 'Do you work with businesses outside Durgapur?',
+        answer:
+          'Yes. We work with clients across India, Europe, the UK, the US and the UAE. Projects run remotely with scheduled calls and weekly written updates.',
+      },
+    ],
+    related: [
+      { href: '/services', label: 'Services and pricing' },
+      { href: '/web', label: 'Web development' },
+      { href: '/shopify', label: 'Shopify development' },
+      { href: '/portfolio/websites/53ada381-01a1-4ff6-9e91-c249fb13d5ad', label: 'SIHM Durgapur case study' },
+      { href: '/blog/business-website-cost-india-2026', label: 'Business website costs in India' },
+      { href: '/contact', label: 'Book a free 30-minute call' },
+    ],
+    service: {
+      name: 'Web design and development in Durgapur',
+      description:
+        'Fixed-price website design, Shopify stores and brand identity for businesses in Durgapur and across West Bengal, built by a studio based at Arrah Kalinagar, Durgapur.',
+      serviceType: 'Web design and development',
+      areaServed: 'Durgapur, West Bengal, India',
     },
   },
 };

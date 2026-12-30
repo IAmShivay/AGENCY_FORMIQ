@@ -37,10 +37,11 @@ Allow: /portfolio/creatives
 Allow: /portfolio/ads-seo
 Allow: /portfolio/design
 
-# Europe market landing pages
+# Market landing pages (Europe and Durgapur)
 Allow: /europe
 Allow: /web-design-uk
 Allow: /shopify-agency-germany
+Allow: /web-design-durgapur
 
 # Disallow admin and user areas
 Disallow: /admin

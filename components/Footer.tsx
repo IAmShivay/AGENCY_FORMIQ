@@ -23,6 +23,7 @@ const columns = [
     title: 'Studio',
     links: [
       { href: '/about', label: 'About us' },
+      { href: '/web-design-durgapur', label: 'Web design in Durgapur' },
       { href: '/portfolio', label: 'Portfolio' },
       { href: '/blog', label: 'Blog' },
       { href: '/careers', label: 'Careers' },

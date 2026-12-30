@@ -7,7 +7,7 @@ import { SEO_CONSTANTS } from '@/lib/seo';
 import { WORK, WORK_ROUTE } from '@/lib/work';
 import { MARKET_PAGES } from '@/content/seo/market-pages';
 
-const STATIC_PAGES_LAST_MODIFIED = new Date('2026-12-29');
+const STATIC_PAGES_LAST_MODIFIED = new Date('2026-12-30');
 
 function isDeadRoute(url: string): boolean {
   return matchesPathPrefix(new URL(url).pathname, DEAD_PUBLIC_ROUTES);
@@ -87,7 +87,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
-    // Europe market landing pages
+    // Market landing pages (Europe and Durgapur)
     ...Object.values(MARKET_PAGES).map((page) => ({
       url: `${baseUrl}${page.path}`,
       lastModified: STATIC_PAGES_LAST_MODIFIED,

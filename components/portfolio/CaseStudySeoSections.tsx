@@ -29,6 +29,7 @@ const SECTION_APPROACH: Record<SectionKey, string[]> = {
   websites: [
     'Every website project starts with the commercial goal: more qualified enquiries, a clearer story or a faster store. We map the pages around that goal, design the key templates first, then build in weekly milestones on a staging link you can review.',
     'Before launch we check titles, meta descriptions, structured data, redirects and Core Web Vitals, then submit the sitemap to Google Search Console. You get a walkthrough of the CMS and 30 days of post-launch support for fixes and small tweaks.',
+    'Before handover we walk you through the CMS, analytics and forms, and hand everything over in your name: domain, hosting, source code, design files and analytics. Once the site is live, your team can edit pages, add case studies or bring in another developer without coming back through us. If you are comparing quotes, ask each studio who owns the domain, hosting and analytics accounts, and what is covered in the first month after launch; that is usually where the differences show.',
   ],
   applications: [
     'Application builds start with the workflow, not the screens. We map who uses the product, what they need to do in it and what can wait for version two, then build the smallest useful release first.',
