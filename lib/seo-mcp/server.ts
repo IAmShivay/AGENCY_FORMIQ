@@ -259,7 +259,7 @@ export function buildSeoMcpServer(overrides: Partial<SeoMcpConfig> = {}): SeoMcp
     {
       capabilities: { tools: {}, prompts: {} },
       instructions: [
-        'FormiqStudio SEO + GEO MCP server. Optimises formiqstudio.in for classic search and AI answer engines (ChatGPT, Perplexity, Gemini, Claude, Copilot) with a European market focus plus target markets in the US, UAE and India.',
+        'FormiqStudio SEO + GEO MCP server. Optimises formiqstudio.in for classic search and AI answer engines (ChatGPT, Perplexity, Gemini, Claude, Copilot) with a European market focus plus target markets in the US, UAE, India and Australia.',
         'Typical workflow: geo_audit for AI-search readiness and Europe gaps, crawl_site_audit / seo_audit_page for on-page issues, europe_keyword_ideas for demand by target market, europe_content_brief to plan pages, generate_jsonld for schema, draft_llms_txt for the AI guidance file, and indexnow_submit after deploying new URLs.',
       ].join(' '),
     },
@@ -355,7 +355,7 @@ export function buildSeoMcpServer(overrides: Partial<SeoMcpConfig> = {}): SeoMcp
     {
       title: 'Keyword ideas by market (Google autocomplete)',
       description:
-        'Pulls live Google autocomplete suggestions from multiple target markets (UK, Ireland, Germany, Netherlands, France, Sweden, US, UAE, India... by default) for one or more seeds. Each market uses its own Google country (gl) and country/city modifiers, plus "for <adjective> businesses" variants. Results are classified by intent (commercial, transactional, informational) and marked as Google Suggest vs pattern seeds. These are real query-demand signals, not search volumes — confirm volumes in Search Console / Google Ads.',
+        'Pulls live Google autocomplete suggestions from multiple target markets (UK, Ireland, Germany, Netherlands, France, Sweden, US, UAE, India and Australia by default) for one or more seeds. Each market uses its own Google country (gl) and country/city modifiers, plus "for <adjective> businesses" variants. Results are classified by intent (commercial, transactional, informational) and marked as Google Suggest vs pattern seeds. These are real query-demand signals, not search volumes — confirm volumes in Search Console / Google Ads.',
       inputSchema: {
         seeds: z.array(z.string().min(1)).min(1).max(8).describe('Seed topics or services, e.g. ["shopify development agency", "web design agency", "ai automation agency"].'),
         countries: z.array(z.string().min(2)).optional().describe('Country codes or names (GB, IE, DE, NL, FR, SE, DK, CH, BE, AT, ES, IT, NO, FI, PL, PT, US, AE, IN). Defaults to the configured target countries.'),
@@ -724,7 +724,7 @@ export function buildSeoMcpServer(overrides: Partial<SeoMcpConfig> = {}): SeoMcp
     'europe_traffic_sprint',
     {
       title: 'European traffic sprint (SEO + GEO)',
-      description: 'Step-by-step playbook that uses every tool in this server to build a 30-day plan for winning SEO and AI-search traffic from a chosen market (European markets, US, UAE or India).',
+      description: 'Step-by-step playbook that uses every tool in this server to build a 30-day plan for winning SEO and AI-search traffic from a chosen market (European markets, US, UAE, India or Australia).',
       argsSchema: {
         country: z.string().optional().describe('Market code or name (GB, IE, DE, NL, FR, SE, US, AE, IN...; default GB).'),
         service: z.string().optional().describe('Service or topic to prioritise (default "Shopify development").'),

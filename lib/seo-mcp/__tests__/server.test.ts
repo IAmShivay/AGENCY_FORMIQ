@@ -297,22 +297,24 @@ describe('SEO MCP tools (in-memory)', () => {
     }
   });
 
-  it('europe_keyword_ideas supports US, UAE and India markets', async () => {
+  it('europe_keyword_ideas supports US, UAE, India and Australia markets', async () => {
     stubSiteFetch();
     const { client, close } = await connect();
     try {
       const result = await callText(client, 'europe_keyword_ideas', {
         seeds: ['shopify agency'],
-        countries: ['US', 'AE', 'IN'],
+        countries: ['US', 'AE', 'IN', 'AU'],
         maxKeywords: 80,
       });
       expect(result.isError).toBe(false);
       expect(result.text).toContain('United States (US, USD)');
       expect(result.text).toContain('United Arab Emirates (AE, AED)');
       expect(result.text).toContain('India (IN, INR)');
+      expect(result.text).toContain('Australia (AU, AUD)');
       expect(result.text).toContain('shopify agency usa');
       expect(result.text).toContain('shopify agency dubai');
       expect(result.text).toContain('shopify agency mumbai');
+      expect(result.text).toContain('shopify agency sydney');
       expect(result.text).not.toContain('Ignored unknown countries');
     } finally {
       await close();
@@ -324,7 +326,7 @@ describe('SEO MCP tools (in-memory)', () => {
     try {
       const result = await callText(client, 'generate_jsonld', { type: 'organization' });
       expect(result.isError).toBe(false);
-      for (const name of ['United States', 'United Arab Emirates', 'India', 'United Kingdom']) {
+      for (const name of ['United States', 'United Arab Emirates', 'India', 'Australia', 'United Kingdom']) {
         expect(result.text).toContain(`"name": "${name}"`);
       }
     } finally {

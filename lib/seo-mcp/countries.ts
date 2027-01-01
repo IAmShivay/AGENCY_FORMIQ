@@ -1,10 +1,10 @@
 /**
  * Target markets the SEO MCP can research, write briefs for and add to JSON-LD:
- * 16 European markets plus the US, UAE and India (markets FormiqStudio already serves).
+ * 16 European markets plus the US, UAE, India and Australia (markets FormiqStudio serves) — 20 in all.
  * `gl` is the Google country parameter; `searchTerms` are the local modifiers
  * added to seeds when querying autocomplete (country + major business cities).
  */
-export type MarketRegion = 'Europe' | 'North America' | 'Middle East' | 'South Asia';
+export type MarketRegion = 'Europe' | 'North America' | 'Middle East' | 'South Asia' | 'Oceania';
 
 export interface MarketCountry {
   code: string;
@@ -39,6 +39,7 @@ export const MARKETS: Record<string, MarketCountry> = {
   US: { code: 'US', name: 'United States', adjective: 'American', gl: 'us', currency: 'USD', language: 'en', region: 'North America', searchTerms: ['usa', 'new york', 'us', 'america', 'california'] },
   AE: { code: 'AE', name: 'United Arab Emirates', adjective: 'UAE', gl: 'ae', currency: 'AED', language: 'en', region: 'Middle East', searchTerms: ['uae', 'dubai', 'abu dhabi'] },
   IN: { code: 'IN', name: 'India', adjective: 'Indian', gl: 'in', currency: 'INR', language: 'en', region: 'South Asia', searchTerms: ['india', 'mumbai', 'delhi', 'bangalore'] },
+  AU: { code: 'AU', name: 'Australia', adjective: 'Australian', gl: 'au', currency: 'AUD', language: 'en', region: 'Oceania', searchTerms: ['australia', 'sydney', 'melbourne'] },
 };
 
 const ALIASES: Record<string, string> = {
@@ -72,6 +73,8 @@ const ALIASES: Record<string, string> = {
   EMIRATES: 'AE',
   INDIA: 'IN',
   BHARAT: 'IN',
+  AU: 'AU',
+  AUSTRALIA: 'AU',
 };
 
 /** Resolve a user-supplied code or name (uk, USA, UAE, Germany…) to a MarketCountry. */

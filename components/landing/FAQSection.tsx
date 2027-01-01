@@ -12,7 +12,7 @@ const faqs = [
   },
   {
     q: "Which time zones do you cover?",
-    a: "We overlap with UK and European mornings, Gulf business hours and US East Coast mornings, so reviews happen in your day, not at midnight.",
+    a: "We overlap with UK and European mornings, Gulf business hours, US East Coast mornings and Australian afternoons, so reviews happen in your day, not at midnight.",
   },
   {
     q: "Who owns the files and the code?",
@@ -20,7 +20,7 @@ const faqs = [
   },
   {
     q: "How do payments work?",
-    a: "Fixed price, 50% to start and 50% at launch. We invoice in EUR, GBP, AED, USD or INR.",
+    a: "Fixed price, 50% to start and 50% at launch. We invoice in EUR, GBP, AED, USD, AUD or INR.",
   },
   {
     q: "Can you work with our in-house team?",

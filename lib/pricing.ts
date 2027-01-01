@@ -1,7 +1,7 @@
 // TODO(owner): confirm prices
 // Single source of truth for public pricing. Prices are hand-set per currency (not FX-derived).
 
-export const CURRENCY_CODES = ['EUR', 'GBP', 'AED', 'USD', 'INR'] as const;
+export const CURRENCY_CODES = ['EUR', 'GBP', 'AED', 'USD', 'AUD', 'INR'] as const;
 export type CurrencyCode = (typeof CURRENCY_CODES)[number];
 
 export const CURRENCIES: Record<CurrencyCode, { code: CurrencyCode; symbol: string; label: string; locale: string }> = {
@@ -9,6 +9,7 @@ export const CURRENCIES: Record<CurrencyCode, { code: CurrencyCode; symbol: stri
   GBP: { code: 'GBP', symbol: '£', label: 'British pound', locale: 'en-GB' },
   AED: { code: 'AED', symbol: 'AED ', label: 'UAE dirham', locale: 'en-GB' },
   USD: { code: 'USD', symbol: '$', label: 'US dollar', locale: 'en-US' },
+  AUD: { code: 'AUD', symbol: 'A$', label: 'Australian dollar', locale: 'en-AU' },
   INR: { code: 'INR', symbol: '₹', label: 'Indian rupee', locale: 'en-IN' },
 };
 
@@ -26,6 +27,7 @@ export const TIMEZONE_CURRENCY: Record<string, CurrencyCode> = {
 /** Time-zone prefixes mapped to a currency. */
 export const TIMEZONE_PREFIX_CURRENCY: Record<string, CurrencyCode> = {
   'America/': 'USD',
+  'Australia/': 'AUD',
 };
 
 export const isCurrencyCode = (v: unknown): v is CurrencyCode =>
@@ -71,7 +73,7 @@ export const PRICING_PLANS: PricingPlan[] = [
   {
     id: 'brand-identity',
     name: 'Brand identity',
-    price: { EUR: 3500, GBP: 3000, AED: 14000, USD: 3800, INR: 60000 },
+    price: { EUR: 3500, GBP: 3000, AED: 14000, USD: 3800, AUD: 5800, INR: 60000 },
     timeline: '3–4 weeks',
     description: 'A complete identity your business can grow into.',
     features: [
@@ -85,7 +87,7 @@ export const PRICING_PLANS: PricingPlan[] = [
   {
     id: 'website',
     name: 'Website',
-    price: { EUR: 5000, GBP: 4300, AED: 20000, USD: 5400, INR: 90000 },
+    price: { EUR: 5000, GBP: 4300, AED: 20000, USD: 5400, AUD: 8200, INR: 90000 },
     timeline: '4–6 weeks',
     description: 'A custom site designed and built around your customers.',
     features: [
@@ -101,7 +103,7 @@ export const PRICING_PLANS: PricingPlan[] = [
   {
     id: 'ecommerce',
     name: 'Shopify / e-commerce',
-    price: { EUR: 6500, GBP: 5600, AED: 26000, USD: 7000, INR: 120000 },
+    price: { EUR: 6500, GBP: 5600, AED: 26000, USD: 7000, AUD: 10700, INR: 120000 },
     timeline: '5–8 weeks',
     description: 'A store built to sell in the markets you ship to.',
     features: [
@@ -118,13 +120,13 @@ export const PRICING_PLANS: PricingPlan[] = [
 export const RETAINER_PLAN = {
   id: 'retainer',
   name: 'Design & development partner',
-  price: { EUR: 1800, GBP: 1550, AED: 7000, USD: 1950, INR: 35000 } as PriceTable,
+  price: { EUR: 1800, GBP: 1550, AED: 7000, USD: 1950, AUD: 2950, INR: 35000 } as PriceTable,
   period: 'per month',
   description: "A senior designer + developer on call for your roadmap. Cancel with 30 days' notice.",
 };
 
 export const PAYMENT_TERMS =
-  '50% to start, 50% at launch. Invoiced in EUR, GBP, AED, USD or INR (Indian invoices include 18% GST). Fixed quote after a free 30-minute call.';
+  '50% to start, 50% at launch. Invoiced in EUR, GBP, AED, USD, AUD or INR (Indian invoices include 18% GST). Fixed quote after a free 30-minute call.';
 
 /** Booking link (also hard-coded in components/Contact.tsx and components/landing/LandingHero.tsx; those can import this). */
 export const BOOKING_URL = 'https://meet.brevo.com/mr-shivay';

@@ -8,7 +8,7 @@ import type { AiProviderOptions } from './content-brief';
 
 export const DEFAULT_SITE_URL = 'https://www.formiqstudio.in';
 export const DEFAULT_SITE_NAME = 'FormiqStudio';
-export const DEFAULT_TARGET_COUNTRIES = 'GB,IE,DE,NL,FR,SE,US,AE,IN';
+export const DEFAULT_TARGET_COUNTRIES = 'GB,IE,DE,NL,FR,SE,US,AE,IN,AU';
 /** Groq's strongest production chat model on the free tier (Llama models are paid/enterprise only). */
 export const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-120b';
 export const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
@@ -24,7 +24,7 @@ export interface SeoMcpConfig {
   /** Absolute origin of the live site, no trailing slash. */
   siteUrl: string;
   siteName: string;
-  /** ISO-3166 alpha-2 codes of the European markets to target by default. */
+  /** ISO-3166 alpha-2 codes of the markets to target by default (Europe first, plus US, AE, IN and AU). */
   targetCountries: string[];
   /** auto = Groq when configured, otherwise Gemini. groq/gemini = only that provider. */
   aiProvider: SeoAiProviderPreference;

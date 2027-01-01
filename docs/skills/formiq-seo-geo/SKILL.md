@@ -1,6 +1,6 @@
 ---
 name: formiq-seo-geo
-description: Use when working on search visibility for FormiqStudio (formiqstudio.in) — SEO audits, GEO/AI-search readiness (ChatGPT, Perplexity, Gemini, Google AI Overviews), keyword and market research, content briefs, human-first blog and landing page writing, metadata, JSON-LD schema, internal linking, sitemaps, llms.txt, IndexNow and Google Search Console verification. Covers the Europe-first strategy plus US, UAE and India.
+description: Use when working on search visibility for FormiqStudio (formiqstudio.in) — SEO audits, GEO/AI-search readiness (ChatGPT, Perplexity, Gemini, Google AI Overviews), keyword and market research, content briefs, human-first blog and landing page writing, metadata, JSON-LD schema, internal linking, sitemaps, llms.txt, IndexNow and Google Search Console verification. Covers the Europe-first strategy plus US, UAE, India and Australia.
 ---
 
 # FormiqStudio SEO + GEO playbook
@@ -12,7 +12,7 @@ OpenCode `search-console` MCP with the code conventions in this repo.
 
 ## Non-negotiables
 
-- **Europe first.** The primary commercial market is Europe + the UK. US, UAE and India are additional markets (19 countries in `lib/seo-mcp/countries.ts`, defaults in `SEO_TARGET_COUNTRIES`: `GB,IE,DE,NL,FR,SE,US,AE,IN`).
+- **Europe first.** The primary commercial market is Europe + the UK. US, UAE, India and Australia are additional markets (20 countries in `lib/seo-mcp/countries.ts`, defaults in `SEO_TARGET_COUNTRIES`: `GB,IE,DE,NL,FR,SE,US,AE,IN,AU`).
 - **Two audiences at once:** classic Google/Bing rankings and AI answer engines (ChatGPT, Perplexity, Gemini, Claude, Google AI Overviews, Copilot). Every page must be readable by a crawler, extractable by an LLM and useful to a human.
 - **Never reveal secret values.** Report env var names only (`SEO_MCP_TOKEN`, `GROQ_API_KEY`, `NEXT_PUBLIC_SUPABASE_*`, etc.).
 - **Git:** `main` is protected — signed commits only, always through a pull request (`git -c commit.gpgsign=true commit`, push via SSH, PR link `https://github.com/IAmShivay/AGENCY_FORMIQ/pull/new/<branch>`).
@@ -57,7 +57,7 @@ Use these as the writing brief — they are exactly what `lib/seo-mcp/seo-audit.
 | JSON-LD | valid `Organization`/`Service`/`FAQPage`/`BreadcrumbList`/`BlogPosting`, server-rendered in plain `<script type="application/ld+json">` |
 | Internal links | 5+ relevant internal links with descriptive anchors |
 | Images | every meaningful image has descriptive alt text |
-| hreflang | homepage carries `en`, `en-GB`, `en-IE`, `en-US`, `en-AE`, `en-IN`, `x-default` |
+| hreflang | homepage carries `en`, `en-GB`, `en-IE`, `en-US`, `en-AE`, `en-IN`, `en-AU`, `x-default` |
 | Europe landing pages | **2+** dedicated market pages in the sitemap whose path contains a Europe token (`/europe`, `/web-design-uk`, `/shopify-agency-germany`) |
 | Europe content | **1+** blog/case/portfolio URL containing a Europe token (`uk`, `europe`, `germany`, `ireland`, …) |
 | llms.txt | `/llms.txt` at root with `# title`, `> summary`, 4+ `##` sections, 8+ markdown links |
@@ -191,15 +191,16 @@ Then give the PR link: `https://github.com/IAmShivay/AGENCY_FORMIQ/pull/new/feat
 
 ## Copy bank (facts you may state)
 
-- Studio: FormiqStudio, founded by Shivay Sharma, Arrah Kalinagar, Durgapur, West Bengal 713212, India. Remote-first. Clients in the UK, Europe, US, UAE, India.
+- Studio: FormiqStudio, founded by Shivay Sharma, Arrah Kalinagar, Durgapur, West Bengal 713212, India. Remote-first. Clients in the UK, Europe, US, UAE, India; serves businesses in Australia too.
 - Team: Shivay Sharma (founder, full-stack developer), Swagata Mahtree (lead developer), Vishal Rajbhar (UX designer), K Chakraborty (project manager).
-- Hours: Mon–Sat 10:00–19:00 IST (04:30–13:30 UTC) — overlaps European mornings.
+- Hours: Mon–Sat 10:00–19:00 IST (04:30–13:30 UTC) — overlaps European mornings and Australian afternoons (14:30–19:00 AEST; 15:30–20:00 on the clock in Sydney/Melbourne during daylight saving; 12:30–21:30 in Perth).
 - Pricing (from `lib/pricing.ts`, hand-set per currency, not FX-derived):
-  - Brand identity: from £3,000 / €3,500 / $3,800 / AED 14,000 / ₹60,000 — 3–4 weeks.
-  - Website: from £4,300 / €5,000 / $5,400 / AED 20,000 / ₹90,000 — 4–6 weeks.
-  - Shopify / e-commerce: from £5,600 / €6,500 / $7,000 / AED 26,000 / ₹1,20,000 — 5–8 weeks.
-  - Partner plan: £1,550 / €1,800 / $1,950 / AED 7,000 / ₹35,000 per month, cancel with 30 days' notice.
-  - Terms: 50% to start, 50% at launch. Invoiced in EUR, GBP, AED, USD or INR (Indian invoices include 18% GST). Fixed quote after a free 30-minute call (`https://meet.brevo.com/mr-shivay`).
+  - Brand identity: from £3,000 / €3,500 / $3,800 / AED 14,000 / A$5,800 / ₹60,000 — 3–4 weeks.
+  - Website: from £4,300 / €5,000 / $5,400 / AED 20,000 / A$8,200 / ₹90,000 — 4–6 weeks.
+  - Shopify / e-commerce: from £5,600 / €6,500 / $7,000 / AED 26,000 / A$10,700 / ₹1,20,000 — 5–8 weeks.
+  - Partner plan: £1,550 / €1,800 / $1,950 / AED 7,000 / A$2,950 / ₹35,000 per month, cancel with 30 days' notice.
+  - Terms: 50% to start, 50% at launch. Invoiced in EUR, GBP, AED, USD, AUD or INR (Indian invoices include 18% GST). Fixed quote after a free 30-minute call (`https://meet.brevo.com/mr-shivay`).
+  - Australia: invoices to Australian businesses do not include Australian GST (Indian studio); registered businesses should ask their accountant about reverse charge. Market page: `/web-design-australia`.
 - Work: NULLFORGE (studio e-commerce brand, Next.js/Three.js/AR), LuxeHouse (concept furniture storefront + configurator + admin, React/Express/MongoDB), ClearCRM (client SaaS CRM with WhatsApp Cloud API + Claude; 80% faster first response, 15+ hrs saved per team per week, 12 weeks). Case studies live in Supabase (`lib/portfolio.ts`).
 - Email hello@formiqstudio.in · Phone +91-8918349445 · WhatsApp https://wa.me/919832078313.
 

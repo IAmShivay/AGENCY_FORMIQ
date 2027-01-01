@@ -27,7 +27,7 @@ It audits and improves classic SEO plus **GEO (Generative Engine Optimisation)**
 | `lib/seo-mcp/jsonld.ts` | JSON-LD builders for Organization, WebSite, ProfessionalService, Service, FAQPage, Article, BreadcrumbList. |
 | `lib/seo-mcp/llms.ts` | llms.txt classifier, drafter (live sitemap) and local writer. |
 | `lib/seo-mcp/indexnow.ts` | IndexNow payload validation and submission. |
-| `lib/seo-mcp/site.ts`, `countries.ts`, `config.ts`, `html.ts`, `http.ts`, `format.ts` | Shared facts, 19 target markets (16 European markets + US, UAE, India), env config, Cheerio page parsing, fetch helper, formatting. |
+| `lib/seo-mcp/site.ts`, `countries.ts`, `config.ts`, `html.ts`, `http.ts`, `format.ts` | Shared facts, 20 target markets (16 European markets + US, UAE, India, Australia), env config, Cheerio page parsing, fetch helper, formatting. |
 | `scripts/seo-mcp-report.ts` | `npm run seo:report` — full baseline report generator. |
 | `scripts/write-llms-txt.ts` | `npm run seo:llms` — regenerates Europe-first `public/llms.txt` from the live sitemap. |
 | `lib/seo-mcp/__tests__/` | 11 Vitest files, 110 tests (unit + in-memory MCP client + HTTP handler). |
@@ -42,9 +42,9 @@ It audits and improves classic SEO plus **GEO (Generative Engine Optimisation)**
 | `seo_audit_page` | Fetches a live page and runs a 15-point on-page audit. Returns a 0–100 score, letter grade, check table and prioritised fixes. | `url` (path or absolute URL; default homepage) |
 | `crawl_site_audit` | Reads `/sitemap.xml`, samples a spread of pages (services, work, blog, company, home) and audits up to 40 pages. Returns per-page scores, common issues ranked by severity and fixes. | `maxPages` (1–40), `includeDetails` |
 | `geo_audit` | Audits AI-search readiness: robots.txt access for 12 AI/search crawlers, llms.txt quality, entity JSON-LD + `sameAs`, content citability, freshness/authorship, Europe market readiness, discovery. | `samplePages` (1–12) |
-| `europe_keyword_ideas` | Pulls live Google Autocomplete suggestions per target market (UK, Ireland, Germany, Netherlands, France, Sweden, US, UAE and India by default; country/city-qualified seeds + “for <adjective> businesses”), classifies intent and flags local signals. | `seeds` (1–8), `countries` (19 supported), `maxKeywords` (10–300) |
-| `europe_content_brief` | Generates a market-specific brief for a European market, the US, UAE or India: SEO title, meta description, H1, URL, target keywords, answer-first outline, FAQs, schema recommendations, real internal links, local signals and CTA. Uses a free AI model when configured — Groq first (`GROQ_API_KEY`, default `openai/gpt-oss-120b`) or Gemini (`GEMINI_API_KEY`) — otherwise returns a solid template brief and says which was used. | `topic`, `country` (default GB; GB, IE, DE, NL, FR, SE, US, AE, IN and 10 more European markets), `service`, `audience`, `angle`, `useAi` |
-| `generate_jsonld` | Generates schema.org JSON-LD as ready-to-paste `<script type="application/ld+json">` tags. `areaServed` defaults to the configured target markets (`SEO_TARGET_COUNTRIES`: UK, Ireland, Germany, Netherlands, France, Sweden, US, UAE, India); every schema references `https://www.formiqstudio.in/#organization`. | `type` (`organization`, `professional-service`, `service`, `faq`, `article`, `breadcrumbs`, `website`), `serviceName`, `faqs`, `article`, `breadcrumbs`, `areaServed`, `siteUrl` |
+| `europe_keyword_ideas` | Pulls live Google Autocomplete suggestions per target market (UK, Ireland, Germany, Netherlands, France, Sweden, US, UAE, India and Australia by default; country/city-qualified seeds + “for <adjective> businesses”), classifies intent and flags local signals. | `seeds` (1–8), `countries` (20 supported), `maxKeywords` (10–300) |
+| `europe_content_brief` | Generates a market-specific brief for a European market, the US, UAE, India or Australia: SEO title, meta description, H1, URL, target keywords, answer-first outline, FAQs, schema recommendations, real internal links, local signals and CTA. Uses a free AI model when configured — Groq first (`GROQ_API_KEY`, default `openai/gpt-oss-120b`) or Gemini (`GEMINI_API_KEY`) — otherwise returns a solid template brief and says which was used. | `topic`, `country` (default GB; GB, IE, DE, NL, FR, SE, US, AE, IN, AU and 10 more European markets), `service`, `audience`, `angle`, `useAi` |
+| `generate_jsonld` | Generates schema.org JSON-LD as ready-to-paste `<script type="application/ld+json">` tags. `areaServed` defaults to the configured target markets (`SEO_TARGET_COUNTRIES`: UK, Ireland, Germany, Netherlands, France, Sweden, US, UAE, India, Australia); every schema references `https://www.formiqstudio.in/#organization`. | `type` (`organization`, `professional-service`, `service`, `faq`, `article`, `breadcrumbs`, `website`), `serviceName`, `faqs`, `article`, `breadcrumbs`, `areaServed`, `siteUrl` |
 | `draft_llms_txt` | Crawls the live sitemap, summarises real pages (deduplicating boilerplate metadata) and drafts a Europe-first `/llms.txt`. Optional `write: true` writes `public/llms.txt` locally; refused on Vercel. | `focus` (`europe` default, `global`), `write`, `maxPages` (5–50) |
 | `indexnow_submit` | Validates and submits URLs to IndexNow (Bing, Yandex, Seznam, Naver, etc.) at `https://api.indexnow.org/indexnow`. Rejects URLs outside the site host. | `urls`, `dryRun` |
 
@@ -63,7 +63,7 @@ It audits and improves classic SEO plus **GEO (Generative Engine Optimisation)**
 | --- | --- | --- | --- |
 | `SEO_MCP_TOKEN` | Yes for hosted `/api/mcp/seo` | — | Bearer token. Without it the HTTP endpoint returns **503**. Generate with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`. Never commit the real value. |
 | `SEO_MCP_SITE_URL` | No | `https://www.formiqstudio.in` | Target site for audits, llms.txt and JSON-LD. |
-| `SEO_TARGET_COUNTRIES` | No | `GB,IE,DE,NL,FR,SE,US,AE,IN` | Default markets for keyword research and JSON-LD `areaServed`. Supports 19 markets: the 16 European countries plus `US`, `AE` (UAE) and `IN` (India); codes or names, e.g. `GB,IE,DE,NL,FR,SE,US,AE,IN`. |
+| `SEO_TARGET_COUNTRIES` | No | `GB,IE,DE,NL,FR,SE,US,AE,IN,AU` | Default markets for keyword research and JSON-LD `areaServed`. Supports 20 markets: the 16 European countries plus `US`, `AE` (UAE), `IN` (India) and `AU` (Australia); codes or names, e.g. `GB,IE,DE,NL,FR,SE,US,AE,IN,AU`. |
 | `GROQ_API_KEY` | No | — | Free Groq API key from https://console.groq.com/keys (no card required). When set, `europe_content_brief` uses Groq's free tier. |
 | `GROQ_MODEL` | No | `openai/gpt-oss-120b` | Groq chat model for briefs. Other free options: `openai/gpt-oss-20b`, `qwen/qwen3.8-27b` (preview). Llama 3.3/3.1 are no longer on Groq's free tier. |
 | `SEO_MCP_AI_PROVIDER` | No | `auto` | `auto` = Groq if `GROQ_API_KEY` is set, else Gemini; `groq` or `gemini` forces one provider (no silent switch to the other). |
@@ -176,7 +176,7 @@ The MCP endpoint ships in the same deployment as the website — no separate ser
 1. **Add Vercel environment variables** (Project → Settings → Environment Variables, Production + Preview):
    - `SEO_MCP_TOKEN` = the generated bearer token (required — endpoint returns 503 without it).
    - `INDEXNOW_KEY` = the IndexNow key (required for `indexnow_submit`).
-   - Optionally `SEO_MCP_SITE_URL=https://www.formiqstudio.in`, `SEO_TARGET_COUNTRIES=GB,IE,DE,NL,FR,SE,US,AE,IN`, and for AI content briefs `GROQ_API_KEY` + `GROQ_MODEL=openai/gpt-oss-120b` (free; preferred). Without a Groq key, `auto` uses `GEMINI_API_KEY` if present; otherwise briefs use the template. `SEO_MCP_AI_PROVIDER=gemini` forces Gemini.
+   - Optionally `SEO_MCP_SITE_URL=https://www.formiqstudio.in`, `SEO_TARGET_COUNTRIES=GB,IE,DE,NL,FR,SE,US,AE,IN,AU`, and for AI content briefs `GROQ_API_KEY` + `GROQ_MODEL=openai/gpt-oss-120b` (free; preferred). Without a Groq key, `auto` uses `GEMINI_API_KEY` if present; otherwise briefs use the template. `SEO_MCP_AI_PROVIDER=gemini` forces Gemini.
 2. **Confirm the IndexNow key file is deployed:** `https://www.formiqstudio.in/4bed84091c8992cb3a218a52b0383d03.txt` (or whatever `<INDEXNOW_KEY>.txt` you use) must return the key with HTTP 200.
 3. **Commit and push** the changes, then redeploy (or let the push trigger a deployment).
 4. **Verify the live endpoint:**
@@ -234,9 +234,9 @@ It requires interactive Google authentication: open OpenCode’s `/mcps` screen 
 
 ## 7. European traffic playbook
 
-Use the `europe_traffic_sprint` prompt in OpenCode with `country` (e.g. `GB`, `DE`, `NL`, `FR`, `SE`, `IE`, `US`, `AE`, `IN`) and `service`. The prompt runs the tools in order and returns a 30-day plan.
+Use the `europe_traffic_sprint` prompt in OpenCode with `country` (e.g. `GB`, `DE`, `NL`, `FR`, `SE`, `IE`, `US`, `AE`, `IN`, `AU`) and `service`. The prompt runs the tools in order and returns a 30-day plan.
 
-Target markets: `SEO_TARGET_COUNTRIES` defaults to `GB,IE,DE,NL,FR,SE,US,AE,IN`. Keyword research, content briefs and JSON-LD `areaServed` cover all nine markets; the GEO audit, `llms.txt` (`focus: europe`) and the Europe playbook keep their Europe-first positioning. The other European markets (`DK, CH, BE, AT, ES, IT, NO, FI, PL, PT`) remain available per call or via `SEO_TARGET_COUNTRIES`.
+Target markets: `SEO_TARGET_COUNTRIES` defaults to `GB,IE,DE,NL,FR,SE,US,AE,IN,AU`. Keyword research, content briefs and JSON-LD `areaServed` cover all ten markets; the GEO audit, `llms.txt` (`focus: europe`) and the Europe playbook keep their Europe-first positioning. The other European markets (`DK, CH, BE, AT, ES, IT, NO, FI, PL, PT`) remain available per call or via `SEO_TARGET_COUNTRIES`.
 
 Recommended sequence:
 

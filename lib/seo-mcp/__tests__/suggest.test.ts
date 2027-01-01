@@ -55,7 +55,7 @@ describe('autocomplete helpers', () => {
     expect(new URL(suggestUrl('shopify agency', resolveCountry('DE')!)).searchParams.get('gl')).toBe('de');
   });
 
-  it('supports the US, UAE and India markets outside Europe', () => {
+  it('supports the US, UAE, India and Australia markets outside Europe', () => {
     const us = resolveCountry('USA')!;
     expect(us.code).toBe('US');
     expect(us.currency).toBe('USD');
@@ -89,6 +89,17 @@ describe('autocomplete helpers', () => {
     expect(isLocalizedKeyword('shopify agency usa', ae)).toBe(false);
     expect(isLocalizedKeyword('shopify agency india', india)).toBe(true);
     expect(isLocalizedKeyword('shopify agency for indian businesses', india)).toBe(true);
+
+    const australia = resolveCountry('Australia')!;
+    expect(australia.code).toBe('AU');
+    expect(australia.currency).toBe('AUD');
+    expect(resolveCountry('AU')?.code).toBe('AU');
+    expect(buildSeedVariants('shopify agency', australia)).toEqual(
+      expect.arrayContaining(['shopify agency australia', 'shopify agency sydney', 'shopify agency for australian businesses']),
+    );
+    expect(new URL(suggestUrl('shopify agency', australia)).searchParams.get('gl')).toBe('au');
+    expect(isLocalizedKeyword('shopify agency sydney', australia)).toBe(true);
+    expect(isLocalizedKeyword('shopify agency sydney', us)).toBe(false);
   });
 });
 

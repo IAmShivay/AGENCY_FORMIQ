@@ -203,7 +203,7 @@ export function composeLlmsTxt(input: ComposeLlmsInput): string {
   );
   lines.push(`- Services: ${STUDIO.services.map((service) => service.name).join(', ')}.`);
   lines.push(
-    '- Model: fixed project quotes agreed before work starts, clear milestones, a handover walkthrough and optional ongoing support. Most marketing websites go live in around 15 days.',
+    '- Model: fixed project quotes agreed before work starts, clear milestones, a handover walkthrough and optional ongoing support. Brand identity 3–4 weeks, marketing website 4–6 weeks, Shopify store 5–8 weeks.',
   );
   lines.push(
     '- Working hours: Monday–Saturday, 10:00–19:00 IST (04:30–13:30 UTC) — calls can be booked in European mornings.',
@@ -273,7 +273,7 @@ export function composeLlmsTxt(input: ComposeLlmsInput): string {
     '- **How are projects priced?** Every project is scoped and quoted as a fixed price before work begins. Share your brief and target market (for example, the UK or Germany) for a proposal.',
   );
   lines.push(
-    '- **How long does a website take?** Most marketing websites go live in about 15 days. Larger builds are split into milestones with a clear timeline in the proposal.',
+    '- **How long does a website take?** Most marketing websites go live in four to six weeks. Larger builds are split into milestones with a clear timeline in the proposal.',
   );
   lines.push(
     '- **What services do you offer?** Web design and development (Next.js, React, TypeScript), Shopify and e-commerce builds, mobile apps, AI agents and workflow automation, and growth marketing with SEO.',

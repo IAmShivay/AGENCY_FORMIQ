@@ -7,7 +7,7 @@ import { SEO_CONSTANTS } from '@/lib/seo';
 import { WORK, WORK_ROUTE } from '@/lib/work';
 import { MARKET_PAGES } from '@/content/seo/market-pages';
 
-const STATIC_PAGES_LAST_MODIFIED = new Date('2026-12-30');
+const STATIC_PAGES_LAST_MODIFIED = new Date('2027-01-01');
 
 function isDeadRoute(url: string): boolean {
   return matchesPathPrefix(new URL(url).pathname, DEAD_PUBLIC_ROUTES);
@@ -22,11 +22,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let tagPages: MetadataRoute.Sitemap = [];
   let categoryPages: MetadataRoute.Sitemap = [];
   let blogLastModified = STATIC_PAGES_LAST_MODIFIED;
+  // Tag and category archive copy can be updated without a new post, so keep their
+  // lastmod at least as recent as the static content date.
+  let taxonomyLastModified = STATIC_PAGES_LAST_MODIFIED;
 
   try {
     const posts = await getBlogPosts();
     if (posts.length > 0) {
       blogLastModified = new Date(posts[0].updated || posts[0].date);
+      if (blogLastModified > taxonomyLastModified) taxonomyLastModified = blogLastModified;
     }
     blogPages = posts.map((post) => ({
       url: `${baseUrl}/blog/${post.slug}`,
@@ -39,7 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const tags = await getIndexableTags();
     tagPages = tags.map((tag) => ({
       url: `${baseUrl}/blog/tag/${slugifyTaxonomy(tag)}`,
-      lastModified: blogLastModified,
+      lastModified: taxonomyLastModified,
       changeFrequency: 'weekly' as const,
       priority: 0.5,
     }));
@@ -47,7 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const categories = await getAllCategories();
     categoryPages = categories.map((category) => ({
       url: `${baseUrl}/blog/category/${slugifyTaxonomy(category)}`,
-      lastModified: blogLastModified,
+      lastModified: taxonomyLastModified,
       changeFrequency: 'weekly' as const,
       priority: 0.7,
     }));
@@ -87,7 +91,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
-    // Market landing pages (Europe and Durgapur)
+    // Market landing pages (Europe, Durgapur and Australia)
     ...Object.values(MARKET_PAGES).map((page) => ({
       url: `${baseUrl}${page.path}`,
       lastModified: STATIC_PAGES_LAST_MODIFIED,

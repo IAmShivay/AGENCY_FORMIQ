@@ -148,11 +148,12 @@ describe('generateContentBrief', () => {
     await expect(generateContentBrief({ topic: 'Shopify agency', countryCode: 'BR' })).rejects.toThrow(/Unknown market/);
   });
 
-  it('supports US, UAE and India as target markets', async () => {
+  it('supports US, UAE, India and Australia as target markets', async () => {
     for (const [code, name, currency] of [
       ['US', 'United States', 'USD'],
       ['AE', 'United Arab Emirates', 'AED'],
       ['IN', 'India', 'INR'],
+      ['AU', 'Australia', 'AUD'],
     ] as const) {
       const result = await generateContentBrief({ topic: 'Shopify development agency', countryCode: code });
       expect(result.aiGenerated).toBe(false);

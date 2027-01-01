@@ -498,7 +498,35 @@ export const TAG_CONTENT: Record<string, TaxonomyContent> = {
           'Speed checks, analytics, redirects if you are migrating, and a handover so your team can add products confidently.',
         ],
         body: [
-          'Custom builds start at £5,600 (€6,500) and take five to eight weeks. Read <a href="/blog/shopify-agency-cost-uk-2026">how much a Shopify agency costs in the UK</a>, our guide to <a href="/blog/shopify-store-setup-germany-2026">setting up in Germany</a>, or the <a href="/shopify">Shopify development page</a>.',
+          'Custom builds start at £5,600 (€6,500, A$10,700) and take five to eight weeks. Read <a href="/blog/shopify-agency-cost-uk-2026">how much a Shopify agency costs in the UK</a>, our guide to <a href="/blog/shopify-store-setup-germany-2026">setting up in Germany</a>, or the <a href="/shopify">Shopify development page</a>.',
+        ],
+      },
+      {
+        heading: 'How much does a Shopify store cost, and how long does it take?',
+        lead: 'A custom Shopify build with us starts at £5,600 (€6,500, A$10,700) and usually takes five to eight weeks. Template-based stores cost less and ship faster, but they tend to need paid apps and compromises once your catalogue or the number of markets you sell to grows.',
+        bullets: [
+          'Discovery and theme design: sitemap, product and collection templates, plus a design system you approve before development starts.',
+          'Build: custom theme sections, product and collection setup, and payments, shipping and tax settings for each market you sell to.',
+          'Launch: test orders, redirects from your old store, analytics, email flows and a walkthrough so your team can add products confidently.',
+        ],
+        body: [
+          'The final quote depends on the number of products, variants and languages, along with any integrations such as a CRM, ERP or subscription app. You get it in writing after a free 30-minute call, with 50% at kick-off and 50% at launch.',
+          'Our guides cover <a href="/blog/shopify-agency-cost-uk-2026">Shopify agency costs in the UK</a> and <a href="/blog/shopify-store-setup-germany-2026">store setup in Germany</a>. If you sell to Australian customers, the <a href="/web-design-australia">Australia page</a> explains AUD pricing and time zones.',
+        ],
+      },
+      {
+        heading: 'What should you prepare before a Shopify build starts?',
+        lead: 'The projects that run smoothly share the same preparation. You do not need everything finished before kick-off, but the closer these items are to ready, the fewer delays appear later.',
+        bullets: [
+          'A product list with names, prices, variants, weights and clear photos on a plain background.',
+          'Shipping rates and your returns policy, plus the countries you actually plan to sell to in the first year.',
+          'Brand assets: logo, fonts, colours and any packaging or social templates you already use.',
+          'Access to your domain registrar, current store, Google Analytics and Search Console, or the people who hold those accounts.',
+          'One decision-maker who can approve designs and copy without waiting for a committee.',
+        ],
+        body: [
+          'While you gather those, we map the sitemap, draft the product page template and set up a staging store so you can watch the build take shape. Anything missing is flagged in the first week rather than the last.',
+          'If you are still deciding whether to move from another platform, read our notes on <a href="/blog/5-signs-business-needs-new-website">signs your business needs a new website</a> and browse the <a href="/shopify">Shopify development service</a> to see what is included.',
         ],
       },
     ],
@@ -506,28 +534,29 @@ export const TAG_CONTENT: Record<string, TaxonomyContent> = {
       { href: '/shopify', label: 'Shopify development' },
       { href: '/blog/shopify-agency-cost-uk-2026', label: 'Shopify agency costs in the UK' },
       { href: '/blog/shopify-store-setup-germany-2026', label: 'Shopify setup in Germany' },
+      { href: '/web-design-australia', label: 'Web design for Australia' },
     ],
   },
 
   pricing: {
     label: 'Pricing',
     intro:
-      'Transparent pricing for websites, brands, online stores and ongoing support, in GBP, EUR, USD, AED and INR — with the numbers behind the quotes.',
+      'Transparent pricing for websites, brands, online stores and ongoing support, in GBP, EUR, USD, AED, AUD and INR — with the numbers behind the quotes.',
     sections: [
       {
         heading: 'What do design and development projects cost?',
         lead: 'Prices vary with scope, but a clear starting point helps you compare proposals honestly. These are our published starting prices:',
         table: {
-          headers: ['Project', 'From (GBP)', 'From (EUR)', 'Timeline'],
+          headers: ['Project', 'From (GBP)', 'From (EUR)', 'From (AUD)', 'Timeline'],
           rows: [
-            ['Brand identity', '£3,000', '€3,500', '3–4 weeks'],
-            ['Custom website', '£4,300', '€5,000', '4–6 weeks'],
-            ['Shopify / e-commerce store', '£5,600', '€6,500', '5–8 weeks'],
-            ['Design and development partner', '£1,550 / month', '€1,800 / month', 'Ongoing, 30 days’ notice'],
+            ['Brand identity', '£3,000', '€3,500', 'A$5,800', '3–4 weeks'],
+            ['Custom website', '£4,300', '€5,000', 'A$8,200', '4–6 weeks'],
+            ['Shopify / e-commerce store', '£5,600', '€6,500', 'A$10,700', '5–8 weeks'],
+            ['Design and development partner', '£1,550 / month', '€1,800 / month', 'A$2,950 / month', 'Ongoing, 30 days’ notice'],
           ],
         },
         body: [
-          'Every project is quoted as a fixed price after a free 30-minute call, with 50% at kick-off and 50% at launch. Indian invoices are in INR with 18% GST. For the detail behind these numbers, read <a href="/blog/shopify-agency-cost-uk-2026">Shopify agency costs in the UK</a>, <a href="/blog/web-design-agency-cost-europe-2026">web design agency costs in Europe</a> or <a href="/blog/business-website-cost-india-2026">website costs in India</a>.',
+          'Every project is quoted as a fixed price after a free 30-minute call, with 50% at kick-off and 50% at launch. Indian invoices are in INR with 18% GST. For the detail behind these numbers, read <a href="/blog/shopify-agency-cost-uk-2026">Shopify agency costs in the UK</a>, <a href="/blog/web-design-agency-cost-europe-2026">web design agency costs in Europe</a> or <a href="/blog/business-website-cost-india-2026">website costs in India</a>. For Australian businesses, our <a href="/web-design-australia">Australia page</a> explains AUD pricing, GST and call times.',
         ],
       },
     ],
@@ -671,9 +700,39 @@ export const TAG_CONTENT: Record<string, TaxonomyContent> = {
           'Our <a href="/blog/seo-small-businesses-simple-guide">SEO guide for small businesses</a> and <a href="/marketing">marketing and SEO service</a> page show how the pieces fit. If you want a second opinion on your current site and campaigns, <a href="/contact">book a free 30-minute call</a>.',
         ],
       },
+      {
+        heading: 'Which marketing channel should a small business start with?',
+        lead: 'Start where your buyers already look, and pick one channel you can run properly for three months rather than three channels run badly.',
+        bullets: [
+          'Local service businesses: your Google Business Profile, a clear website and Google Search ads for your main service usually bring enquiries fastest.',
+          'Shops and product brands: SEO for product and collection pages, plus Meta ads once your store converts visitors into orders consistently.',
+          'B2B and professional services: a useful website, case studies and LinkedIn or email outreach tend to beat broad social posting.',
+          'Businesses selling on WhatsApp: a click-to-chat button, quick replies and a simple follow-up routine turn interest into bookings.',
+        ],
+        body: [
+          'Whichever you choose, make sure the page people land on matches the promise in the ad or post. A strong campaign sent to a slow or vague page wastes most of its budget.',
+          'Our <a href="/blog/google-ads-vs-facebook-ads-which-better-business">Google Ads vs Facebook Ads guide</a> compares cost, intent and speed, and the <a href="/marketing">marketing service</a> page lists what we run for clients.',
+        ],
+      },
+      {
+        heading: 'How do you measure whether marketing is working?',
+        lead: 'Count enquiries and sales, not likes. Agree what a qualified lead looks like before you spend anything, then track where each one came from.',
+        bullets: [
+          'Set up conversion tracking for calls, forms, WhatsApp clicks and orders before the first campaign goes live.',
+          'Record every enquiry in one sheet or CRM with its source, so you can compare months and spot the busy channels.',
+          'Judge channels on cost per qualified enquiry and, over a few months, on the value of customers they bring.',
+          'Review once a month: pause what brings nothing, move budget to what works and fix the page before blaming the channel.',
+        ],
+        body: [
+          'A campaign with cheap clicks and no enquiries is not cheap. Early numbers are noisy, so give a channel at least six to eight weeks and a fair budget before deciding.',
+          'Write the numbers down monthly: enquiries, spend, booked jobs or orders and revenue. Six months of that tells you more than any dashboard screenshot.',
+          'If you want a second opinion on your current website and campaigns, <a href="/contact">book a free 30-minute call</a>. We will tell you what we would fix first, whether or not you work with us.',
+        ],
+      },
     ],
     related: [
       { href: '/blog/seo-small-businesses-simple-guide', label: 'SEO guide for small businesses' },
+      { href: '/blog/google-ads-vs-facebook-ads-which-better-business', label: 'Google Ads vs Facebook Ads' },
       { href: '/marketing', label: 'Marketing and SEO services' },
       { href: '/contact', label: 'Book a free 30-minute call' },
     ],

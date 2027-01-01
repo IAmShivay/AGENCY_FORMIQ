@@ -33,7 +33,7 @@ const Price = ({ amount, currency }: { amount: number; currency: CurrencyCode })
   );
 };
 
-/** Segmented EUR / GBP / AED / USD switch (radiogroup with roving focus). */
+/** Segmented EUR / GBP / AED / USD / AUD / INR switch (radiogroup with roving focus). */
 const CurrencyToggle = ({ value, onChange }: { value: CurrencyCode; onChange: (c: CurrencyCode) => void }) => {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const onKeyDown = (e: ReactKeyboardEvent<HTMLButtonElement>, i: number) => {
@@ -61,7 +61,7 @@ const CurrencyToggle = ({ value, onChange }: { value: CurrencyCode; onChange: (c
             tabIndex={checked ? 0 : -1}
             onClick={() => onChange(code)}
             onKeyDown={(e) => onKeyDown(e, i)}
-            className={`h-11 min-w-[3.25rem] max-md:min-w-0 max-md:flex-1 px-3 rounded-full font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${FOCUS_RING} ${
+            className={`h-11 min-w-[3.25rem] max-md:min-w-0 max-md:flex-1 px-3 max-md:px-1 rounded-full font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${FOCUS_RING} ${
               checked ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground'
             }`}
           >

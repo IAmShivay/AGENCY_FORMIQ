@@ -96,6 +96,8 @@ function regionReach(country: MarketCountry): string {
       return 'across the Middle East';
     case 'South Asia':
       return 'across South Asia';
+    case 'Oceania':
+      return 'across Australia';
     default:
       return 'across Europe';
   }
@@ -149,7 +151,9 @@ export function buildFallbackBrief(input: BriefInput, country: MarketCountry): C
   const spelling =
     country.code === 'US'
       ? 'US spelling and terminology (e.g. "optimize", "ecommerce")'
-      : 'British spelling and terminology (e.g. "optimise", "e-commerce")';
+      : country.code === 'AU'
+        ? 'Australian English spelling and terminology (e.g. "optimise", "colour")'
+        : 'British spelling and terminology (e.g. "optimise", "e-commerce")';
   const workingHours =
     country.region === 'North America'
       ? 'Call slots planned around US time zones and an English-speaking team.'
@@ -157,7 +161,9 @@ export function buildFallbackBrief(input: BriefInput, country: MarketCountry): C
         ? 'Gulf working-hour overlap (IST is 90 minutes ahead of GST) and an English-speaking team.'
         : country.region === 'South Asia'
           ? 'Indian working hours (IST) and an English-speaking team.'
-          : 'European working-hour overlap and an English-speaking team.';
+          : country.region === 'Oceania'
+            ? 'Australian afternoon overlap (calls between 14:30 and 19:00 AEST; IST is 4.5 hours behind AEST) and an English-speaking team.'
+            : 'European working-hour overlap and an English-speaking team.';
 
   return {
     title: truncate(`${topicCap} in ${country.name} | FormiqStudio`, 60),
@@ -209,7 +215,7 @@ export function buildFallbackBrief(input: BriefInput, country: MarketCountry): C
         heading: 'How the process works',
         talkingPoints: [
           '4 steps: discovery call → fixed proposal → design & build sprints → launch & support.',
-          'State realistic timelines (for example, a marketing website live in about 15 days).',
+          'State realistic timelines from the published pricing (brand identity 3–4 weeks, marketing website 4–6 weeks, Shopify store 5–8 weeks).',
           'Explain how a remote client collaborates (async updates, time-zone overlap, one point of contact).',
         ],
       },
@@ -244,7 +250,7 @@ export function buildFallbackBrief(input: BriefInput, country: MarketCountry): C
       },
       {
         question: `How long does ${topicLower} take?`,
-        answer: 'Most marketing websites go live in around 15 days, while larger builds run in clear milestones. You will see the full timeline in the proposal before committing.',
+        answer: 'Most marketing websites go live in four to six weeks, while larger builds run in clear milestones. You will see the full timeline in the proposal before committing.',
       },
       {
         question: `Do you work with ${country.adjective} businesses remotely?`,
@@ -274,9 +280,9 @@ export function buildBriefPrompt(input: BriefInput, country: MarketCountry): str
     '',
     'STUDIO FACTS (do not invent facts beyond these):',
     `- ${STUDIO.name}: ${STUDIO.description}`,
-    `- Works with clients in the UK, Europe, the US, the UAE and India. Founder: ${STUDIO.founder}.`,
+    `- Works with clients in the UK, Europe, the US, the UAE and India, and serves businesses in Australia. Founder: ${STUDIO.founder}.`,
     `- Services: ${STUDIO.services.map((service) => `${service.name} (${service.url})`).join('; ')}.`,
-    '- Fixed quotes, clear timelines; marketing websites typically live in about 15 days.',
+    '- Fixed quotes, clear timelines: brand identity 3–4 weeks, marketing website 4–6 weeks, Shopify store 5–8 weeks.',
     `- Contact: ${STUDIO.email}; site ${STUDIO.url}.`,
     '- Case studies: ClearCRM (https://www.formiqstudio.in/work/clearcrm), NULLFORGE (https://www.formiqstudio.in/work/nullforge), LuxeHouse (https://www.formiqstudio.in/work/luxehouse).',
     '',

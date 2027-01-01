@@ -16,7 +16,7 @@ describe('getSeoMcpConfig', () => {
     expect(config.aiProvider).toBe('auto');
     expect(config.groqApiKey).toBe('');
     expect(config.geminiApiKey).toBe('');
-    expect(config.targetCountries).toEqual(['GB', 'IE', 'DE', 'NL', 'FR', 'SE', 'US', 'AE', 'IN']);
+    expect(config.targetCountries).toEqual(['GB', 'IE', 'DE', 'NL', 'FR', 'SE', 'US', 'AE', 'IN', 'AU']);
     expect(resolveAiProvider(config)).toBeNull();
   });
 

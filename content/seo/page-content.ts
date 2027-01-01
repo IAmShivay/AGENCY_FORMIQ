@@ -53,7 +53,7 @@ export const PAGE_SEO_CONTENT: Record<string, SeoPageContentData> = {
         heading: 'What does FormiqStudio do?',
         lead: 'FormiqStudio is a design and development studio that plans, designs, builds and supports brands, websites, Shopify stores, mobile apps, AI agents and growth campaigns. You get one senior team from the first sketch to launch, a fixed quote before work starts, and pages built to be found in both Google and AI search.',
         body: [
-          'We work with founders and marketing teams in the UK, Ireland, Germany, the Netherlands, France, Sweden, the US, the UAE and India. Most projects start with a website or a store, then grow into branding, SEO or automation as the business needs more.',
+          'We work with founders and marketing teams in the UK, Ireland, Germany, the Netherlands, France, Sweden, the US, Australia, the UAE and India. Most projects start with a website or a store, then grow into branding, SEO or automation as the business needs more.',
           'Because the same people design the pages, write the code and run the launch, nothing gets lost between a sales conversation and the build. You can <a href="/portfolio">see the finished work in our portfolio</a> or read how a project runs below.',
         ],
       },
@@ -61,17 +61,17 @@ export const PAGE_SEO_CONTENT: Record<string, SeoPageContentData> = {
         heading: 'How much do your services cost?',
         lead: 'Every project is quoted as a fixed price after a free 30-minute call. The starting prices below are the same in every currency we invoice, with no exchange-rate surprises.',
         table: {
-          headers: ['Service', 'From (GBP)', 'From (EUR)', 'Typical timeline'],
+          headers: ['Service', 'From (GBP)', 'From (EUR)', 'From (AUD)', 'Typical timeline'],
           rows: [
-            ['Brand identity', '£3,000', '€3,500', '3–4 weeks'],
-            ['Custom website', '£4,300', '€5,000', '4–6 weeks'],
-            ['Shopify / e-commerce store', '£5,600', '€6,500', '5–8 weeks'],
-            ['Design & development partner', '£1,550 / month', '€1,800 / month', 'Ongoing, 30 days’ notice'],
+            ['Brand identity', '£3,000', '€3,500', 'A$5,800', '3–4 weeks'],
+            ['Custom website', '£4,300', '€5,000', 'A$8,200', '4–6 weeks'],
+            ['Shopify / e-commerce store', '£5,600', '€6,500', 'A$10,700', '5–8 weeks'],
+            ['Design & development partner', '£1,550 / month', '€1,800 / month', 'A$2,950 / month', 'Ongoing, 30 days’ notice'],
           ],
         },
         bullets: [
           '50% is due when the project starts and 50% at launch. There is no hourly billing after the quote is agreed.',
-          'We invoice in GBP, EUR, USD, AED or INR. Indian invoices include 18% GST.',
+          'We invoice in GBP, EUR, USD, AED, AUD or INR. Indian invoices include 18% GST.',
           'The written quote covers scope, milestones and timeline, so you know exactly what is included before you pay anything.',
         ],
       },
@@ -98,15 +98,15 @@ export const PAGE_SEO_CONTENT: Record<string, SeoPageContentData> = {
       {
         heading: 'Who do you work with?',
         body: [
-          'We are a small, senior studio based in Durgapur, India, working remotely with clients mainly in the UK, Europe, the US, the UAE and India. Calls are in English and scheduled to overlap with your working day. European mornings fit our 10:00–19:00 IST hours easily.',
-          'Recent work includes <a href="/work/clearcrm">ClearCRM</a>, a WhatsApp-first CRM that cut first-response time by 80%, <a href="/work/luxehouse">LuxeHouse</a>, a furniture storefront with a live configurator, and <a href="/work/nullforge">NULLFORGE</a>, our own made-to-order desk gear brand. You can also browse <a href="/portfolio/websites">website case studies</a> or see our <a href="/europe">services for European brands</a>.',
+          'We are a small, senior studio based in Durgapur, India, working remotely with clients mainly in the UK, Europe, the US, Australia, the UAE and India. Calls are in English and scheduled to overlap with your working day. European mornings and Australian afternoons fit our 10:00–19:00 IST hours easily.',
+          'Recent work includes <a href="/work/clearcrm">ClearCRM</a>, a WhatsApp-first CRM that cut first-response time by 80%, <a href="/work/luxehouse">LuxeHouse</a>, a furniture storefront with a live configurator, and <a href="/work/nullforge">NULLFORGE</a>, our own made-to-order desk gear brand. You can also browse <a href="/portfolio/websites">website case studies</a>, see our <a href="/europe">services for European brands</a> or read about <a href="/web-design-australia">working with Australian businesses</a>.',
         ],
       },
     ],
     faqs: [
       {
         question: 'How much does a custom website cost?',
-        answer: 'Websites start at £4,300 (€5,000), which includes strategy, custom design, development, a CMS, SEO setup and 30 days of post-launch support. Shopify and e-commerce builds start at £5,600 (€6,500). You receive a fixed quote after a free 30-minute call.',
+        answer: 'Websites start at £4,300 (€5,000, A$8,200), which includes strategy, custom design, development, a CMS, SEO setup and 30 days of post-launch support. Shopify and e-commerce builds start at £5,600 (€6,500, A$10,700). You receive a fixed quote after a free 30-minute call.',
       },
       {
         question: 'How long does a project take?',
@@ -117,24 +117,29 @@ export const PAGE_SEO_CONTENT: Record<string, SeoPageContentData> = {
         answer: 'Yes. We work with businesses across the UK, Ireland, Germany, the Netherlands, France, Sweden and wider Europe, and we invoice in GBP or EUR. Our Europe page explains how we work with each market.',
       },
       {
+        question: 'Do you work with clients in Australia?',
+        answer: 'Yes. We work with businesses in Australia and invoice in AUD: websites from A$8,200, Shopify stores from A$10,700 and brand identity from A$5,800. Calls are booked between 14:30 and 19:00 AEST to fit Australian afternoons. Our Australia page explains local pricing and time zones.',
+      },
+      {
         question: 'Can you take over an existing website or Shopify store?',
         answer: 'Yes. We start with a short audit of what exists, keep what works and fix what does not. For migrations we map products, content and URLs so search rankings are protected with redirects.',
       },
       {
         question: 'How do payments work?',
-        answer: '50% is due when the project starts and 50% at launch. We invoice in GBP, EUR, USD, AED or INR, and every quote is fixed in writing before work begins.',
+        answer: '50% is due when the project starts and 50% at launch. We invoice in GBP, EUR, USD, AED, AUD or INR, and every quote is fixed in writing before work begins.',
       },
     ],
     service: {
       name: 'Design and development services',
-      description: 'Brand identity, custom websites, Shopify stores, mobile apps, AI agents and growth marketing for growing businesses in Europe, the UK, the US, the UAE and India.',
+      description: 'Brand identity, custom websites, Shopify stores, mobile apps, AI agents and growth marketing for growing businesses in Europe, the UK, the US, Australia, the UAE and India.',
       serviceType: 'Web design and development',
-      areaServed: 'Europe, United Kingdom, United States, United Arab Emirates, India',
+      areaServed: 'Europe, United Kingdom, United States, United Arab Emirates, India, Australia',
     },
     related: [
       { href: '/web', label: 'Web development' },
       { href: '/shopify', label: 'Shopify development' },
       { href: '/europe', label: 'Working with European brands' },
+      { href: '/web-design-australia', label: 'Web design for Australia' },
       { href: '/portfolio', label: 'Portfolio and case studies' },
       { href: '/contact', label: 'Get a fixed quote' },
     ],
@@ -204,7 +209,7 @@ export const PAGE_SEO_CONTENT: Record<string, SeoPageContentData> = {
       name: 'Custom website development',
       description: 'Fast, accessible marketing websites and web apps designed and built with React, Next.js and TypeScript, with SEO and analytics from day one.',
       serviceType: 'Web design and development',
-      areaServed: 'Europe, United Kingdom, United States, United Arab Emirates, India',
+      areaServed: 'Europe, United Kingdom, United States, United Arab Emirates, India, Australia',
     },
     related: [
       { href: '/services', label: 'All services and pricing' },
@@ -279,7 +284,7 @@ export const PAGE_SEO_CONTENT: Record<string, SeoPageContentData> = {
       name: 'Shopify store development',
       description: 'Custom Shopify theme design and development, migrations, app integrations, speed optimisation and conversion-focused storefronts for brands selling in Europe, the UK and beyond.',
       serviceType: 'E-commerce development',
-      areaServed: 'Europe, United Kingdom, United States, United Arab Emirates, India',
+      areaServed: 'Europe, United Kingdom, United States, United Arab Emirates, India, Australia',
     },
     related: [
       { href: '/shopify-agency-germany', label: 'Shopify agency for Germany' },
@@ -347,7 +352,7 @@ export const PAGE_SEO_CONTENT: Record<string, SeoPageContentData> = {
       name: 'Mobile app development',
       description: 'Cross-platform iOS and Android apps designed, built and launched with React Native, including UX, API integration and app store submission.',
       serviceType: 'Mobile app development',
-      areaServed: 'Europe, United Kingdom, United States, United Arab Emirates, India',
+      areaServed: 'Europe, United Kingdom, United States, United Arab Emirates, India, Australia',
     },
     related: [
       { href: '/services', label: 'All services and pricing' },
@@ -407,14 +412,14 @@ export const PAGE_SEO_CONTENT: Record<string, SeoPageContentData> = {
       },
       {
         question: 'Do you work with businesses outside India?',
-        answer: 'Yes. We work with clients across the UK, Europe, the US, the UAE and India, and schedule calls to overlap with your working hours.',
+        answer: 'Yes. We work with businesses across the UK, Europe, the US, Australia, the UAE and India, and schedule calls to overlap with your working hours.',
       },
     ],
     service: {
       name: 'Digital marketing and SEO',
       description: 'SEO, local SEO, Google Ads, Meta ads, email marketing and content strategy for growing businesses, with transparent reporting and fixed monthly scopes.',
       serviceType: 'Digital marketing',
-      areaServed: 'Europe, United Kingdom, United States, United Arab Emirates, India',
+      areaServed: 'Europe, United Kingdom, United States, United Arab Emirates, India, Australia',
     },
     related: [
       { href: '/portfolio/ads-seo', label: 'Ads and SEO case studies' },
@@ -482,7 +487,7 @@ export const PAGE_SEO_CONTENT: Record<string, SeoPageContentData> = {
       name: 'AI agents and workflow automation',
       description: 'Custom AI agents for WhatsApp and web enquiries, lead qualification, document handling and internal reporting, built with human approvals and audit logs.',
       serviceType: 'AI automation',
-      areaServed: 'Europe, United Kingdom, United States, United Arab Emirates, India',
+      areaServed: 'Europe, United Kingdom, United States, United Arab Emirates, India, Australia',
     },
     related: [
       { href: '/work/clearcrm', label: 'ClearCRM case study' },
@@ -567,9 +572,9 @@ export const PAGE_SEO_CONTENT: Record<string, SeoPageContentData> = {
     sections: [
       {
         heading: 'Where is FormiqStudio based and who do you work with?',
-        lead: 'FormiqStudio is based in Durgapur, West Bengal, India, and works remotely with clients in the UK, Ireland, Germany, the Netherlands, France, Sweden, the US, the UAE and India. The studio was founded by Shivay Sharma and stays deliberately small: the people you meet on the first call are the people who do the work.',
+        lead: 'FormiqStudio is based in Durgapur, West Bengal, India, and works remotely with clients in the UK, Ireland, Germany, the Netherlands, France, Sweden, the US, Australia, the UAE and India. The studio was founded by Shivay Sharma and stays deliberately small: the people you meet on the first call are the people who do the work.',
         body: [
-          'Calls are in English and scheduled to overlap with your working day; European mornings fit our 10:00–19:00 IST hours comfortably. Quotes and invoices are issued in EUR, GBP, USD, AED or INR, so you are not exposed to exchange-rate surprises.',
+          'Calls are in English and scheduled to overlap with your working day; European mornings and Australian afternoons fit our 10:00–19:00 IST hours comfortably. Quotes and invoices are issued in EUR, GBP, USD, AED, AUD or INR, so you are not exposed to exchange-rate surprises.',
         ],
       },
       {
@@ -651,8 +656,8 @@ export const PAGE_SEO_CONTENT: Record<string, SeoPageContentData> = {
       {
         heading: 'Where is the team based, and which time zones do you cover?',
         body: [
-          'The studio is in Durgapur, West Bengal, India. We work with clients across the UK, Europe, the US, the UAE and India, and schedule calls inside your working hours.',
-          'Our day runs 10:00–19:00 IST, which overlaps with European mornings from 04:30 UTC. For US clients we book late-afternoon slots IST, and for UAE and India we can usually meet the same day.',
+          'The studio is in Durgapur, West Bengal, India. We work with businesses across the UK, Europe, the US, Australia, the UAE and India, and schedule calls inside your working hours.',
+          'Our day runs 10:00–19:00 IST, which overlaps with European mornings from 04:30 UTC. For US clients we book late-afternoon slots IST, for UAE and India we can usually meet the same day, and for Australia calls are booked between 14:30 and 19:00 AEST to fit Australian afternoons.',
           'Because everyone works from one studio, questions do not cross time zones internally. When you email on a Monday morning in London or Berlin, you usually have an answer before your afternoon; when a US client sends feedback overnight, we pick it up first thing in the morning IST.',
         ],
       },
@@ -718,14 +723,14 @@ export const PAGE_SEO_CONTENT: Record<string, SeoPageContentData> = {
         heading: 'How do quotes and payments work?',
         lead: 'Every quote is fixed for the agreed scope. You pay 50% at kick-off and 50% at launch, with no hourly billing after the quote is signed.',
         body: [
-          'We invoice in GBP, EUR, USD, AED or INR. Indian invoices include 18% GST. Domains, hosting, third-party licences and ad spend are billed separately at cost, and we tell you about them upfront so there are no surprises.',
+          'We invoice in GBP, EUR, USD, AED, AUD or INR. Indian invoices include 18% GST. Domains, hosting, third-party licences and ad spend are billed separately at cost, and we tell you about them upfront so there are no surprises.',
         ],
       },
       {
         heading: 'Where do you work with clients?',
         body: [
-          'We work with businesses across the UK, Ireland, Germany, the Netherlands, France, Sweden and wider Europe, plus the US, the UAE and India. Calls are scheduled to overlap with your working day.',
-          'If you are in Europe, our <a href="/europe">Europe page</a>, <a href="/web-design-uk">UK web design page</a> and <a href="/shopify-agency-germany">Germany Shopify page</a> explain local pricing, VAT and market specifics.',
+          'We work with businesses across the UK, Ireland, Germany, the Netherlands, France, Sweden and wider Europe, plus the US, Australia, the UAE and India. Calls are scheduled to overlap with your working day.',
+          'If you are in Europe, our <a href="/europe">Europe page</a>, <a href="/web-design-uk">UK web design page</a> and <a href="/shopify-agency-germany">Germany Shopify page</a> explain local pricing, VAT and market specifics. For Australia, see our <a href="/web-design-australia">Australia web design page</a>.',
         ],
       },
     ],
@@ -863,7 +868,7 @@ export const PAGE_SEO_CONTENT: Record<string, SeoPageContentData> = {
       name: 'Website design and development',
       description: 'Custom websites, storefronts and web platforms designed and built in-house with Next.js, React and Shopify.',
       serviceType: 'Website design and development',
-      areaServed: 'Europe, United Kingdom, United States, United Arab Emirates, India',
+      areaServed: 'Europe, United Kingdom, United States, United Arab Emirates, India, Australia',
     },
     related: [
       { href: '/web', label: 'Web development services' },
@@ -928,7 +933,7 @@ export const PAGE_SEO_CONTENT: Record<string, SeoPageContentData> = {
       name: 'Web and mobile application development',
       description: 'Custom web and mobile applications, dashboards and internal tools designed and built with React, Next.js and React Native.',
       serviceType: 'Application development',
-      areaServed: 'Europe, United Kingdom, United States, United Arab Emirates, India',
+      areaServed: 'Europe, United Kingdom, United States, United Arab Emirates, India, Australia',
     },
     related: [
       { href: '/mobile', label: 'Mobile app development' },
@@ -992,7 +997,7 @@ export const PAGE_SEO_CONTENT: Record<string, SeoPageContentData> = {
       name: 'Creative production',
       description: 'Social creatives, short-form video, print collateral, packaging and campaign asset sets produced on-brand for every channel.',
       serviceType: 'Creative design',
-      areaServed: 'Europe, United Kingdom, United States, United Arab Emirates, India',
+      areaServed: 'Europe, United Kingdom, United States, United Arab Emirates, India, Australia',
     },
     related: [
       { href: '/portfolio/design', label: 'Design case studies' },
@@ -1056,7 +1061,7 @@ export const PAGE_SEO_CONTENT: Record<string, SeoPageContentData> = {
       name: 'Paid media and SEO management',
       description: 'Google Ads, Meta ads, technical SEO, content and local search campaigns measured against leads and revenue.',
       serviceType: 'Digital marketing',
-      areaServed: 'Europe, United Kingdom, United States, United Arab Emirates, India',
+      areaServed: 'Europe, United Kingdom, United States, United Arab Emirates, India, Australia',
     },
     related: [
       { href: '/marketing', label: 'Digital marketing services' },
@@ -1098,7 +1103,7 @@ export const PAGE_SEO_CONTENT: Record<string, SeoPageContentData> = {
         body: [
           'Week one is discovery: a workshop or structured call covering your audience, positioning, competitors and taste, followed by a written brief you approve. We share moodboards before presenting routes so we are not designing in a vacuum. Weeks two and three are design: we explore directions internally, then present two considered logo and identity routes in context, on a website, a social post and a printed piece, and refine the direction you choose.',
           'The final week is application and handover: the finished palette, type system, logo variations, guidelines and templates are put together and walked through with your team. Two revision rounds are included at each stage, so feedback stays focused. Packaging projects follow the same rhythm, with print-ready artwork and a printer check at the end. If your brand already exists and needs modernising rather than replacing, we scope a refresh around the elements worth keeping.',
-          'Every project starts from a fixed quote after a free 30-minute call, with 50% due at kick-off and 50% at launch, in GBP, EUR or INR.',
+          'Every project starts from a fixed quote after a free 30-minute call, with 50% due at kick-off and 50% at launch, in GBP, EUR, USD, AED, AUD or INR.',
         ],
       },
     ],
@@ -1120,7 +1125,7 @@ export const PAGE_SEO_CONTENT: Record<string, SeoPageContentData> = {
       name: 'Brand identity and product design',
       description: 'Brand identity, UI/UX and packaging design with guidelines and templates your team can apply.',
       serviceType: 'Design',
-      areaServed: 'Europe, United Kingdom, United States, United Arab Emirates, India',
+      areaServed: 'Europe, United Kingdom, United States, United Arab Emirates, India, Australia',
     },
     related: [
       { href: '/services', label: 'Services and pricing' },

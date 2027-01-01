@@ -24,6 +24,7 @@ export const BUDGET_EDGES: Record<CurrencyCode, readonly [number, number, number
   EUR: [5000, 10000, 25000],
   GBP: [4000, 8500, 21000],
   USD: [5500, 11000, 27000],
+  AUD: [8000, 16000, 40000],
   AED: [20000, 40000, 100000],
   INR: [100000, 250000, 500000],
 };
@@ -37,6 +38,7 @@ const BUDGET_UNIT: Record<CurrencyCode, { size: number; suffix: string }> = {
   GBP: { size: THOUSAND, suffix: 'k' },
   AED: { size: THOUSAND, suffix: 'k' },
   USD: { size: THOUSAND, suffix: 'k' },
+  AUD: { size: THOUSAND, suffix: 'k' },
   INR: { size: LAKH, suffix: 'L' },
 };
 

@@ -2,12 +2,13 @@ import type { SeoFaq, SeoRelatedLink, SeoSection } from './page-content';
 
 /**
  * Copy and metadata for the market landing pages rendered by
- * components/seo/MarketLandingPage.tsx: /europe, /web-design-uk, /shopify-agency-germany
- * and the local page /web-design-durgapur.
+ * components/seo/MarketLandingPage.tsx: /europe, /web-design-uk, /shopify-agency-germany,
+ * /web-design-australia and the local page /web-design-durgapur.
  *
- * House rules: British spelling (Indian English on the Durgapur page), prices from
- * lib/pricing.ts, honest about working remotely from Durgapur, no invented client names or
- * statistics, legal notes presented as general information rather than advice.
+ * House rules: British spelling (Australian English on the Australia page, Indian English on
+ * the Durgapur page), prices from lib/pricing.ts, honest about working remotely from Durgapur,
+ * no invented client names or statistics, legal notes presented as general information rather
+ * than advice.
  */
 
 export interface MarketFact {
@@ -35,7 +36,7 @@ export interface MarketPageContent {
 }
 
 export const MARKET_PAGES: Record<
-  '/europe' | '/web-design-uk' | '/shopify-agency-germany' | '/web-design-durgapur',
+  '/europe' | '/web-design-uk' | '/shopify-agency-germany' | '/web-design-durgapur' | '/web-design-australia',
   MarketPageContent
 > = {
   /* ------------------------------------------------------------------ /europe */
@@ -573,6 +574,148 @@ export const MARKET_PAGES: Record<
         'Fixed-price website design, Shopify stores and brand identity for businesses in Durgapur and across West Bengal, built by a studio based at Arrah Kalinagar, Durgapur.',
       serviceType: 'Web design and development',
       areaServed: 'Durgapur, West Bengal, India',
+    },
+  },
+
+  /* ------------------------------------------------------------------ /web-design-australia */
+  '/web-design-australia': {
+    path: '/web-design-australia',
+    metaTitle: 'Web Design Agency Australia — Fixed Prices | FormiqStudio',
+    metaDescription:
+      'Web design for Australian businesses from A$8,200. Fixed-price websites in 4–6 weeks, built for search and AI answers, invoiced in AUD and owned by you.',
+    eyebrow: '(01) Australia',
+    h1: 'Web design agency for Australian businesses',
+    h1Accent: 'Australian businesses',
+    lead: 'FormiqStudio designs and builds fixed-price websites for Australian businesses from A$8,200. A custom site takes four to six weeks, is built on Next.js with SEO and analytics set up, and is invoiced in AUD with 50% at kick-off and 50% at launch. We work remotely from India with calls scheduled for Australian afternoons.',
+    facts: [
+      { label: 'Websites from', value: 'A$8,200' },
+      { label: 'Typical build', value: '4–6 weeks' },
+      { label: 'Invoiced in', value: 'AUD' },
+      { label: 'Call overlap', value: '14:30–19:00 AEST' },
+    ],
+    sections: [
+      {
+        heading: 'What can FormiqStudio build for an Australian business?',
+        lead: 'Most Australian businesses we talk to need one of four things: a website that looks credible next to larger competitors, a Shopify store that takes payments without friction, a brand that does not look like every other business in the sector, or a marketing setup that brings in enquiries from Google. We take on fewer projects at a time so the same senior people work on yours from the first call to launch.',
+        bullets: [
+          '<strong>Custom websites.</strong> Marketing sites and web apps built in Next.js or Webflow, designed around the enquiries or orders you want. See <a href="/web">web development</a>.',
+          '<strong>Shopify and e-commerce stores.</strong> Custom themes, payments, shipping and product setup, ready for Australian and international customers. See <a href="/shopify">Shopify development</a>.',
+          '<strong>Brand identity.</strong> Logo, colour and type systems, guidelines and social templates, from A$5,800.',
+          '<strong>Local visibility.</strong> On-page SEO, Google Business Profile setup and content plans through our <a href="/marketing">marketing services</a>.',
+          '<strong>AI agents and automation.</strong> Enquiry chat, lead qualification and repetitive admin removed. See <a href="/agents">AI agents</a>.',
+        ],
+      },
+      {
+        heading: 'How much does a website cost in Australia?',
+        lead: 'Prices are fixed per project and quoted in AUD before any work starts. The figures below are the same published starting prices we quote on a call.',
+        table: {
+          headers: ['Project', 'From (AUD)', 'Usual timeline'],
+          rows: [
+            ['Brand identity', 'A$5,800', '3–4 weeks'],
+            ['Custom website', 'A$8,200', '4–6 weeks'],
+            ['Shopify / e-commerce store', 'A$10,700', '5–8 weeks'],
+            ['Design & development partner', 'A$2,950 / month', 'Ongoing, 30 days’ notice'],
+          ],
+        },
+        body: [
+          'Payment is 50% at kick-off and 50% at launch. The final quote depends on page count, content, integrations and the number of languages; you get it in writing after a free 30-minute call. We invoice Australian clients in AUD, so the price in your quote is the price on your invoice. You can compare every plan on the <a href="/services">services page</a>.',
+          'On GST: FormiqStudio is based in India, so our invoices to Australian businesses do not include Australian GST. If you are registered for GST, your accountant can confirm whether reverse charge rules apply and how to record the invoice.',
+        ],
+      },
+      {
+        heading: 'How does a project run from first call to launch?',
+        lead: 'A typical website or Shopify project has four stages. Each one ends with something you can open and approve, so there are no big reveals at the end.',
+        bullets: [
+          '<strong>Discovery call (30 minutes).</strong> We talk through what you sell, who buys from you and what the site needs to do. You leave with a clear next step whether or not you work with us.',
+          '<strong>Fixed quote and plan.</strong> You receive a written scope, fixed price in AUD, timeline and milestone list. Once you approve, the 50% kick-off payment is invoiced.',
+          '<strong>Design and build.</strong> You see a staging link updated weekly, a short written progress note and direct access to the people building the site. Two revision rounds per stage are included.',
+          '<strong>Launch and handover.</strong> We test on real phones, check page speed and forms, and hand over in your name: domain, hosting, source code, CMS and analytics. You get a walkthrough video, a short guide and 30 days of post-launch support.',
+        ],
+      },
+      {
+        heading: 'How do you help an Australian business get found on Google and in AI search?',
+        lead: 'A website only helps if customers can find it, in Google results and in AI answers from ChatGPT, Perplexity, Gemini and Google AI Overviews. As part of the build we set up Google Analytics 4, Search Console and the on-page foundations: titles, descriptions, heading structure, structured data and fast loading on mobile.',
+        body: [
+          'For local searches in Sydney, Melbourne, Brisbane, Perth, Adelaide or regional towns, we set up or optimise your Google Business Profile: correct category, service area, hours, photos and a simple routine for collecting reviews. Our guide to <a href="/blog/google-my-business-optimization-rank-1-google-maps">ranking in Google Maps</a> explains the basics, and our <a href="/blog/get-found-in-ai-search-geo-guide-2026">GEO guide</a> covers how to get quoted in AI answers. We do not guarantee rankings; anyone who does is guessing.',
+        ],
+      },
+      {
+        heading: 'How do we work together across Australian time zones?',
+        lead: 'Our studio runs on IST (UTC+5:30) and works with Australian clients remotely. Our working day, 10:00–19:00 IST, is 14:30–23:30 in Sydney, Melbourne and Brisbane and 12:30–21:30 in Perth, so your afternoon and early evening overlap with our working hours.',
+        body: [
+          'Kick-off calls and reviews are booked between 14:30 and 19:00 AEST, which is a comfortable afternoon slot in Sydney, Melbourne and Brisbane and late morning to afternoon in Perth. During daylight saving, Sydney and Melbourne are an hour ahead of AEST, so the same call falls an hour later on your clock. We confirm every call in your local time zone.',
+          'Between calls everything lives in one shared place: a staging link that updates each week, a short summary of what changed and what we need from you, plus email or WhatsApp for quick questions. We ask for one decision-maker on your side so feedback arrives consolidated rather than piecemeal. All copy is written in Australian English (optimise, colour, organisation) unless you ask for something else.',
+        ],
+      },
+      {
+        heading: 'Why work with a studio based outside Australia?',
+        lead: 'You get a small senior team, published prices in AUD and a fixed quote before work starts, without paying for an office in Sydney or Melbourne.',
+        body: [
+          'The people you meet on the first call design and build your site. We have built brands, websites, Shopify stores and web apps for clients in the UK, Europe, the US, the UAE and India, and we publish case studies such as <a href="/work/clearcrm">ClearCRM</a> and <a href="/work/luxehouse">LuxeHouse</a> so you can see the standard of work before you commit.',
+          'We are honest about what we are not: there is no Australian office to visit and no in-house solicitor. If you need weekly face-to-face workshops in Australia or a legal team on retainer, a local agency may be the better fit. If you want clear scope, weekly milestones and a senior designer and developer on your project for a fair fixed price in AUD, <a href="/contact">book a free 30-minute call</a>.',
+        ],
+      },
+      {
+        heading: 'Can you take over an existing website or Shopify store?',
+        lead: 'Yes. We start with a short audit of what exists, keep what works and fix what does not. For rebuilds and migrations we map products, content and URLs so search rankings are protected with redirects.',
+        body: [
+          'If your current site is slow, hard to edit or missing from search, the audit tells you which problems are worth paying to fix first. You can see examples of our work on the <a href="/portfolio/websites">website case studies</a> page or browse our <a href="/services">services and pricing</a>.',
+        ],
+      },
+      {
+        heading: 'How do you start a project?',
+        lead: 'Book a free 30-minute discovery call, email hello@formiqstudio.in or message us on WhatsApp at +91 8918349445.',
+        body: [
+          'If you already have a brief or an existing site, share the link. We usually reply within one working day, and we schedule calls to suit Australian afternoons. You can also read more <a href="/about">about the studio</a> and the people you will work with.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How much does a website cost in Australia?',
+        answer:
+          'Custom websites from FormiqStudio start at A$8,200, Shopify stores at A$10,700 and brand identity at A$5,800. Every quote is fixed in AUD after a free 30-minute call, with 50% at kick-off and 50% at launch.',
+      },
+      {
+        question: 'How long does an Australian website project take?',
+        answer:
+          'Most marketing websites take four to six weeks from kick-off, Shopify stores five to eight weeks and brand identities three to four weeks. Timelines are agreed in your proposal and depend mainly on how quickly content and feedback come back.',
+      },
+      {
+        question: 'Is Australian GST added to your quotes?',
+        answer:
+          'FormiqStudio is based in India, so our invoices to Australian businesses do not include Australian GST. If you are registered for GST, your accountant can confirm whether reverse charge rules apply and how to record the invoice.',
+      },
+      {
+        question: 'What time can we have calls in Australia?',
+        answer:
+          'Our working day is 10:00–19:00 IST, which is 14:30–23:30 AEST (15:30–00:30 during Sydney and Melbourne daylight saving) and 12:30–21:30 in Perth. Calls are usually booked between 14:30 and 19:00 AEST.',
+      },
+      {
+        question: 'Do you write in Australian English?',
+        answer:
+          'Yes. Pages for Australian clients use Australian spelling and usage, such as “optimise”, “colour” and “organisation”. If your team prefers a different tone, we agree it before drafting.',
+      },
+      {
+        question: 'Do you work with businesses outside Australia?',
+        answer:
+          'Yes. We work with businesses in the UK, Europe, the US, Australia, the UAE and India. Projects run remotely with scheduled calls, weekly staging links and written updates.',
+      },
+    ],
+    related: [
+      { href: '/services', label: 'Services and pricing' },
+      { href: '/web', label: 'Web development service' },
+      { href: '/shopify', label: 'Shopify development' },
+      { href: '/portfolio/websites', label: 'Website case studies' },
+      { href: '/blog/get-found-in-ai-search-geo-guide-2026', label: 'Getting found in AI search' },
+      { href: '/contact', label: 'Book a free 30-minute call' },
+    ],
+    service: {
+      name: 'Web design for Australian businesses',
+      description:
+        'Fixed-price website design and development for Australian businesses, built on Next.js with SEO, analytics and handover in your name, invoiced in AUD.',
+      serviceType: 'Web design and development',
+      areaServed: 'Australia',
     },
   },
 };

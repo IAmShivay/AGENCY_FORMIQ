@@ -24,6 +24,7 @@ const columns = [
     links: [
       { href: '/about', label: 'About us' },
       { href: '/web-design-durgapur', label: 'Web design in Durgapur' },
+      { href: '/web-design-australia', label: 'Web design in Australia' },
       { href: '/portfolio', label: 'Portfolio' },
       { href: '/blog', label: 'Blog' },
       { href: '/careers', label: 'Careers' },

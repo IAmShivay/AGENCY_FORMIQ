@@ -16,7 +16,7 @@ export const SEO_CONSTANTS = {
     'website design Dubai',
     'web design agency UK',
   ],
-  AREA_SERVED: ['European Union', 'United Kingdom', 'United States', 'United Arab Emirates', 'India'],
+  AREA_SERVED: ['European Union', 'United Kingdom', 'United States', 'United Arab Emirates', 'India', 'Australia'],
   DEFAULT_OG_IMAGE: '/images/og-image.jpg',
   /** Schema.org price tier; real prices depend on the visitor's currency. */
   PRICE_RANGE: '$$',
@@ -90,6 +90,7 @@ export const HOME_HREFLANG_LANGUAGES: Record<string, string> = {
   'en-US': SEO_CONSTANTS.SITE_URL,
   'en-AE': SEO_CONSTANTS.SITE_URL,
   'en-IN': SEO_CONSTANTS.SITE_URL,
+  'en-AU': SEO_CONSTANTS.SITE_URL,
   'x-default': SEO_CONSTANTS.SITE_URL,
 };
 

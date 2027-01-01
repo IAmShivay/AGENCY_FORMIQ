@@ -91,7 +91,7 @@ export function buildCaseSeo(item: CaseItem): CaseSeoCopy {
             ? 'On-brand creative exports for every channel, two revision rounds and the working files handed over to your team.'
             : 'Campaign setup, conversion tracking, a shared reporting dashboard and a short monthly report written in plain English.',
     'Weekly milestones on a staging link or shared folder you can open at any time.',
-    '50% due at kick-off and 50% at launch, invoiced in GBP, EUR, USD, AED or INR.',
+    '50% due at kick-off and 50% at launch, invoiced in GBP, EUR, USD, AED, AUD or INR.',
     'Ongoing improvements after launch, from a partner plan at £1,550 (€1,800) per month with 30 days’ notice.',
   ];
 
@@ -106,7 +106,7 @@ export function buildCaseSeo(item: CaseItem): CaseSeoCopy {
     },
     {
       question: 'How is the work priced and paid for?',
-      answer: 'Every quote is fixed for the agreed scope: 50% to start and 50% at launch, invoiced in GBP, EUR, USD, AED or INR. Hosting, apps and ad spend are billed at cost and listed upfront.',
+      answer: 'Every quote is fixed for the agreed scope: 50% to start and 50% at launch, invoiced in GBP, EUR, USD, AED, AUD or INR. Hosting, apps and ad spend are billed at cost and listed upfront.',
     },
   ];
 
