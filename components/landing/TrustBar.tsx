@@ -1,6 +1,9 @@
 "use client";
 
 import { ShieldCheck, Clock, Users, MapPin } from "lucide-react";
+import { PRICING_PLANS } from "@/lib/pricing";
+
+const WEBSITE_TIMELINE = PRICING_PLANS.find((p) => p.id === 'website')?.timeline ?? '4–6 weeks';
 
 const TrustBar = () => {
   return (
@@ -15,7 +18,7 @@ const TrustBar = () => {
           <div className="flex items-center justify-center gap-3 text-[11px] text-muted-foreground">
             <span className="flex items-center gap-1 font-medium"><ShieldCheck className="w-3.5 h-3.5 text-foreground" /> No lock-in</span>
             <span className="w-px h-3 bg-border" />
-            <span className="flex items-center gap-1 font-medium"><Clock className="w-3.5 h-3.5 text-primary" /> 15 days</span>
+            <span className="flex items-center gap-1 font-medium"><Clock className="w-3.5 h-3.5 text-primary" /> {WEBSITE_TIMELINE} websites</span>
             <span className="w-px h-3 bg-border" />
             <span className="flex items-center gap-1 font-medium"><Users className="w-3.5 h-3.5 text-primary" /> Local team</span>
           </div>
@@ -30,7 +33,7 @@ const TrustBar = () => {
           </div>
           <div className="flex items-center gap-5 text-xs font-medium text-muted-foreground">
             <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-muted border border-border text-foreground"><ShieldCheck className="w-3.5 h-3.5" /> No lock-in · Cancel anytime</span>
-            <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-primary" /> Live in 15 days</span>
+            <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-primary" /> Websites live in {WEBSITE_TIMELINE}</span>
           </div>
         </div>
       </div>

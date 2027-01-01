@@ -4,6 +4,9 @@ import { useState } from 'react';
 import { Play, Quote, Award, Users, Calendar, X } from 'lucide-react';
 import { motion } from 'framer-motion';
 import SectionHeader from './ui/SectionHeader';
+import { PRICING_PLANS } from '@/lib/pricing';
+
+const WEBSITE_TIMELINE = PRICING_PLANS.find((p) => p.id === 'website')?.timeline ?? '4–6 weeks';
 
 interface Founder {
   id: string;
@@ -67,9 +70,9 @@ const companyStats = [
   },
   {
     icon: Calendar,
-    value: '15 Days',
-    label: 'Average MVP Time',
-    description: 'Rapid delivery'
+    value: WEBSITE_TIMELINE,
+    label: 'Typical Website Build',
+    description: 'Fixed scope, clear milestones'
   }
 ];
 

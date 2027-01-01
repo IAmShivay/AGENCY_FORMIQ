@@ -41,7 +41,7 @@ const videoReviews: VideoReview[] = [
     thumbnail: '/api/placeholder/400/300',
     videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
     youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-    quote: 'FormiqStudio delivered our MVP in exactly 15 days. The quality exceeded our expectations.',
+    quote: 'FormiqStudio delivered our MVP in clear stages. The quality exceeded our expectations.',
     projectType: 'SaaS Platform',
     projectValue: '$50K',
     socialMedia: {

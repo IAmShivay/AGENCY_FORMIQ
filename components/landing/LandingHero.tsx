@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { ArrowRight, CheckCircle, Star, Users, Award, Clock, Mail, User, Building, MessageSquare, Send, Phone, Calendar, ExternalLink } from "lucide-react";
+import { ArrowRight, CheckCircle, Clock, Mail, User, Building, MessageSquare, Send, Phone, Calendar, ExternalLink } from "lucide-react";
 import { motion, useAnimation, useInView } from "framer-motion";
 // BackgroundPattern removed for performance
 import Link from 'next/link';
@@ -188,7 +188,7 @@ const LandingHero = () => {
             className="inline-flex items-center px-3 py-1.5 rounded-full border border-primary/30 bg-primary/5 backdrop-blur-md shadow-sm urgency-blink"
           >
             <Clock className="w-4 h-4 text-primary mr-2" />
-            <span className="text-sm font-medium text-primary">🔥 Only 3 MVP Spots Left This Month</span>
+            <span className="text-sm font-medium text-primary">Fixed quote · Free 30-minute scoping call</span>
           </motion.div>
 
           {/* Main Headline */}
@@ -197,10 +197,10 @@ const LandingHero = () => {
             className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight"
           >
             <span className="block animated-gradient-text">
-              Get Your MVP in 15 Days
+              Turn Your Idea Into an MVP
             </span>
             <span className="block text-foreground">
-              and Launch Faster
+              Built in Clear Milestones
             </span>
           </motion.h1>
 
@@ -209,9 +209,9 @@ const LandingHero = () => {
             variants={itemVariants}
             className="text-lg text-muted-foreground leading-relaxed"
           >
-            From idea to market in <strong className="text-primary">just 15 days</strong>.
-            We build production-ready MVPs that <strong className="text-primary">get you funded faster</strong> and
-            <strong className="text-primary"> capture market opportunities</strong> before your competition.
+            From idea to launch, <strong className="text-primary">with a plan agreed up front</strong>.
+            We build production-ready MVPs scoped around the features that
+            <strong className="text-primary"> validate your idea with real users</strong> and give you something concrete to show investors.
           </motion.p>
 
           {/* Key Benefits */}
@@ -220,9 +220,9 @@ const LandingHero = () => {
             className="flex flex-wrap gap-2 justify-center lg:justify-start"
           >
             {[
-              "🚀 15-Day Delivery",
-              "💰 Get Funded Faster",
-              "⚡ Launch First"
+              "🧭 Milestone-Based Delivery",
+              "📋 Fixed Quote Up Front",
+              "📞 Free 30-Min Scoping Call"
             ].map((benefit) => (
               <div
                 key={benefit}
@@ -240,24 +240,24 @@ const LandingHero = () => {
           >
             <div className="text-center lg:text-left">
               <div className="flex items-center justify-center lg:justify-start mb-1">
-                <Users className="w-4 h-4 text-primary mr-1" />
-                <span className="text-lg font-bold text-primary">500+</span>
+                <Clock className="w-4 h-4 text-primary mr-1" />
+                <span className="text-lg font-bold text-primary">4–6 wks</span>
               </div>
-              <p className="text-xs text-muted-foreground">MVPs Built</p>
+              <p className="text-xs text-muted-foreground">Typical website</p>
             </div>
             <div className="text-center lg:text-left">
               <div className="flex items-center justify-center lg:justify-start mb-1">
-                <Star className="w-4 h-4 text-primary mr-1" />
-                <span className="text-lg font-bold text-primary">4.9/5</span>
+                <Calendar className="w-4 h-4 text-primary mr-1" />
+                <span className="text-lg font-bold text-primary">3–8 wks</span>
               </div>
-              <p className="text-xs text-muted-foreground">Rating</p>
+              <p className="text-xs text-muted-foreground">Project timelines</p>
             </div>
             <div className="text-center lg:text-left">
               <div className="flex items-center justify-center lg:justify-start mb-1">
-                <Award className="w-4 h-4 text-primary mr-1" />
-                <span className="text-lg font-bold text-primary">15</span>
+                <CheckCircle className="w-4 h-4 text-primary mr-1" />
+                <span className="text-lg font-bold text-primary">30 min</span>
               </div>
-              <p className="text-xs text-muted-foreground">Days Avg</p>
+              <p className="text-xs text-muted-foreground">Free scoping call</p>
             </div>
           </motion.div>
 

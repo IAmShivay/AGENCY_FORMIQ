@@ -46,8 +46,8 @@ export async function POST(request: NextRequest) {
       timeline: 'To be discussed'
     };
 
-    // Generate proposal using Gemini AI
-    const generatedProposal = await generateProposal(proposalData);
+    // Generate proposal (Groq first, Gemini fallback, then template fallback)
+    const { proposal: generatedProposal, provider } = await generateProposal(proposalData);
 
     // Save the proposal to database
     const { data: proposal, error: proposalError } = await supabase
@@ -58,7 +58,7 @@ export async function POST(request: NextRequest) {
         content: JSON.stringify(generatedProposal),
         pricing_breakdown: generatedProposal.pricingBreakdown,
         total_amount: generatedProposal.totalAmount,
-        template_used: 'gemini_generated',
+        template_used: `${provider}_generated`,
         status: 'draft'
       })
       .select()

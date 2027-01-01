@@ -11,12 +11,12 @@ import ContactForm from '@/components/landing/ContactForm';
 import { NOINDEX_ROBOTS } from '@/lib/route-config';
 
 export const metadata = {
-  title: 'Transform Your Business with Custom Software Solutions | FormiqStudio',
-  description: 'Get custom software development, web applications, and digital solutions that drive real results. Trusted by 500+ businesses. Free consultation available.',
+  title: 'Custom Software & Web Development | FormiqStudio',
+  description: 'FormiqStudio designs and builds custom web apps, MVPs, e-commerce stores and automation for growing businesses. Fixed quote after a free 30-minute call.',
   keywords: 'custom software development, web development, digital transformation, business automation',
   openGraph: {
-    title: 'Transform Your Business with Custom Software Solutions',
-    description: 'Get custom software development, web applications, and digital solutions that drive real results. Trusted by 500+ businesses.',
+    title: 'Custom Software & Web Development | FormiqStudio',
+    description: 'FormiqStudio designs and builds custom web apps, MVPs, e-commerce stores and automation for growing businesses. Fixed quote after a free 30-minute call.',
     type: 'website',
   },  robots: NOINDEX_ROBOTS,
 };

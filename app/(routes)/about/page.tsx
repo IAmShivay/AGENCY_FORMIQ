@@ -11,7 +11,9 @@ import OpenSheetButton from '@/components/OpenSheetButton';
 import PageSeoContent from '@/components/seo/PageSeoContent';
 
 
-const WEBSITE_TIMELINE = PRICING_PLANS.find((p) => p.id === 'website')?.timeline ?? '';
+const WEBSITE_TIMELINE = PRICING_PLANS.find((p) => p.id === 'website')?.timeline ?? '4–6 weeks';
+const BRAND_TIMELINE = PRICING_PLANS.find((p) => p.id === 'brand-identity')?.timeline ?? '3–4 weeks';
+const ECOMMERCE_TIMELINE = PRICING_PLANS.find((p) => p.id === 'ecommerce')?.timeline ?? '5–8 weeks';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'About Our Studio',
@@ -28,9 +30,9 @@ const facts = [
 
 const values = [
   { title: 'Results-driven', description: 'Every decision we make is focused on delivering measurable outcomes for your business.' },
-  { title: 'Fast delivery', description: 'We move fast without cutting corners. Your MVP in 15 days, production-ready.' },
+  { title: 'Clear milestones', description: `We work in clear milestones without cutting corners. Websites typically go live in ${WEBSITE_TIMELINE}, production-ready.` },
   { title: 'Security first', description: 'Enterprise-grade security practices baked into every solution from day one.' },
-  { title: 'Global reach', description: 'Teams across India and USA serving clients worldwide with round-the-clock support.' },
+  { title: 'Global reach', description: 'A remote-first team working with clients in the UK, Europe, the US, the UAE, India and Australia.' },
 ];
 
 const team = [
@@ -91,7 +93,7 @@ export default function AboutPage() {
                 FormiqStudio was founded with a simple mission: make world-class technology accessible to businesses of every size. We started as a small team of passionate developers and have grown into a full-service digital agency serving clients across India, USA, and beyond.
               </p>
               <p>
-                What sets us apart is our speed and commitment to quality. We believe in shipping fast (our average MVP delivery is just 15 days) without ever compromising on code quality, security, or user experience.
+                What sets us apart is how we scope and ship: clear milestones, regular updates and a fixed quote agreed before we start. Brand identities typically take {BRAND_TIMELINE}, websites {WEBSITE_TIMELINE} and e-commerce stores {ECOMMERCE_TIMELINE}, without compromising on code quality, security or user experience.
               </p>
               <p>
                 Today, we help companies across industries build, scale, and succeed with custom software, mobile apps, e-commerce platforms, AI automation, and digital marketing strategies.

@@ -131,7 +131,7 @@ const FeaturesShowcase = () => {
       title: "MVP Development",
       description: "Rapid prototyping to validate your business idea",
       details: [
-        "15-day MVP delivery",
+        "Milestone-based MVP delivery",
         "User feedback integration",
         "Iterative development",
         "Market validation support"

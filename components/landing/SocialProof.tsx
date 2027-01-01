@@ -37,7 +37,7 @@ const SocialProof = () => {
       company: "LuckShack",
       image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
       rating: 5,
-      text: "From idea to market in 15 days. Their rapid development process helped us beat our competition to market and capture 40% market share.",
+      text: "Their rapid development process helped us beat our competition to market and capture 40% market share.",
       result: "40% market share"
     }
   ];
@@ -108,7 +108,7 @@ const SocialProof = () => {
               What our clients say
             </h2>
             <p className="text-sm text-muted-foreground">
-              Real results from real founders who chose our 15-day MVP process
+              Real results from real founders who chose our MVP process
             </p>
           </motion.div>
 

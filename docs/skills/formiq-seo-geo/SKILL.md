@@ -31,12 +31,13 @@ OpenCode `search-console` MCP with the code conventions in this repo.
 | JSON-LD block | `formiq-seo.generate_jsonld(...)` |
 | IndexNow push | `formiq-seo.indexnow_submit(...)` after deploy |
 | Single page check | `formiq-seo.seo_audit_page({ url })` |
-| Sitemap submit / status / URL inspection / performance | `search-console` MCP (`submit_sitemap`, `list_sitemaps`, `inspect_url`, `query_search_analytics`, …) |
+| Sitemap submit / status / URL inspection / performance | `search-console` MCP (`submit_sitemap`, `list_sitemaps`, `inspect_url`, `search_analytics`, …) |
 | Local refresh of baseline report | `npm run seo:report` → `docs/seo-mcp-baseline-report.md` |
 | Local llms.txt refresh | `npm run seo:llms` (writes `public/llms.txt`; curate by hand afterwards) |
 
-Search Console data pulls are quota-limited on the free plan (~25/day). Prefer
-`list_sitemaps` and `query_search_analytics` over many individual `inspect_url` calls.
+Search Console data pulls are quota-limited on the free plan (20 pulls per month).
+Batch dimensions in one `search_analytics` call and prefer `list_sitemaps` over many
+individual `inspect_url` calls.
 
 ## Score thresholds the audit tools enforce
 
@@ -72,7 +73,7 @@ Use these as the writing brief — they are exactly what `lib/seo-mcp/seo-audit.
 2. Run `formiq-seo.crawl_site_audit({ maxPages: 40, includeDetails: true })` and save the issue list by page.
 3. Run `formiq-seo.geo_audit({ samplePages: 8 })` and note every non-full check.
 4. Run `formiq-seo.europe_keyword_ideas` with service seeds + priority markets; pick 1–3 primary intents per new page.
-5. Check `search-console.list_sitemaps` + a few `query_search_analytics` (or `content-opportunities` skill) before choosing what to prioritise. Read the relevant `search-console` skill first when doing GSC analysis.
+5. Check `search-console.list_sitemaps` + a few `search_analytics` calls (or the `content-opportunities` skill) before choosing what to prioritise. Read the relevant `search-console` skill first when doing GSC analysis.
 6. Record the baseline numbers — they go in the audit report.
 
 ### 2. Decide what to build
@@ -176,7 +177,7 @@ curl -sL http://localhost:3111/web | node -e "let h='';process.stdin.on('data',d
 4. `npm run seo:report` to refresh `docs/seo-mcp-baseline-report.md`.
 5. `formiq-seo.indexnow_submit` for changed/new URLs (new pages + updated pages); if the tool takes a URL list, pass only URLs that changed.
 6. `search-console.submit_sitemap` for `https://www.formiqstudio.in/sitemap.xml`; then `list_sitemaps` to confirm URL count, lastDownloaded, 0 errors/warnings.
-7. Write/refresh the dated audit report in `docs/seo-geo-audit-YYYY-MM-DD.md` with before/after scores, issues closed, pages shipped, keyword targets and the next backlog.
+7. Write/refresh the dated audit report in `docs/seo-geo-audit-YYYY-MM-DD.md` with before/after scores, issues closed, pages shipped, keyword targets, the next backlog and the mandatory performance analysis (keywords, rankings, locations, pages, visitors) below.
 
 ### 7. Ship the code
 
@@ -188,6 +189,27 @@ git push -u origin feat/<scope>
 ```
 
 Then give the PR link: `https://github.com/IAmShivay/AGENCY_FORMIQ/pull/new/feat/<scope>`.
+
+## Reporting every session (mandatory)
+
+Every final user-facing report — and the dated log in `docs/seo-daily/YYYY-MM-DD.md` —
+must include a **Performance analysis** section answering each row below with real
+Search Console numbers, or an explicit "no rows" / "not available". Never skip the
+section because the numbers look empty.
+
+| Question | How to answer |
+| --- | --- |
+| **Which keywords?** | `search-console.search_analytics` with `dimensions: ['query']` — list every query with clicks, impressions, CTR and average position. If it returns no rows, say "no query rows in this window". |
+| **Which rankings?** | Average position per query and per page from the same pull; call out striking-distance queries (positions 11–30) and the pages ranking for them. |
+| **Which locations?** | `dimensions: ['query', 'country']` (or `['country']`) — map ISO-3 codes to country names (`npl` Nepal, `gbr` United Kingdom, `ind` India, `aus` Australia, …) and state where the impressions and clicks actually came from. |
+| **Which pages?** | `dimensions: ['page']` — top landing pages by clicks and impressions. Mention new URLs whose `inspect_url` verdict is still "URL is unknown to Google". |
+| **How many visitors?** | Search Console only reports Google organic clicks — use total clicks as the organic-visitor proxy and label it as such. Total site visitors need GA4, Vercel Analytics or Plausible; if no analytics is installed or connected, state "total visitors not measurable — no analytics tool connected" instead of guessing. |
+| **Which window?** | Report the last 28 days, the previous 28 days for comparison, and a 90-day view with exact dates. Remember Search Console data lags 2–3 days. |
+| **Devices / appearance** | Add `device` or `searchAppearance` only when it changes the conclusion. |
+
+- Batch dimensions (`['query', 'country', 'page']`) to save quota — the free Search Console plan includes 20 data pulls per month.
+- Never invent or estimate rankings, traffic or visitor counts. Empty data is reported as "no rows" with the window dates.
+- Record the same numbers in the dated daily log so the next session can compare.
 
 ## Copy bank (facts you may state)
 

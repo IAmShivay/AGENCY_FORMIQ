@@ -37,23 +37,23 @@ const BenefitsSection = () => {
   const benefits = [
     {
       icon: Zap,
-      title: "Lightning Fast Development",
-      description: "Get your solution delivered in 30 days or less with our proven development process",
-      metric: "30 Days",
+      title: "Milestone-Based Delivery",
+      description: "Clear phases and regular updates, with a timeline agreed in your fixed quote before we start",
+      metric: "Fixed",
       color: "text-foreground"
     },
     {
       icon: Shield,
-      title: "Enterprise Security",
-      description: "Bank-level security with 99.9% uptime guarantee for peace of mind",
-      metric: "99.9%",
+      title: "Security-Minded Builds",
+      description: "Secure authentication, safe defaults and sensible data handling built into every project",
+      metric: "Secure",
       color: "text-primary"
     },
     {
       icon: Users,
-      title: "24/7 Expert Support",
-      description: "Round-the-clock support from our certified technical experts",
-      metric: "24/7",
+      title: "Direct Senior Support",
+      description: "Work directly with the people building your product, Monday to Saturday, 10:00–19:00 IST",
+      metric: "Direct",
       color: "text-foreground"
     },
     {
@@ -102,10 +102,10 @@ const BenefitsSection = () => {
           {/* Section Header */}
           <motion.div variants={itemVariants} className="text-center mb-8">
             <h2 className="text-xl md:text-2xl font-bold mb-2 animated-gradient-text">
-              Why Choose Our 15-Day MVP Process?
+              Why Choose Our Milestone-Based MVP Process?
             </h2>
             <p className="text-sm text-muted-foreground">
-              Fast, reliable, and results-driven development that gets you to market quickly
+              Clear milestones, fixed quotes and direct access to the people doing the work
             </p>
           </motion.div>
 

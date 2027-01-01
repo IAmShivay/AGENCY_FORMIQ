@@ -1,7 +1,10 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
-// Initialize Gemini AI
+// Gemini stays as the fallback provider when Groq is unavailable.
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
+const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
+const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-120b';
+const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
 
 export interface ProposalData {
   leadName: string;
@@ -34,12 +37,16 @@ export interface GeneratedProposal {
   nextSteps: string[];
 }
 
-export async function generateProposal(data: ProposalData): Promise<GeneratedProposal> {
-  try {
-    const model = genAI.getGenerativeModel({ model: 'gemini-pro' });
+export type ProposalProvider = 'groq' | 'gemini' | 'fallback';
 
-    const prompt = `
-You are a professional proposal writer for FormiqStudio, a leading digital marketing and software development agency. Generate a comprehensive, professional proposal based on the following client information:
+export interface GeneratedProposalResult {
+  proposal: GeneratedProposal;
+  provider: ProposalProvider;
+}
+
+function buildProposalPrompt(data: ProposalData): string {
+  return `
+You are a professional proposal writer for FormiqStudio, a digital marketing and software development studio. Generate a comprehensive, professional proposal based on the following client information:
 
 Client Name: ${data.leadName}
 Company: ${data.companyName}
@@ -84,28 +91,95 @@ Guidelines:
 
 Return only the JSON object, no additional text.
 `;
+}
 
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const text = response.text();
+function parseProposalResponse(text: string): GeneratedProposal {
+  // Clean up the response to ensure it's valid JSON
+  const cleanedText = text.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+  const start = cleanedText.indexOf('{');
+  const end = cleanedText.lastIndexOf('}');
+  const jsonText = start >= 0 && end > start ? cleanedText.slice(start, end + 1) : cleanedText;
+  const proposal = JSON.parse(jsonText) as GeneratedProposal;
 
-    // Clean up the response to ensure it's valid JSON
-    const cleanedText = text.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-    
-    try {
-      const proposal = JSON.parse(cleanedText);
-      return proposal;
-    } catch (parseError) {
-      console.error('Failed to parse Gemini response:', parseError);
-      console.error('Raw response:', text);
-      
-      // Fallback proposal if parsing fails
-      return generateFallbackProposal(data);
-    }
-  } catch (error) {
-    console.error('Error generating proposal with Gemini:', error);
-    return generateFallbackProposal(data);
+  if (!proposal || typeof proposal !== 'object' || typeof proposal.title !== 'string' || !Array.isArray(proposal.pricingBreakdown)) {
+    throw new Error('Proposal JSON is missing required fields');
   }
+
+  return proposal;
+}
+
+async function callGroq(prompt: string): Promise<string> {
+  const apiKey = process.env.GROQ_API_KEY;
+  if (!apiKey) throw new Error('GROQ_API_KEY is not configured');
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 60_000);
+  try {
+    const response = await fetch(GROQ_API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model: process.env.GROQ_MODEL || DEFAULT_GROQ_MODEL,
+        messages: [
+          {
+            role: 'system',
+            content: 'You are a senior proposal writer. Reply with one valid JSON object only — no markdown fences and no commentary.',
+          },
+          { role: 'user', content: prompt },
+        ],
+        temperature: 0.4,
+        max_tokens: 4096,
+        response_format: { type: 'json_object' },
+      }),
+      signal: controller.signal,
+    });
+
+    if (!response.ok) {
+      const detail = await response.text().catch(() => '');
+      throw new Error(`Groq request failed (${response.status}): ${detail.slice(0, 300)}`);
+    }
+
+    const payload = (await response.json()) as { choices?: Array<{ message?: { content?: string } }> };
+    const text = payload.choices?.[0]?.message?.content;
+    if (!text) throw new Error('Groq returned an empty response');
+    return text;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function callGemini(prompt: string): Promise<string> {
+  if (!process.env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY is not configured');
+  const model = genAI.getGenerativeModel({ model: process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL });
+  const result = await model.generateContent(prompt);
+  return result.response.text();
+}
+
+export async function generateProposal(data: ProposalData): Promise<GeneratedProposalResult> {
+  const prompt = buildProposalPrompt(data);
+
+  if (process.env.GROQ_API_KEY) {
+    try {
+      const text = await callGroq(prompt);
+      return { proposal: parseProposalResponse(text), provider: 'groq' };
+    } catch (error) {
+      console.error('Error generating proposal with Groq, falling back to Gemini:', error);
+    }
+  }
+
+  if (process.env.GEMINI_API_KEY) {
+    try {
+      const text = await callGemini(prompt);
+      return { proposal: parseProposalResponse(text), provider: 'gemini' };
+    } catch (error) {
+      console.error('Error generating proposal with Gemini, using fallback template:', error);
+    }
+  }
+
+  return { proposal: generateFallbackProposal(data), provider: 'fallback' };
 }
 
 function generateFallbackProposal(data: ProposalData): GeneratedProposal {

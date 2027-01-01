@@ -12,7 +12,7 @@ const testimonials = [
   { quote: "No online presence to 3x more calls from Google. They set up everything — website, listing, social media.", name: "Ananya Ghosh", role: "Ananya's Kitchen Catering", location: "Kolkata", result: "3x more calls", initials: "AG" },
   { quote: "They came to my shop in Asansol to understand my business. Ads bring 2-3 new customers every week.", name: "Sunil Prasad", role: "SP Electronics", location: "Asansol", result: "2-3/week", initials: "SP" },
   { quote: "Cost per lead dropped from Rs 800 to Rs 120. Facebook ads + landing page changed everything.", name: "Priya Sharma", role: "StyleCraft Fashion", location: "Kolkata", result: "Rs 120/lead", initials: "PS" },
-  { quote: "E-commerce website in 15 days. Clean design, payments work perfectly. Sales from day one.", name: "Amit Banerjee", role: "Bengal Handicrafts", location: "Durgapur", result: "Live in 15 days", initials: "AB" },
+  { quote: "Clean design, payments work perfectly. Sales from day one.", name: "Amit Banerjee", role: "Bengal Handicrafts", location: "Durgapur", result: "E-commerce launch", initials: "AB" },
   { quote: "22 new gym memberships in month one from Google Ads + social media. Best investment I've made.", name: "Vikram Singh", role: "FitZone Gym", location: "Kolkata", result: "22 new members", initials: "VS" },
 ];
 
