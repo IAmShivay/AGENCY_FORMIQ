@@ -9,6 +9,7 @@ import ClientLogos from '@/components/ClientLogos';
 import VideoTestimonials from '@/components/VideoTestimonials';
 import PricingSection from '@/components/landing/PricingSection';
 import FAQSection from '@/components/landing/FAQSection';
+import MarketLinks from '@/components/seo/MarketLinks';
 import FinalCTA from '@/components/landing/FinalCTA';
 
 export const metadata: Metadata = {
@@ -39,6 +40,7 @@ export default function Home() {
       <VideoTestimonials />
       <PricingSection />
       <FAQSection />
+      <div className="tone-sand"><MarketLinks /></div>
       <div className="tone-ember"><FinalCTA /></div>
     </div>
   );

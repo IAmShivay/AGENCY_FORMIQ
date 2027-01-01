@@ -25,10 +25,12 @@ import {
   Sparkles,
   ShoppingBag,
   ShoppingCart,
+  MapPin,
   Phone,
 } from 'lucide-react';
 
 const SERVICE_PATHS = ['/web', '/shopify', '/ecommerce-marketplace', '/agents'];
+const MARKET_PATHS = ['/europe', '/web-design-uk', '/shopify-agency-germany', '/web-design-australia', '/web-design-durgapur'];
 
 const navItems = [
   { href: '/', label: 'Home' },
@@ -55,6 +57,17 @@ const navItems = [
       { href: '/portfolio/ads-seo', label: 'Ads & SEO', icon: <Target className="w-4 h-4" /> },
     ],
   },
+  {
+    href: '/europe',
+    label: 'Regions',
+    dropdown: [
+      { href: '/europe', label: 'Europe', icon: <MapPin className="w-4 h-4" /> },
+      { href: '/web-design-uk', label: 'United Kingdom', icon: <MapPin className="w-4 h-4" /> },
+      { href: '/shopify-agency-germany', label: 'Germany', icon: <MapPin className="w-4 h-4" /> },
+      { href: '/web-design-australia', label: 'Australia', icon: <MapPin className="w-4 h-4" /> },
+      { href: '/web-design-durgapur', label: 'Durgapur', icon: <MapPin className="w-4 h-4" /> },
+    ],
+  },
   { href: '/blog', label: 'Blog' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
@@ -64,7 +77,9 @@ const DARK_HERO_PATHS = ['/'];
 
 const isActive = (href: string, pathname: string) => {
   // Services is active for /services and the individual service pages.
-  if (href === '/services') return pathname === '/services' || SERVICE_PATHS.some((p) => pathname.startsWith(p));
+  if (href === '/services') return pathname === '/services' || SERVICE_PATHS.some((p) => pathname === p || pathname.startsWith(p + '/'));
+  // Regions is active across the market landing pages.
+  if (href === '/europe') return MARKET_PATHS.some((p) => pathname === p || pathname.startsWith(p + '/'));
   if (href === '/') return pathname === '/';
   return pathname === href || pathname.startsWith(href + '/');
 };
@@ -167,7 +182,7 @@ const Header = () => {
               return (
                 <div
                   key={item.href}
-                  className="relative"
+                  className={`relative ${item.href === '/europe' ? 'hidden xl:block' : ''}`}
                   onMouseEnter={() => item.dropdown && setActiveDropdown(item.label)}
                   onMouseLeave={() => setActiveDropdown(null)}
                 >

@@ -23,8 +23,11 @@ const columns = [
     title: 'Studio',
     links: [
       { href: '/about', label: 'About us' },
-      { href: '/web-design-durgapur', label: 'Web design in Durgapur' },
+      { href: '/europe', label: 'Web design for Europe' },
+      { href: '/web-design-uk', label: 'Web design in the UK' },
+      { href: '/shopify-agency-germany', label: 'Shopify agency in Germany' },
       { href: '/web-design-australia', label: 'Web design in Australia' },
+      { href: '/web-design-durgapur', label: 'Web design in Durgapur' },
       { href: '/portfolio', label: 'Portfolio' },
       { href: '/blog', label: 'Blog' },
       { href: '/careers', label: 'Careers' },
