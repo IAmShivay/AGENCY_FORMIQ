@@ -31,6 +31,10 @@ describe('classifyLlmsPath', () => {
     expect(classifyLlmsPath('/blog/best-shopify-agencies')).toBe('insights');
     expect(classifyLlmsPath('/europe')).toBe('europe');
     expect(classifyLlmsPath('/shopify-agency-germany')).toBe('europe');
+    expect(classifyLlmsPath('/webdesign-agentur-berlin')).toBe('europe');
+    expect(classifyLlmsPath('/webdesign-agentur-muenchen')).toBe('europe');
+    expect(classifyLlmsPath('/website-laten-maken')).toBe('europe');
+    expect(classifyLlmsPath('/agence-web-france')).toBe('europe');
     expect(classifyLlmsPath('/blog/best-shopify-agencies-uk')).toBe('europe');
   });
 

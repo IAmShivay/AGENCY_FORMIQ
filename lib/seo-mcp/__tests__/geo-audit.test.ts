@@ -43,6 +43,10 @@ describe('Europe path helpers', () => {
     expect(isEuropeLandingPath('/europe')).toBe(true);
     expect(isEuropeLandingPath('/web-design-uk')).toBe(true);
     expect(isEuropeLandingPath('/shopify-agency-germany')).toBe(true);
+    expect(isEuropeLandingPath('/webdesign-agentur-berlin')).toBe(true);
+    expect(isEuropeLandingPath('/webdesign-agentur-muenchen')).toBe(true);
+    expect(isEuropeLandingPath('/website-laten-maken')).toBe(true);
+    expect(isEuropeLandingPath('/agence-web-france')).toBe(true);
     expect(isEuropeLandingPath('/shopify')).toBe(false);
     expect(isEuropeLandingPath('/')).toBe(false);
     expect(isEuropeLandingPath('/blog/selling-in-germany')).toBe(false);

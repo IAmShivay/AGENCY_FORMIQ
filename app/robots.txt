@@ -37,12 +37,16 @@ Allow: /portfolio/creatives
 Allow: /portfolio/ads-seo
 Allow: /portfolio/design
 
-# Market landing pages (Europe, Durgapur and Australia)
+# Market landing pages (Europe, Durgapur, Australia and native-language pages)
 Allow: /europe
 Allow: /web-design-uk
 Allow: /shopify-agency-germany
 Allow: /web-design-durgapur
 Allow: /web-design-australia
+Allow: /webdesign-agentur-berlin
+Allow: /webdesign-agentur-muenchen
+Allow: /website-laten-maken
+Allow: /agence-web-france
 
 # Disallow admin and user areas
 Disallow: /admin

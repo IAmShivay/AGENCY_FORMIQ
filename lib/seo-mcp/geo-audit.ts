@@ -126,7 +126,7 @@ export function isBotAllowed(robotsTxt: string | null | undefined, bot: string, 
   return best ? best.allow : true;
 }
 
-const EUROPE_TERM = '(europe|european|uk|united-kingdom|england|germany|deutschland|netherlands|holland|ireland|france|sweden|denmark|switzerland|spain|italy|belgium|austria|portugal|poland|norway|finland)';
+const EUROPE_TERM = '(europe|european|uk|united-kingdom|england|germany|deutschland|netherlands|holland|ireland|france|sweden|denmark|switzerland|spain|italy|belgium|austria|portugal|poland|norway|finland|berlin|munchen|muenchen|laten-maken|agence-web)';
 const EUROPE_TOKEN_RE = new RegExp(`(^|[\\/-])${EUROPE_TERM}([\\/-]|$)`, 'i');
 const EUROPE_CONTENT_PREFIX_RE = /^\/(blog|work|portfolio|case-studies)(\/|$)/i;
 const EUROPE_TEXT_RE = /\b(europe|european|united kingdom|\buk\b|germany|netherlands|ireland|france|sweden|denmark|switzerland|spain|italy|belgium|austria|portugal|poland|norway|finland)\b/i;

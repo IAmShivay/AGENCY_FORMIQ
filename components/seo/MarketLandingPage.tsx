@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import PageCTA from '@/components/studio/PageCTA';
 import { BTN_OUTLINE, BTN_PRIMARY, CONTAINER, EYEBROW, H1, SECTION_Y } from '@/components/studio/ui';
 import { SeoFaqBlock, SeoRelatedLinks, SeoSectionBlock, jsonLdProps } from './PageSeoContent';
+import DocumentLangSync from './DocumentLangSync';
 import type { MarketPageContent } from '@/content/seo/market-pages';
 import { BOOKING_URL, PAYMENT_TERMS } from '@/lib/pricing';
 import {
@@ -19,6 +20,8 @@ interface MarketLandingPageProps {
   ctaSubtitle?: string;
   /** Breadcrumb label for this page, e.g. "Web design for the UK". */
   breadcrumbLabel: string;
+  /** Breadcrumb label for the homepage crumb; native pages pass "Startseite", "Accueil", etc. */
+  breadcrumbHomeLabel?: string;
 }
 
 /** Highlight the accent phrase inside the H1 without hard-coding markup in the content file. */
@@ -39,8 +42,15 @@ function HeroHeading({ h1, accent }: { h1: string; accent?: string }) {
  * /web-design-uk, /shopify-agency-germany). Emits Service, FAQPage and
  * BreadcrumbList JSON-LD alongside the visible copy.
  */
-export default function MarketLandingPage({ content, ctaTitle, ctaSubtitle, breadcrumbLabel }: MarketLandingPageProps) {
+export default function MarketLandingPage({
+  content,
+  ctaTitle,
+  ctaSubtitle,
+  breadcrumbLabel,
+  breadcrumbHomeLabel = 'Home',
+}: MarketLandingPageProps) {
   const url = `${SEO_CONSTANTS.SITE_URL}${content.path}`;
+  const ui = content.ui;
   const structured = [
     generateServiceStructuredData({
       name: content.service.name,
@@ -51,13 +61,14 @@ export default function MarketLandingPage({ content, ctaTitle, ctaSubtitle, brea
     }),
     generateFAQStructuredData(content.faqs),
     generateBreadcrumbStructuredData([
-      { name: 'Home', url: SEO_CONSTANTS.SITE_URL },
+      { name: breadcrumbHomeLabel, url: SEO_CONSTANTS.SITE_URL },
       { name: breadcrumbLabel, url },
     ]),
   ];
 
   return (
-    <div className="bg-background text-foreground">
+    <div lang={content.lang} className="bg-background text-foreground">
+      <DocumentLangSync lang={content.lang} />
       {structured.map((data, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={jsonLdProps(data)} />
       ))}
@@ -79,11 +90,11 @@ export default function MarketLandingPage({ content, ctaTitle, ctaSubtitle, brea
                   rel="noopener noreferrer"
                   className={BTN_PRIMARY}
                 >
-                  Book a free 30-minute call
+                  {ui?.bookCall ?? 'Book a free 30-minute call'}
                   <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5" aria-hidden="true" />
                 </a>
                 <Link href="/services" className={BTN_OUTLINE}>
-                  Services &amp; pricing
+                  {ui?.servicesPricing ?? 'Services & pricing'}
                   <ArrowRight className="w-4 h-4 transition-transform duration-500 group-hover/cta:translate-x-1" aria-hidden="true" />
                 </Link>
               </div>
@@ -106,27 +117,27 @@ export default function MarketLandingPage({ content, ctaTitle, ctaSubtitle, brea
       {/* Detail */}
       <section className={`border-t border-border ${SECTION_Y}`}>
         <div className={CONTAINER}>
-          <p className={`${EYEBROW} mb-10 sm:mb-14`}>(02) In detail</p>
+          <p className={`${EYEBROW} mb-10 sm:mb-14`}>{ui?.detailEyebrow ?? '(02) In detail'}</p>
           <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
             <div className="space-y-14 sm:space-y-16 lg:col-span-8">
               {content.sections.map((section) => (
                 <SeoSectionBlock key={section.heading} section={section} />
               ))}
-              <SeoFaqBlock faqs={content.faqs} />
+              <SeoFaqBlock faqs={content.faqs} heading={ui?.faqHeading} />
             </div>
             <aside className="lg:col-span-3 lg:col-start-10">
-              <SeoRelatedLinks links={content.related} />
+              <SeoRelatedLinks links={content.related} label={ui?.relatedLabel} />
             </aside>
           </div>
         </div>
       </section>
 
       <PageCTA
-        eyebrow="(03) Next step"
+        eyebrow={ui?.ctaEyebrow ?? '(03) Next step'}
         title={ctaTitle}
         subtitle={ctaSubtitle ?? `${PAYMENT_TERMS} You will speak directly with the people doing the work.`}
-        primary={{ label: 'Get a fixed quote' }}
-        secondary={{ label: 'Or book a call', href: BOOKING_URL, external: true }}
+        primary={{ label: ui?.ctaPrimary ?? 'Get a fixed quote' }}
+        secondary={{ label: ui?.ctaSecondary ?? 'Or book a call', href: BOOKING_URL, external: true }}
       />
     </div>
   );

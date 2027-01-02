@@ -8,6 +8,8 @@ import { WORK, WORK_ROUTE } from '@/lib/work';
 import { MARKET_PAGES } from '@/content/seo/market-pages';
 
 const STATIC_PAGES_LAST_MODIFIED = new Date('2027-01-01');
+// Native-language market pages were first published on 2027-01-02 (Wave 1).
+const NATIVE_MARKET_PAGES_LAST_MODIFIED = new Date('2027-01-02');
 
 function isDeadRoute(url: string): boolean {
   return matchesPathPrefix(new URL(url).pathname, DEAD_PUBLIC_ROUTES);
@@ -91,10 +93,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
-    // Market landing pages (Europe, Durgapur and Australia)
+    // Market landing pages (Europe, Durgapur, Australia and native-language Wave 1 pages)
     ...Object.values(MARKET_PAGES).map((page) => ({
       url: `${baseUrl}${page.path}`,
-      lastModified: STATIC_PAGES_LAST_MODIFIED,
+      lastModified: page.lang ? NATIVE_MARKET_PAGES_LAST_MODIFIED : STATIC_PAGES_LAST_MODIFIED,
       changeFrequency: 'monthly' as const,
       priority: 0.9,
     })),

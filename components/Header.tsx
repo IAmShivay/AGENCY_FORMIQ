@@ -30,7 +30,17 @@ import {
 } from 'lucide-react';
 
 const SERVICE_PATHS = ['/web', '/shopify', '/ecommerce-marketplace', '/agents'];
-const MARKET_PATHS = ['/europe', '/web-design-uk', '/shopify-agency-germany', '/web-design-australia', '/web-design-durgapur'];
+const MARKET_PATHS = [
+  '/europe',
+  '/web-design-uk',
+  '/shopify-agency-germany',
+  '/web-design-australia',
+  '/web-design-durgapur',
+  '/webdesign-agentur-berlin',
+  '/webdesign-agentur-muenchen',
+  '/website-laten-maken',
+  '/agence-web-france',
+];
 
 const navItems = [
   { href: '/', label: 'Home' },
@@ -64,6 +74,10 @@ const navItems = [
       { href: '/europe', label: 'Europe', icon: <MapPin className="w-4 h-4" /> },
       { href: '/web-design-uk', label: 'United Kingdom', icon: <MapPin className="w-4 h-4" /> },
       { href: '/shopify-agency-germany', label: 'Germany', icon: <MapPin className="w-4 h-4" /> },
+      { href: '/webdesign-agentur-berlin', label: 'Berlin · Deutsch', icon: <MapPin className="w-4 h-4" /> },
+      { href: '/webdesign-agentur-muenchen', label: 'München · Deutsch', icon: <MapPin className="w-4 h-4" /> },
+      { href: '/website-laten-maken', label: 'Nederland · Nederlands', icon: <MapPin className="w-4 h-4" /> },
+      { href: '/agence-web-france', label: 'France · Français', icon: <MapPin className="w-4 h-4" /> },
       { href: '/web-design-australia', label: 'Australia', icon: <MapPin className="w-4 h-4" /> },
       { href: '/web-design-durgapur', label: 'Durgapur', icon: <MapPin className="w-4 h-4" /> },
     ],

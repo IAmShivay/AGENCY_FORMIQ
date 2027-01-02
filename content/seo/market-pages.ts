@@ -3,7 +3,9 @@ import type { SeoFaq, SeoRelatedLink, SeoSection } from './page-content';
 /**
  * Copy and metadata for the market landing pages rendered by
  * components/seo/MarketLandingPage.tsx: /europe, /web-design-uk, /shopify-agency-germany,
- * /web-design-australia and the local page /web-design-durgapur.
+ * /web-design-australia, the local page /web-design-durgapur and the native-language
+ * Wave 1 pages (/webdesign-agentur-berlin, /webdesign-agentur-muenchen,
+ * /website-laten-maken, /agence-web-france).
  *
  * House rules: British spelling (Australian English on the Australia page, Indian English on
  * the Durgapur page), prices from lib/pricing.ts, honest about working remotely from Durgapur,
@@ -16,8 +18,28 @@ export interface MarketFact {
   value: string;
 }
 
+/** Native-language UI labels for the shared market landing page shell. */
+export interface MarketPageLabels {
+  /** Hero primary button (booking link). */
+  bookCall: string;
+  /** Hero secondary button (services link). */
+  servicesPricing: string;
+  detailEyebrow: string;
+  faqHeading: string;
+  relatedLabel: string;
+  ctaEyebrow: string;
+  ctaPrimary: string;
+  ctaSecondary: string;
+}
+
 export interface MarketPageContent {
   path: string;
+  /** BCP 47 language tag for native-language pages (e.g. de-DE). Omit for English pages. */
+  lang?: string;
+  /** Open Graph locale for native-language pages (e.g. de_DE). */
+  locale?: string;
+  /** Native-language labels for MarketLandingPage. Omit for English pages. */
+  ui?: MarketPageLabels;
   /** Final document title, including " | FormiqStudio", 30–60 characters. */
   metaTitle: string;
   /** Final meta description, 120–160 characters. */
@@ -35,10 +57,18 @@ export interface MarketPageContent {
   service: { name: string; description: string; serviceType: string; areaServed: string };
 }
 
-export const MARKET_PAGES: Record<
-  '/europe' | '/web-design-uk' | '/shopify-agency-germany' | '/web-design-durgapur' | '/web-design-australia',
-  MarketPageContent
-> = {
+export type MarketPagePath =
+  | '/europe'
+  | '/web-design-uk'
+  | '/shopify-agency-germany'
+  | '/web-design-durgapur'
+  | '/web-design-australia'
+  | '/webdesign-agentur-berlin'
+  | '/webdesign-agentur-muenchen'
+  | '/website-laten-maken'
+  | '/agence-web-france';
+
+export const MARKET_PAGES: Record<MarketPagePath, MarketPageContent> = {
   /* ------------------------------------------------------------------ /europe */
   '/europe': {
     path: '/europe',
@@ -157,6 +187,10 @@ export const MARKET_PAGES: Record<
     related: [
       { href: '/web-design-uk', label: 'Web design for UK businesses' },
       { href: '/shopify-agency-germany', label: 'Shopify agency for Germany' },
+      { href: '/webdesign-agentur-berlin', label: 'Webdesign Agentur Berlin (German)' },
+      { href: '/webdesign-agentur-muenchen', label: 'Webdesign Agentur München (German)' },
+      { href: '/website-laten-maken', label: 'Website laten maken (Dutch)' },
+      { href: '/agence-web-france', label: 'Agence web France (French)' },
       { href: '/services', label: 'Services and pricing' },
       { href: '/blog/web-design-agency-cost-europe-2026', label: 'Web design costs in Europe' },
       { href: '/portfolio/websites', label: 'Website case studies' },
@@ -422,6 +456,8 @@ export const MARKET_PAGES: Record<
     related: [
       { href: '/europe', label: 'Working with European brands' },
       { href: '/web-design-uk', label: 'Web design for UK businesses' },
+      { href: '/webdesign-agentur-berlin', label: 'Webdesign Agentur Berlin (auf Deutsch)' },
+      { href: '/webdesign-agentur-muenchen', label: 'Webdesign Agentur München (auf Deutsch)' },
       { href: '/shopify', label: 'Shopify development and pricing' },
       { href: '/blog/shopify-store-setup-germany-2026', label: 'Shopify setup in Germany: guide' },
       { href: '/work/luxehouse', label: 'LuxeHouse storefront case study' },
@@ -716,6 +752,582 @@ export const MARKET_PAGES: Record<
         'Fixed-price website design and development for Australian businesses, built on Next.js with SEO, analytics and handover in your name, invoiced in AUD.',
       serviceType: 'Web design and development',
       areaServed: 'Australia',
+    },
+  },
+
+  /* ------------------------------------------------------------------ /website-laten-maken */
+  '/website-laten-maken': {
+    path: '/website-laten-maken',
+    lang: 'nl-NL',
+    locale: 'nl_NL',
+    ui: {
+      bookCall: 'Plan een gratis gesprek',
+      servicesPricing: 'Diensten en prijzen',
+      detailEyebrow: '(02) In detail',
+      faqHeading: 'Veelgestelde vragen',
+      relatedLabel: 'Gerelateerde pagina\'s',
+      ctaEyebrow: '(03) Volgende stap',
+      ctaPrimary: 'Vraag een vaste prijs aan',
+      ctaSecondary: 'Of plan een gesprek',
+    },
+    metaTitle: 'Website laten maken of webshop laten bouwen | FormiqStudio',
+    metaDescription:
+      'Laat je website of Shopify-webshop bouwen door FormiqStudio. Vaste prijzen vanaf €5.000, live in 4–6 weken, facturen in EUR. Plan een gratis gesprek.',
+    eyebrow: '(01) Nederland',
+    h1: 'Website laten maken of webshop laten bouwen in Nederland',
+    h1Accent: 'webshop laten bouwen',
+    lead: 'FormiqStudio ontwerpt en bouwt websites en Shopify-webshops voor bedrijven in Nederland. Een website kost vanaf €5.000 en staat binnen 4–6 weken live; een Shopify-webshop kost vanaf €6.500 en duurt 5–8 weken. Je krijgt een vaste prijs in euro\'s, een plan per mijlpaal en één vast aanspreekpunt. We werken op afstand vanuit India en plannen gesprekken op Europese ochtenden.',
+    facts: [
+      { label: 'Website vanaf', value: '€5.000' },
+      { label: 'Shopify-webshop vanaf', value: '€6.500' },
+      { label: 'Doorlooptijd', value: '4–8 weken' },
+      { label: 'Facturen in', value: 'EUR' },
+    ],
+    sections: [
+      {
+        heading: 'Wat kun je bij FormiqStudio laten bouwen?',
+        lead: 'De meeste bedrijven komen bij ons binnen met één van drie vragen: een website die professioneel overkomt, een webshop die soepel verkoopt, of een uitstraling die past bij de prijs van hun product.',
+        bullets: [
+          '<strong>Website</strong> — een snelle, conversiegerichte website in Next.js of Webflow, ontworpen rond wat jouw klanten moeten zien. Vanaf €5.000, live in 4–6 weken. Meer over <a href="/web">webdesign en ontwikkeling</a>.',
+          '<strong>Shopify-webshop</strong> — een eigen thema, product- en collectiepagina\'s, betaalmethoden, verzendzones en een checkout die aanvoelt als Nederlands. Vanaf €6.500, live in 5–8 weken. Bekijk <a href="/shopify">Shopify-ontwikkeling</a>.',
+          '<strong>Huisstijl</strong> — logo, kleur- en lettertypesysteem, richtlijnen en social templates. Vanaf €3.500, meestal binnen 3–4 weken.',
+          '<strong>Doorlopende hulp</strong> — onze design- en developmentpartner voor €1.800 per maand, met 30 dagen opzegtermijn. Handig als je elke maand nieuwe pagina\'s, acties of verbeteringen wilt doorvoeren.',
+        ],
+      },
+      {
+        heading: 'Hoeveel kost een website of webshop in Nederland?',
+        lead: 'We werken met vaste prijzen per project. De bedragen hieronder zijn onze gepubliceerde startprijzen in euro\'s; je krijgt altijd een vaste prijs op papier voordat we beginnen.',
+        table: {
+          headers: ['Project', 'Vanaf (EUR)', 'Doorlooptijd'],
+          rows: [
+            ['Huisstijl', '€3.500', '3–4 weken'],
+            ['Website', '€5.000', '4–6 weken'],
+            ['Shopify-webshop', '€6.500', '5–8 weken'],
+            ['Design- en developmentpartner', '€1.800 per maand', 'Lopend, 30 dagen opzegtermijn'],
+          ],
+        },
+        body: [
+          'De betaling is 50% bij de start en 50% bij oplevering. De genoemde prijzen zijn exclusief btw. Omdat FormiqStudio in India is gevestigd, hangt de btw-verwerking af van jouw situatie; stem dat af met je accountant. We factureren in euro\'s. De definitieve prijs hangt af van het aantal pagina\'s, je content, koppelingen en het aantal talen. Je ontvangt een schriftelijke offerte na een gratis gesprek van 30 minuten. Op de <a href="/services">dienstenpagina</a> staan alle pakketten; in onze gids over <a href="/blog/web-design-agency-cost-europe-2026">webdesignkosten in Europa</a> leggen we uit waarom prijzen tussen bureaus zo verschillen.',
+        ],
+      },
+      {
+        heading: 'Wat zit er in een webshop voor Nederlandse klanten?',
+        lead: 'Een webshop moet niet alleen mooi zijn, maar ook vertrouwd aanvoelen bij het afrekenen. Nederlandse klanten haken sneller af als betaalmethoden of verzendkosten onduidelijk zijn.',
+        bullets: [
+          'Betaalmethoden die Nederlandse klanten verwachten, zoals iDEAL, creditcard en PayPal, en achteraf betalen als je betaalprovider dat aanbiedt.',
+          'Verzendzones, verzendkosten en levertijden afgestemd op je vervoerder, met duidelijke informatie over retourneren.',
+          'Een cookiebanner die niet-noodzakelijke scripts pas laadt nadat de bezoeker toestemming geeft, plus ruimte voor je privacyverklaring en algemene voorwaarden.',
+          'Product- en collectiepagina\'s met goede filters, duidelijke prijzen en metadata waar Google iets aan heeft.',
+          'E-mailflows voor welkom, verlaten winkelwagen en na aankoop, ingesteld in je e-mailtool naar keuze.',
+          'Een overdracht waarbij het thema, de domeinnaam, hosting en analytics op jouw naam staan, met een korte uitleg en 30 dagen support na de lancering.',
+        ],
+        body: [
+          'Heb je al een webshop in WooCommerce, Magento of een ander platform? Dan nemen we producten, categorieën en URL\'s over en zetten we redirects klaar, zodat je positie in Google niet verdwijnt bij de overstap. We zijn een design- en developmentstudio, geen jurist of fiscalist: de pagina\'s en instellingen leveren we op, je accountant en juridisch adviseur controleren de definitieve teksten.',
+        ],
+      },
+      {
+        heading: 'Hoe verloopt een project op afstand?',
+        lead: 'We werken vanuit Durgapur, India, en dat went snel als het proces strak is. Onze werkdag loopt van 10:00 tot 19:00 IST; in de winter is dat 05:30–14:30 CET, in de zomer 06:30–15:30 CEST. Gesprekken plannen we in jouw ochtend.',
+        bullets: [
+          '<strong>Kennismaking (30 minuten).</strong> We bespreken wat je verkoopt, wie je klanten zijn en wat de site of webshop moet opleveren. Je hoort direct of we een goede match zijn.',
+          '<strong>Vaste offerte en planning.</strong> Je krijgt een schriftelijke scope, een vaste prijs, een doorlooptijd en mijlpalen. Na akkoord factureren we de eerste 50%.',
+          '<strong>Ontwerp en bouw.</strong> Je krijgt een staginglink die wekelijks wordt bijgewerkt en een korte schriftelijke update. Vragen stellen mag per e-mail of WhatsApp; een kort antwoord is soms sneller dan een vergadering.',
+          '<strong>Lancering en overdracht.</strong> We testen op echte telefoons, controleren formulieren en snelheid en zetten alles over op jouw naam: domein, hosting, code en analytics. Je krijgt een overdrachtsgesprek en 30 dagen support.',
+        ],
+        body: [
+          'De gesprekken zijn in het Engels. Nederlandse teksten worden vóór publicatie nagelezen, zodat de site niet aanvoelt als een vertaling.',
+        ],
+      },
+      {
+        heading: 'Voor welke bedrijven in Nederland werken we?',
+        lead: 'Onze klanten zijn onder meer zzp\'ers, mkb-bedrijven, startups en merken die online verkopen. We werken met bedrijven in Amsterdam, Rotterdam, Utrecht, Eindhoven, Groningen en de rest van Nederland.',
+        body: [
+          'Je kunt bij ons terecht voor een nieuwe website, een webshop die je zelf wilt kunnen beheren, of een bestaande site die sneller en duidelijker moet worden. Twijfel je of je een nieuwe site nodig hebt of een gerichte opknapbeurt? Dan bekijken we eerst wat er staat en krijg je eerlijk advies over wat het beste rendeert. Bekijk onze <a href="/portfolio/websites">websitecases</a> of lees <a href="/blog/5-signs-business-needs-new-website">wanneer je website aan vervanging toe is</a>.',
+        ],
+      },
+      {
+        heading: 'Waarom samenwerken met een studio buiten Nederland?',
+        lead: 'We zijn eerlijk over de afweging. Een studio in India is geen Nederlands bureau met een kantoor om de hoek, en dat merk je soms.',
+        body: [
+          'Je betaalt geen dagtarieven voor een kantoor in Amsterdam of Utrecht en je spreekt direct met de mensen die ontwerpen en bouwen, zonder accountmanager ertussen. Onze startprijzen staan openbaar, dus je kunt ze naast elke offerte leggen. Wat je niet krijgt: een kantoor om binnen te lopen of iemand die de hele dag in jouw tijdzone werkt. Ons overlap met Nederland is de ochtend, en juridische of fiscale vragen kun je beter met je eigen adviseur afstemmen. Voor de meeste dienstverleners en webshops is een duidelijk traject met vaste mijlpalen belangrijker dan een vergaderruimte in de stad. Wil je eerst weten hoe wij werken? Plan een <a href="/contact">gratis gesprek van 30 minuten</a>.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Wat kost een website laten maken?',
+        answer:
+          'Een custom website kost vanaf €5.000 en een Shopify-webshop vanaf €6.500. Een huisstijl kost vanaf €3.500. Na een gratis gesprek krijg je een vaste prijs op papier, met 50% bij de start en 50% bij oplevering. Prijzen zijn exclusief btw.',
+      },
+      {
+        question: 'Hoe lang duurt het voordat mijn site live staat?',
+        answer:
+          'Een website staat meestal binnen 4–6 weken live, een Shopify-webshop binnen 5–8 weken en een huisstijl binnen 3–4 weken. Bij grotere projecten verdelen we het werk in mijlpalen.',
+      },
+      {
+        question: 'Kunnen jullie mijn bestaande website of webshop overnemen?',
+        answer:
+          'Ja. We starten met een korte audit en vertellen je eerlijk of nieuwbouw of een lijst gerichte aanpassingen slimmer is. Bij een overstap nemen we URL\'s en redirects mee.',
+      },
+      {
+        question: 'Regelen jullie iDEAL en Nederlandse verzendmethoden?',
+        answer:
+          'Ja. In Shopify richten we de betaalmethoden in die je wilt aanbieden, zoals iDEAL, en koppelen we verzendzones en tarieven aan je vervoerder.',
+      },
+      {
+        question: 'In welke taal verloopt het contact?',
+        answer:
+          'De gesprekken en e-mails zijn in het Engels. De Nederlandse teksten van je website worden vóór publicatie nagelezen.',
+      },
+      {
+        question: 'Ben ik na oplevering eigenaar van alles?',
+        answer:
+          'Ja. Domein, hosting, thema of code en analytics staan op jouw naam. Je krijgt een overdracht en 30 dagen support na de lancering.',
+      },
+    ],
+    related: [
+      { href: '/web', label: 'Webdesign en ontwikkeling' },
+      { href: '/shopify', label: 'Shopify-ontwikkeling' },
+      { href: '/services', label: 'Diensten en prijzen' },
+      { href: '/europe', label: 'Webdesign voor Europese merken' },
+      { href: '/blog/web-design-agency-cost-europe-2026', label: 'Webdesignkosten in Europa' },
+      { href: '/portfolio/websites', label: 'Websitecases' },
+      { href: '/contact', label: 'Plan een gratis gesprek' },
+    ],
+    service: {
+      name: 'Website en Shopify-webshop laten bouwen in Nederland',
+      description:
+        'Website- en Shopify-ontwikkeling voor bedrijven in Nederland. Vaste prijzen vanaf €5.000, live in 4–8 weken, facturatie in EUR en gesprekken op Europese ochtenden.',
+      serviceType: 'Webdesign en Shopify-ontwikkeling',
+      areaServed: 'Netherlands',
+    },
+  },
+
+  /* ------------------------------------------------------------------ /webdesign-agentur-berlin */
+  '/webdesign-agentur-berlin': {
+    path: '/webdesign-agentur-berlin',
+    lang: 'de-DE',
+    locale: 'de_DE',
+    ui: {
+      bookCall: 'Kostenloses Erstgespräch',
+      servicesPricing: 'Leistungen & Preise',
+      detailEyebrow: '(02) Im Detail',
+      faqHeading: 'Häufige Fragen',
+      relatedLabel: 'Verwandte Seiten',
+      ctaEyebrow: '(03) Nächster Schritt',
+      ctaPrimary: 'Festpreis anfragen',
+      ctaSecondary: 'Oder Gespräch buchen',
+    },
+    metaTitle: 'Webdesign Agentur Berlin | FormiqStudio',
+    metaDescription:
+      'FormiqStudio entwickelt Websites und Shopify-Shops für Unternehmen in Berlin. Feste Preise ab 5.000 €, live in 4–8 Wochen, Rechnung in EUR. Jetzt anfragen.',
+    eyebrow: '(01) Berlin',
+    h1: 'Webdesign Agentur Berlin für Websites und Shopify-Shops',
+    h1Accent: 'Berlin',
+    lead: 'FormiqStudio entwirft und baut Websites und Shopify-Shops für Unternehmen in Berlin. Eine Website startet ab 5.000 € und ist in 4–6 Wochen live, ein Shopify-Shop ab 6.500 € in 5–8 Wochen. Sie erhalten ein Festpreisangebot in Euro, einen klaren Meilensteinplan und einen festen Ansprechpartner. Wir arbeiten remote aus Indien und planen Gespräche an europäischen Vormittagen.',
+    facts: [
+      { label: 'Website ab', value: '5.000 €' },
+      { label: 'Shopify-Shop ab', value: '6.500 €' },
+      { label: 'Umsetzung', value: '4–8 Wochen' },
+      { label: 'Rechnung in', value: 'EUR' },
+    ],
+    sections: [
+      {
+        heading: 'Was entwickelt FormiqStudio für Unternehmen in Berlin?',
+        lead: 'Berlin ist schnell, international und voller Agenturen. Wir sind keine weitere Berliner Agentur, sondern ein kleines Studio, das Design und Entwicklung selbst macht – ohne Weitergabe an Subunternehmer.',
+        bullets: [
+          '<strong>Website:</strong> schnelle, conversion-orientierte Unternehmenswebsite in Next.js oder Webflow, zugeschnitten auf Ihre Leistungen und Ihre Zielgruppe. Ab 5.000 €, live in 4–6 Wochen. Mehr zur <a href="/web">Webentwicklung</a>.',
+          '<strong>Shopify-Shop:</strong> eigenes Theme, Produkt- und Kategorieseiten, Checkout, Zahlungsarten, Versandzonen und Pflichtseiten. Ab 6.500 €, live in 5–8 Wochen. Details zur <a href="/shopify">Shopify-Entwicklung</a>.',
+          '<strong>Markenidentität:</strong> Logo, Farb- und Schriftsystem, Leitfaden und Social-Vorlagen. Ab 3.500 €, meist in 3–4 Wochen.',
+          '<strong>Laufende Betreuung:</strong> Design- und Entwicklungspartner für 1.800 € pro Monat, kündbar mit 30 Tagen Frist.',
+        ],
+      },
+      {
+        heading: 'Was kostet eine Website oder ein Shopify-Shop in Berlin?',
+        lead: 'Wir arbeiten mit Festpreisen. Die folgende Tabelle zeigt unsere veröffentlichten Startpreise in Euro; das endgültige Angebot hängt von Seitenzahl, Inhalten, Integrationen und Sprachen ab.',
+        table: {
+          headers: ['Leistung', 'Ab (EUR)', 'Dauer'],
+          rows: [
+            ['Markenidentität', '3.500 €', '3–4 Wochen'],
+            ['Website', '5.000 €', '4–6 Wochen'],
+            ['Shopify-Shop', '6.500 €', '5–8 Wochen'],
+            ['Design- und Entwicklungspartner', '1.800 € pro Monat', 'Laufend, 30 Tage Frist'],
+          ],
+        },
+        body: [
+          'Die Zahlung erfolgt zu 50 % bei Projektstart und 50 % zum Launch. Alle Preise sind netto. Da FormiqStudio in Indien ansässig ist, klären Sie die Umsatzsteuer bitte mit Ihrem Steuerberater; die Rechnung stellen wir in Euro. Nach einem kostenlosen Gespräch von 30 Minuten erhalten Sie ein schriftliches Angebot. Eine Übersicht aller Leistungen finden Sie auf der <a href="/services">Leistungsseite</a>, und im Beitrag <a href="/blog/web-design-agency-cost-europe-2026">Was kostet eine Webdesign-Agentur in Europa?</a> erklären wir, warum Angebote so unterschiedlich ausfallen.',
+        ],
+      },
+      {
+        heading: 'Welche Pflichten gelten für Online-Shops in Deutschland?',
+        lead: 'Ein deutscher Shop wird nicht nur nach Optik beurteilt. Kunden achten auf Impressum, Widerrufsrecht, klare Preise und bekannte Zahlungsarten.',
+        bullets: [
+          'Vollständiges Impressum, Datenschutzerklärung und Widerrufsrechtsbelehrung sowie die nötigen Angaben zu Versand, Zahlung und Lieferzeiten.',
+          'Cookie-Banner, das nicht notwendige Skripte erst nach Zustimmung lädt.',
+          'Brutto-Preise für Verbraucher inklusive 19 % Umsatzsteuer und korrekte Rechnungsangaben.',
+          'Zahlungsarten, die deutsche Kunden erwarten: PayPal, Klarna, Kreditkarte oder Kauf auf Rechnung, je nachdem, was Ihr Zahlungsdienstleister anbietet.',
+          'Versandzonen und Versandkosten für DHL, DPD oder andere Dienstleister, mit denen Sie zusammenarbeiten.',
+          'Produkttexte und Kategorien, die sowohl für Kunden als auch für Suchmaschinen verständlich sind.',
+        ],
+        body: [
+          'Wir sind kein Rechtsanwalt und keine Steuerberatung. Wir bauen die Seiten, das Cookie-Verhalten und die Shop-Einstellungen so, wie Sie und Ihr Berater sie brauchen, und stimmen die Umsetzung bei Bedarf direkt mit ihnen ab. Für Shops, die speziell auf den deutschen Markt zielen, siehe auch unsere Seite <a href="/shopify-agency-germany">Shopify-Agentur für Deutschland</a>.',
+        ],
+      },
+      {
+        heading: 'Wie läuft ein Projekt mit einem Studio aus Indien ab?',
+        lead: 'Entscheidend ist nicht der Standort, sondern ob Entscheidungen zügig fallen. Dafür haben wir einen festen Ablauf.',
+        bullets: [
+          '<strong>Erstgespräch (30 Minuten).</strong> Wir klären, was Sie verkaufen, wer Ihre Kunden sind und was die Seite leisten soll. Das Gespräch findet auf Englisch statt.',
+          '<strong>Festpreis und Plan.</strong> Sie bekommen Umfang, Preis, Zeitplan und Meilensteine schriftlich. Nach Freigabe stellen wir die erste Rechnung über 50 %.',
+          '<strong>Design und Umsetzung.</strong> Sie erhalten einen Staging-Link, der wöchentlich aktualisiert wird, plus eine kurze schriftliche Zusammenfassung. Fragen klären wir per E-Mail oder WhatsApp.',
+          '<strong>Launch und Übergabe.</strong> Wir testen auf echten Smartphones, prüfen Formulare und Ladezeit und übergeben Domain, Hosting, Code und Analytics auf Ihren Namen. Danach begleiten wir die Seite 30 Tage lang.',
+        ],
+        body: [
+          'Unser Arbeitstag läuft von 10:00 bis 19:00 Uhr IST – im Winter 05:30 bis 14:30 Uhr MEZ, im Sommer 06:30 bis 15:30 Uhr MESZ. Gespräche legen wir in Ihren Vormittag. Deutsche Texte werden vor dem Launch gegengelesen.',
+        ],
+      },
+      {
+        heading: 'Lohnt sich eine Agentur aus Indien gegenüber einer Berliner Agentur?',
+        lead: 'Das hängt davon ab, was Sie suchen. Wir nennen die Unterschiede offen.',
+        body: [
+          'Sie sparen die Tagessätze eines Berliner Büros und sprechen direkt mit den Menschen, die gestalten und entwickeln. Unsere Startpreise sind öffentlich, sodass Sie sie mit vorhandenen Angeboten vergleichen können.',
+          'Was Sie nicht bekommen: ein Büro in Berlin für Workshops vor Ort oder ein Team, das den ganzen Tag in Ihrer Zeitzone erreichbar ist. Unsere Überlappung liegt am Vormittag; rechtliche und steuerliche Fragen gehören zu Ihrem lokalen Berater. Wenn wöchentliche Präsenztermine für Ihr Projekt entscheidend sind, ist eine Berliner Agentur die bessere Wahl.',
+          'Für viele Dienstleister, Praxen und wachsende Marken zählen ein klarer Umfang, feste Termine und direkte Kommunikation mehr. Sehen Sie sich unsere <a href="/portfolio/websites">Website-Referenzen</a> an oder buchen Sie ein <a href="/contact">kostenloses Erstgespräch</a>.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Was kostet eine Website in Berlin?',
+        answer:
+          'Eine individuelle Website kostet ab 5.000 €, ein Shopify-Shop ab 6.500 € und eine Markenidentität ab 3.500 €. Sie erhalten nach dem kostenlosen Gespräch einen Festpreis, zahlbar 50 % bei Start und 50 % bei Launch. Preise netto.',
+      },
+      {
+        question: 'Wie lange dauert die Umsetzung?',
+        answer:
+          'Websites gehen meist in 4–6 Wochen live, Shopify-Shops in 5–8 Wochen und Markenidentitäten in 3–4 Wochen. Größere Projekte teilen wir in Meilensteine.',
+      },
+      {
+        question: 'Sind Sie in Berlin vor Ort?',
+        answer:
+          'Nein. Wir arbeiten remote aus Durgapur, Indien, und treffen Sie per Video. Gespräche liegen an europäischen Vormittagen.',
+      },
+      {
+        question: 'Können Sie eine bestehende Website oder einen Shop übernehmen?',
+        answer:
+          'Ja. Nach einer kurzen Prüfung sagen wir, ob ein Neuaufbau oder gezielte Korrekturen sinnvoller sind. Bei einem Relaunch übernehmen wir Weiterleitungen und Inhalte.',
+      },
+      {
+        question: 'Welche Zahlungs- und Versandarten richten Sie für deutsche Shops ein?',
+        answer:
+          'Wir richten die Zahlungsarten ein, die Ihr Anbieter ermöglicht – etwa PayPal, Klarna, Kreditkarte oder Rechnung – und verbinden Versandzonen mit DHL, DPD oder Ihrem Versanddienstleister.',
+      },
+      {
+        question: 'In welcher Sprache finden die Gespräche statt?',
+        answer:
+          'Die Projektkommunikation läuft auf Englisch. Deutsche Seitentexte werden vor Veröffentlichung gegengelesen.',
+      },
+    ],
+    related: [
+      { href: '/web', label: 'Webentwicklung' },
+      { href: '/shopify', label: 'Shopify-Entwicklung' },
+      { href: '/shopify-agency-germany', label: 'Shopify-Agentur für Deutschland' },
+      { href: '/services', label: 'Leistungen und Preise' },
+      { href: '/europe', label: 'Webdesign für europäische Marken' },
+      { href: '/blog/web-design-agency-cost-europe-2026', label: 'Webdesign-Agentur Kosten in Europa' },
+      { href: '/contact', label: 'Kostenloses Erstgespräch' },
+    ],
+    service: {
+      name: 'Webdesign und Shopify-Entwicklung für Berlin',
+      description:
+        'Website- und Shopify-Entwicklung für Unternehmen in Berlin: Festpreise ab 5.000 €, Umsetzung in 4–8 Wochen, Rechnung in EUR und Gespräche an europäischen Vormittagen.',
+      serviceType: 'Webdesign und Shopify-Entwicklung',
+      areaServed: 'Berlin',
+    },
+  },
+
+  /* ------------------------------------------------------------------ /webdesign-agentur-muenchen */
+  '/webdesign-agentur-muenchen': {
+    path: '/webdesign-agentur-muenchen',
+    lang: 'de-DE',
+    locale: 'de_DE',
+    ui: {
+      bookCall: 'Kostenloses Erstgespräch',
+      servicesPricing: 'Leistungen & Preise',
+      detailEyebrow: '(02) Im Detail',
+      faqHeading: 'Häufige Fragen',
+      relatedLabel: 'Verwandte Seiten',
+      ctaEyebrow: '(03) Nächster Schritt',
+      ctaPrimary: 'Festpreis anfragen',
+      ctaSecondary: 'Oder Gespräch buchen',
+    },
+    metaTitle: 'Webdesign Agentur München | FormiqStudio',
+    metaDescription:
+      'FormiqStudio entwickelt Websites und Shopify-Shops für Unternehmen in München und Umgebung. Feste Preise ab 5.000 €, live in 4–8 Wochen, Rechnung in EUR.',
+    eyebrow: '(01) München',
+    h1: 'Webdesign Agentur München für Websites und Shopify-Shops',
+    h1Accent: 'München',
+    lead: 'FormiqStudio entwickelt Websites und Shopify-Shops für Unternehmen in München und Umgebung. Eine Website beginnt bei 5.000 € und braucht 4–6 Wochen, ein Shopify-Shop beginnt bei 6.500 € und braucht 5–8 Wochen. Sie bekommen einen Festpreis in Euro, feste Meilensteine und direkte Kommunikation mit den Entwicklern – remote aus Indien, mit Calls am europäischen Vormittag.',
+    facts: [
+      { label: 'Website ab', value: '5.000 €' },
+      { label: 'Shopify-Shop ab', value: '6.500 €' },
+      { label: 'Umsetzung', value: '4–8 Wochen' },
+      { label: 'Rechnung in', value: 'EUR' },
+    ],
+    sections: [
+      {
+        heading: 'Webdesign und Shopify für Unternehmen in München und Oberbayern',
+        lead: 'In München treffen etablierter Mittelstand, Manufakturen, Praxen und junge Unternehmen aufeinander. Gute Websites müssen dort dieselbe Aufgabe erfüllen: in wenigen Sekunden erklären, was Sie anbieten, und den nächsten Schritt leicht machen.',
+        bullets: [
+          '<strong>Website:</strong> individuell gestaltete Unternehmenswebsite mit klarer Struktur, schneller Ladezeit und verständlichen Handlungsaufforderungen. Ab 5.000 €, Umsetzung in 4–6 Wochen. Mehr zur <a href="/web">Webentwicklung</a>.',
+          '<strong>Shopify-Shop:</strong> Theme-Entwicklung, Produktdaten, Checkout, Zahlungsmethoden und Versandzonen für den deutschen Markt. Ab 6.500 €, Umsetzung in 5–8 Wochen. Mehr zur <a href="/shopify">Shopify-Entwicklung</a>.',
+          '<strong>Markenauftritt:</strong> Logo, Typografie, Farben und ein kurzer Leitfaden für die Anwendung. Ab 3.500 €, 3–4 Wochen.',
+          '<strong>Partner-Tarif:</strong> laufende Weiterentwicklung für 1.800 € im Monat, kündbar mit 30 Tagen Frist.',
+        ],
+      },
+      {
+        heading: 'Was kostet Webdesign in München?',
+        lead: 'Auch in München hängt der Preis stark davon ab, ob Sie eine Agentur mit eigenem Team oder eine Vermittlung beauftragen. Bei uns stehen die Startpreise vorher fest.',
+        table: {
+          headers: ['Leistung', 'Ab (EUR)', 'Dauer'],
+          rows: [
+            ['Markenauftritt', '3.500 €', '3–4 Wochen'],
+            ['Website', '5.000 €', '4–6 Wochen'],
+            ['Shopify-Shop', '6.500 €', '5–8 Wochen'],
+            ['Partner-Tarif', '1.800 € pro Monat', 'Laufend, 30 Tage Frist'],
+          ],
+        },
+        body: [
+          'Es gilt: 50 % bei Auftragsstart, 50 % bei Veröffentlichung, alle Preise netto und Rechnungen in Euro. Die Umsatzsteuer klären Sie bitte mit Ihrem Steuerberater, da unser Studio in Indien sitzt. Den genauen Umfang und Endpreis legen wir nach einem kostenlosen 30-Minuten-Gespräch schriftlich fest. Alle Leistungen im Überblick finden Sie unter <a href="/services">Leistungen</a>; Hintergründe zu Preisen liefert der Artikel <a href="/blog/web-design-agency-cost-europe-2026">Was kostet eine Webdesign-Agentur in Europa?</a>.',
+        ],
+      },
+      {
+        heading: 'Was erwarten Kunden in München von einer Website?',
+        lead: 'Münchner Kunden vergleichen gründlich. Eine Seite überzeugt hier weniger durch laute Effekte als durch Klarheit, Seriosität und schnelle Erreichbarkeit.',
+        bullets: [
+          'Eine Startseite, die in den ersten Sekunden beantwortet: Was machen Sie, für wen und warum passt das zu mir?',
+          'Referenzen und Einblicke in Ihre Arbeit, die zeigen, wie Sie tatsächlich vorgehen – ohne erfundene Zahlen.',
+          'Ein einfaches Kontaktformular, eine klickbare Telefonnummer und – wenn passend – eine Terminbuchung.',
+          'Mehrsprachige Seiten auf Deutsch und Englisch, falls Sie internationale Kunden betreuen. Weitere Sprachen stimmen wir mit Ihnen ab.',
+          'Für Shops: deutsche Pflichtseiten, ein Cookie-Banner, das nicht notwendige Skripte erst nach Zustimmung lädt, bekannte Zahlungsarten und nachvollziehbare Versandkosten.',
+          'Saubere Technik: schnelle Ladezeiten auf dem Smartphone, lesbare Schriftgrößen und eine Struktur, die Suchmaschinen verstehen.',
+        ],
+        body: [
+          'Wir übernehmen gern auch bestehende Seiten. Nach einer kurzen Analyse bekommen Sie eine ehrliche Einschätzung, ob ein Relaunch oder eine kürzere Liste von Korrekturen mehr bringt. Bei einem Neuaufbau bleiben Ihre alten URL-Strukturen über Redirects erreichbar. Für rechtliche und steuerliche Pflichten ziehen Sie bitte Ihre eigenen Berater hinzu; wir liefern die technische Umsetzung.',
+        ],
+      },
+      {
+        heading: 'Wie arbeiten wir mit Ihnen zusammen?',
+        lead: 'Der Ablauf ist bei jedem Projekt gleich, egal ob Sie in der Innenstadt, in Gräfelfing oder in Rosenheim sitzen.',
+        bullets: [
+          '<strong>Kostenloses Erstgespräch.</strong> 30 Minuten per Video auf Englisch. Wir stellen die richtigen Fragen zu Zielen, Inhalten und Technik.',
+          '<strong>Angebot und Fahrplan.</strong> Sie erhalten Festpreis, Leistungsbeschreibung, Termine und Meilensteine schriftlich.',
+          '<strong>Wöchentliche Abstimmung.</strong> Ein Staging-Link bleibt für Sie offen; jede Woche fassen wir schriftlich zusammen, was fertig ist und was Sie entscheiden müssen.',
+          '<strong>Launch mit Übergabe.</strong> Domain, Hosting, Code, Theme und Analytics laufen auf Ihren Namen. Sie bekommen eine Einweisung und 30 Tage Nachbetreuung.',
+        ],
+        body: [
+          'Unsere Arbeitszeit ist 10:00–19:00 Uhr IST, also 05:30–14:30 Uhr MEZ im Winter und 06:30–15:30 Uhr MESZ im Sommer. Gespräche vereinbaren wir in Ihrem Vormittag.',
+        ],
+      },
+      {
+        heading: 'Warum ein Studio aus Indien für München?',
+        lead: 'Eine Münchner Agentur ist die richtige Wahl, wenn Sie regelmäßig Workshops vor Ort brauchen. Wenn nicht, lohnt sich der Vergleich.',
+        body: [
+          'Bei uns sprechen Sie nicht mit einem Vertriebsteam, sondern mit den Menschen, die Ihre Seite gestalten und programmieren. Die Startpreise stehen vorher fest, und die Zusammenarbeit bleibt durch feste Meilensteine planbar.',
+          'Was fehlt: ein Büro in München, Präsenztermine und Kollegen, die den ganzen Tag in Ihrer Zeitzone arbeiten. Der gemeinsame Vormittag reicht für Abstimmungen; alles andere läuft schriftlich. Steuer- und Rechtsfragen bleiben bei Ihrem lokalen Berater. Sehen Sie sich gern <a href="/portfolio/websites">umgesetzte Websites</a> an oder <a href="/contact">buchen Sie ein kostenloses Gespräch</a>.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Was kostet eine Website in München?',
+        answer:
+          'Eine individuelle Website startet bei 5.000 €, ein Shopify-Shop bei 6.500 € und eine Markenidentität bei 3.500 €. Nach dem kostenlosen Erstgespräch erhalten Sie einen Festpreis. Es gilt 50 % bei Start und 50 % bei Launch, Preise netto.',
+      },
+      {
+        question: 'Wie lange dauert ein Website-Projekt?',
+        answer:
+          'In der Regel 4–6 Wochen für eine Website, 5–8 Wochen für einen Shopify-Shop und 3–4 Wochen für eine Markenidentität. Größere Umfänge teilen wir in Meilensteine.',
+      },
+      {
+        question: 'Arbeiten Sie auch mit Unternehmen außerhalb Münchens?',
+        answer:
+          'Ja. Wir betreuen Kunden in München, Augsburg, Ingolstadt, Rosenheim und im restlichen deutschsprachigen Raum – komplett remote.',
+      },
+      {
+        question: 'Können Sie meine bestehende Website oder meinen Shop übernehmen?',
+        answer:
+          'Ja. Wir prüfen zuerst, ob sich ein Relaunch lohnt oder gezielte Verbesserungen ausreichen. Weiterleitungen von alten URLs gehören bei einem Neuaufbau dazu.',
+      },
+      {
+        question: 'Wie läuft die Zusammenarbeit sprachlich?',
+        answer:
+          'Die Gespräche führen wir auf Englisch. Deutsche und englische Texte bauen wir ein; deutsche Texte werden vor der Veröffentlichung gegengelesen.',
+      },
+      {
+        question: 'Was passiert nach dem Launch?',
+        answer:
+          'Sie erhalten alle Zugänge auf Ihren Namen, eine kurze Einweisung und 30 Tage Support. Auf Wunsch übernehmen wir die laufende Weiterentwicklung über den Partner-Tarif.',
+      },
+    ],
+    related: [
+      { href: '/web', label: 'Webentwicklung' },
+      { href: '/shopify', label: 'Shopify-Entwicklung' },
+      { href: '/shopify-agency-germany', label: 'Shopify-Agentur für Deutschland' },
+      { href: '/services', label: 'Leistungen und Preise' },
+      { href: '/europe', label: 'Webdesign für europäische Marken' },
+      { href: '/blog/web-design-agency-cost-europe-2026', label: 'Webdesign-Agentur Kosten in Europa' },
+      { href: '/contact', label: 'Kostenloses Gespräch' },
+    ],
+    service: {
+      name: 'Webdesign und Shopify-Entwicklung für München',
+      description:
+        'Website- und Shopify-Entwicklung für Unternehmen in München und Oberbayern: Festpreise ab 5.000 €, Umsetzung in 4–8 Wochen, Rechnung in EUR.',
+      serviceType: 'Webdesign und Shopify-Entwicklung',
+      areaServed: 'München',
+    },
+  },
+
+  /* ------------------------------------------------------------------ /agence-web-france */
+  '/agence-web-france': {
+    path: '/agence-web-france',
+    lang: 'fr-FR',
+    locale: 'fr_FR',
+    ui: {
+      bookCall: 'Appel gratuit de 30 minutes',
+      servicesPricing: 'Services et tarifs',
+      detailEyebrow: '(02) En détail',
+      faqHeading: 'Questions fréquentes',
+      relatedLabel: 'Pages liées',
+      ctaEyebrow: '(03) Étape suivante',
+      ctaPrimary: 'Demander un devis fixe',
+      ctaSecondary: 'Ou réserver un appel',
+    },
+    metaTitle: 'Agence web & Shopify en France | FormiqStudio',
+    metaDescription:
+      'FormiqStudio conçoit sites vitrines et boutiques Shopify pour les entreprises en France. Devis fixe dès 5 000 €, livraison en 4 à 8 semaines, facturé en EUR.',
+    eyebrow: '(01) France',
+    h1: 'Agence web et Shopify pour les entreprises en France',
+    h1Accent: 'France',
+    lead: 'FormiqStudio conçoit et développe des sites vitrines et des boutiques Shopify pour les entreprises en France. Un site démarre à 5 000 € et se construit en 4 à 6 semaines ; une boutique Shopify démarre à 6 500 € et demande 5 à 8 semaines. Vous obtenez un devis fixe en euros, un planning par étapes et un interlocuteur unique. Nous travaillons à distance depuis l’Inde, avec des appels le matin, heure de Paris.',
+    facts: [
+      { label: 'Site vitrine dès', value: '5 000 €' },
+      { label: 'Boutique Shopify dès', value: '6 500 €' },
+      { label: 'Délai', value: '4–8 semaines' },
+      { label: 'Facturation', value: 'EUR' },
+    ],
+    sections: [
+      {
+        heading: 'Que réalise FormiqStudio pour les entreprises françaises ?',
+        lead: 'Nous travaillons avec des dirigeants, des équipes marketing et des fondateurs qui veulent un site qui inspire confiance et qui se gère sans développeur au quotidien.',
+        bullets: [
+          '<strong>Site vitrine ou site de marque</strong> : structure claire, design sur mesure, textes et pages qui répondent aux questions des visiteurs. En Next.js ou Webflow, à partir de 5 000 €, en 4 à 6 semaines. Voir <a href="/web">développement web</a>.',
+          '<strong>Boutique Shopify</strong> : thème personnalisé, fiches produits, collections, tunnel de commande, moyens de paiement, zones de livraison et mentions obligatoires. À partir de 6 500 €, en 5 à 8 semaines. Voir <a href="/shopify">développement Shopify</a>.',
+          '<strong>Identité visuelle</strong> : logo, typographie, couleurs et guide d’utilisation. À partir de 3 500 €, en 3 à 4 semaines.',
+          '<strong>Partenaire design et développement</strong> : accompagnement mensuel à 1 800 €, sans engagement de durée, avec un préavis de 30 jours.',
+        ],
+      },
+      {
+        heading: 'Combien coûte un site web ou une boutique Shopify ?',
+        lead: 'Nous pratiquons des prix fixes. Le tableau ci-dessous reprend nos prix de départ publiés en euros ; le devis final dépend du nombre de pages, de vos contenus, des intégrations et des langues.',
+        table: {
+          headers: ['Projet', 'À partir de (EUR)', 'Délai'],
+          rows: [
+            ['Identité visuelle', '3 500 €', '3–4 semaines'],
+            ['Site web', '5 000 €', '4–6 semaines'],
+            ['Boutique Shopify', '6 500 €', '5–8 semaines'],
+            ['Partenaire design et développement', '1 800 € par mois', 'Continu, préavis de 30 jours'],
+          ],
+        },
+        body: [
+          'Le paiement se fait à 50 % à la signature et 50 % à la mise en ligne. Les prix sont indiqués hors taxes. FormiqStudio étant établi en Inde, le traitement de la TVA française dépend de votre situation : validez-le avec votre comptable. Nous facturons en euros. Après un appel gratuit de 30 minutes, vous recevez un devis écrit. Le détail des prestations figure sur la page <a href="/services">services</a> et notre guide sur les <a href="/blog/web-design-agency-cost-europe-2026">tarifs d’une agence web en Europe</a> explique pourquoi les devis varient autant.',
+        ],
+      },
+      {
+        heading: 'Que faut-il pour une boutique en ligne en France ?',
+        lead: 'Une boutique française doit rassurer avant la commande et rester conforme après la vente. Les points qui reviennent le plus souvent :',
+        bullets: [
+          'Mentions légales, politique de confidentialité, conditions générales de vente et informations sur le droit de rétractation.',
+          'Bandeau cookies conforme au RGPD : aucun script non essentiel ne se charge avant le consentement du visiteur.',
+          'Prix affichés toutes taxes comprises pour les particuliers, avec TVA et frais de livraison clairement indiqués.',
+          'Moyens de paiement attendus en France : carte bancaire, PayPal, virement, et solutions de paiement fractionné si votre prestataire les propose.',
+          'Livraison : zones, tarifs et transporteurs que vous utilisez (Colissimo, Mondial Relay, Chronopost, etc.).',
+          'Fiches produits et pages collections travaillées pour les clients comme pour les moteurs de recherche, avec suivi des commandes et e-mails de relance.',
+        ],
+        body: [
+          'Nous sommes un studio de design et de développement, pas un cabinet juridique ou fiscal. Nous construisons les pages et configurons les outils ; les textes obligatoires définitifs sont à valider avec votre conseil. Pour les boutiques qui vendent en France et à l’étranger, nous pouvons aussi préparer les versions allemande ou anglaise de la boutique.',
+        ],
+      },
+      {
+        heading: 'Comment se déroule un projet à distance ?',
+        lead: 'Nous travaillons depuis Durgapur, en Inde. Notre journée va de 10 h à 19 h IST, soit 5 h 30 à 14 h 30 CET en hiver (6 h 30 à 15 h 30 CEST en été). Les rendez-vous sont fixés le matin, heure de Paris.',
+        bullets: [
+          '<strong>Appel de découverte (30 minutes).</strong> Nous parlons de votre activité, de vos clients et de ce que le site doit produire. L’échange se fait en anglais.',
+          '<strong>Devis fixe et planning.</strong> Vous recevez le périmètre, le prix, les délais et les étapes par écrit. La première moitié est facturée à la validation.',
+          '<strong>Design et développement.</strong> Un lien de préproduction reste ouvert et évolue chaque semaine, accompagné d’un court compte rendu écrit. Les questions se règlent par e-mail ou WhatsApp.',
+          '<strong>Mise en ligne et transfert.</strong> Nous testons sur de vrais téléphones, vérifions les formulaires et la vitesse, puis transférons nom de domaine, hébergement, code et analytics à votre nom. Vous bénéficiez d’un accompagnement de 30 jours après le lancement.',
+        ],
+        body: [
+          'Les échanges se tiennent en anglais. Les textes français sont relus avant la mise en ligne pour éviter l’effet « site traduit ».',
+        ],
+      },
+      {
+        heading: 'Pourquoi choisir un studio basé hors de France ?',
+        lead: 'Autant le dire simplement : nous n’avons pas de bureau à Paris ni à Lyon, et nous ne venons pas en réunion sur place.',
+        body: [
+          'En contrepartie, vous ne payez pas les jours d’agence d’un bureau parisien et vous échangez directement avec les personnes qui dessinent et développent votre site. Nos prix de départ sont publics, ce qui facilite la comparaison.',
+          'La contrepartie : notre présence commune se limite à la matinée, heure de Paris, et les questions juridiques ou fiscales doivent être traitées avec votre conseil local. Si des ateliers hebdomadaires en présentiel sont indispensables à votre projet, une agence locale sera plus adaptée.',
+          'Pour la plupart des PME, des indépendants et des marques en ligne, un périmètre clair et des étapes tenues comptent davantage. Découvrez nos <a href="/portfolio/websites">réalisations web</a> ou réservez un <a href="/contact">appel gratuit</a>.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Combien coûte la création d’un site web ?',
+        answer:
+          'Un site sur mesure démarre à 5 000 € et une boutique Shopify à 6 500 €. Une identité visuelle démarre à 3 500 €. Après l’appel gratuit, vous recevez un devis fixe ; paiement 50 % à la signature et 50 % à la mise en ligne, hors taxes.',
+      },
+      {
+        question: 'Combien de temps faut-il pour mettre le site en ligne ?',
+        answer:
+          'Comptez 4 à 6 semaines pour un site web, 5 à 8 semaines pour une boutique Shopify et 3 à 4 semaines pour une identité visuelle. Les projets plus importants sont découpés en étapes.',
+      },
+      {
+        question: 'Travaillez-vous avec des entreprises à Paris, Lyon ou Marseille ?',
+        answer:
+          'Oui, à distance et partout en France : Paris, Lyon, Marseille, Bordeaux, Nantes, Toulouse, Rennes et au-delà. Les rendez-vous sont fixés le matin, heure de Paris.',
+      },
+      {
+        question: 'Pouvez-vous refondre un site existant ?',
+        answer:
+          'Oui. Nous réalisons d’abord un audit court pour dire si une refonte complète ou des corrections ciblées sont plus rentables. Les redirections 301 des anciennes URL sont incluses lors d’une refonte.',
+      },
+      {
+        question: 'Gérez-vous la TVA et les mentions légales ?',
+        answer:
+          'Nous mettons en place les pages, le bandeau cookies et les réglages de la boutique. La TVA et la validation des textes juridiques relèvent de votre comptable et de votre conseil.',
+      },
+      {
+        question: 'Dans quelle langue se passent les échanges ?',
+        answer:
+          'Les appels et e-mails sont en anglais. Les textes français sont relus avant la mise en ligne.',
+      },
+    ],
+    related: [
+      { href: '/web', label: 'Développement web' },
+      { href: '/shopify', label: 'Développement Shopify' },
+      { href: '/services', label: 'Services et tarifs' },
+      { href: '/europe', label: 'Agence web pour l’Europe' },
+      { href: '/blog/web-design-agency-cost-europe-2026', label: 'Tarifs d’une agence web en Europe' },
+      { href: '/portfolio/websites', label: 'Réalisations web' },
+      { href: '/contact', label: 'Contact' },
+    ],
+    service: {
+      name: 'Création de sites web et boutiques Shopify en France',
+      description:
+        'Création de sites vitrines et de boutiques Shopify pour les entreprises en France : devis fixe dès 5 000 €, livraison en 4 à 8 semaines, facturation en EUR et appels le matin, heure de Paris.',
+      serviceType: 'Création de sites web et développement Shopify',
+      areaServed: 'France',
     },
   },
 };

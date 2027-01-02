@@ -23,6 +23,26 @@ const markets = [
     summary: 'Shopify stores for brands selling in Germany from €6,500 — German checkout, 19% VAT and the legal pages shoppers expect.',
   },
   {
+    href: '/webdesign-agentur-berlin',
+    name: 'Webdesign Agentur Berlin',
+    summary: 'German-language page for Berlin businesses — websites from €5,000, Shopify shops from €6,500, fixed euro quotes.',
+  },
+  {
+    href: '/webdesign-agentur-muenchen',
+    name: 'Webdesign Agentur München',
+    summary: 'German-language page for Munich and Oberbayern — websites from €5,000, Shopify shops from €6,500, calls in European mornings.',
+  },
+  {
+    href: '/website-laten-maken',
+    name: 'Website laten maken (Nederland)',
+    summary: 'Dutch-language page for businesses in the Netherlands — websites from €5,000, Shopify webshops from €6,500, iDEAL-ready checkout.',
+  },
+  {
+    href: '/agence-web-france',
+    name: 'Agence web France',
+    summary: 'French-language page for businesses in France — websites from €5,000, Shopify boutiques from €6,500, RGPD-aware cookie consent.',
+  },
+  {
     href: '/web-design-australia',
     name: 'Australia',
     summary: 'Fixed-price websites for Australian businesses from A$8,200, invoiced in AUD, with calls in Australian afternoons.',

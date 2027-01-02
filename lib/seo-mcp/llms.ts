@@ -72,7 +72,7 @@ const EXCLUDED_PATTERNS: RegExp[] = [
   /^\/(login|signup|admin|user|employee|manager|api)(\/|$)/,
 ];
 
-const EUROPE_PATH_RE = /(^|[\/-])(europe|uk|united-kingdom|england|germany|deutschland|netherlands|holland|ireland|france|sweden|spain|italy|switzerland|denmark|norway|finland|belgium|austria|portugal|poland)([\/-]|$)/i;
+const EUROPE_PATH_RE = /(^|[\/-])(europe|uk|united-kingdom|england|germany|deutschland|netherlands|holland|ireland|france|sweden|spain|italy|switzerland|denmark|norway|finland|belgium|austria|portugal|poland|berlin|munchen|muenchen|laten-maken|agence-web)([\/-]|$)/i;
 const SERVICES_PATH_RE = /^\/(services?|web|shopify|mobile|agents|marketing|ecommerce-marketplace|seo|ai-automation|branding)(\/|$)/i;
 const WORK_PATH_RE = /^\/work(\/|$)/i;
 const PORTFOLIO_PATH_RE = /^\/portfolio(\/|$)/i;
