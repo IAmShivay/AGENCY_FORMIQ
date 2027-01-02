@@ -3,8 +3,8 @@ import {
   CONSENT_STATUS,
   CONSENT_STORAGE_KEY,
   CONSENT_VERSION,
-  GTM_ID,
-  GTM_SCRIPT_URL,
+  GA4_MEASUREMENT_ID,
+  GA4_SCRIPT_URL,
   META_PIXEL_ID,
   META_PIXEL_SCRIPT_URL,
   OPEN_COOKIE_SETTINGS_EVENT,
@@ -21,11 +21,14 @@ type FbqFn = ((...args: unknown[]) => void) & {
   version?: string;
 };
 
+type GtagFn = (...args: unknown[]) => void;
+
 type TrackingWindow = Window & {
   fbq?: FbqFn;
   _fbq?: FbqFn;
   dataLayer?: unknown[];
-  __formiqGtmLoaded?: boolean;
+  gtag?: GtagFn;
+  __formiqGa4Loaded?: boolean;
 };
 
 const isBrowser = () => typeof window !== 'undefined';
@@ -90,18 +93,23 @@ const revokeMetaPixel = () => {
   if (typeof w.fbq === 'function') w.fbq('consent', 'revoke');
 };
 
-// Google Tag Manager is only injected after cookie consent, matching the banner's
-// "Nothing loads until you say so". GA4 tags live inside the GTM container.
-export const loadGtm = () => {
+// Google Analytics 4 is only injected after cookie consent, matching the banner's
+// "Nothing loads until you say so". GA4's enhanced measurement tracks SPA history
+// changes, so Next.js client-side navigations count as page views.
+export const loadGa4 = () => {
   if (!isBrowser()) return;
   const w = window as TrackingWindow;
+  if (w.__formiqGa4Loaded) return;
+  w.__formiqGa4Loaded = true;
   w.dataLayer = w.dataLayer || [];
-  if (w.__formiqGtmLoaded) return;
-  w.__formiqGtmLoaded = true;
-  w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+  w.gtag = function gtag() {
+    w.dataLayer!.push(arguments);
+  };
+  w.gtag('js', new Date());
+  w.gtag('config', GA4_MEASUREMENT_ID);
   const script = document.createElement('script');
   script.async = true;
-  script.src = `${GTM_SCRIPT_URL}?id=${encodeURIComponent(GTM_ID)}`;
+  script.src = `${GA4_SCRIPT_URL}?id=${encodeURIComponent(GA4_MEASUREMENT_ID)}`;
   document.head.appendChild(script);
 };
 
@@ -109,7 +117,7 @@ export const applyConsent = (status: ConsentStatus) => {
   if (!isBrowser()) return;
   if (status === CONSENT_STATUS.GRANTED) {
     loadMetaPixel();
-    loadGtm();
+    loadGa4();
   } else {
     revokeMetaPixel();
   }

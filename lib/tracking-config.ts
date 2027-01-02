@@ -2,14 +2,14 @@ export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || '280910083
 
 export const META_PIXEL_SCRIPT_URL = 'https://connect.facebook.net/en_US/fbevents.js';
 
-// Google Tag Manager container: analytics tags (GA4) are configured inside Tag Manager.
-// It loads only after cookie consent, alongside the Meta Pixel.
-export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-PDPW5DPK';
-export const GTM_SCRIPT_URL = 'https://www.googletagmanager.com/gtm.js';
+// Google Analytics 4 measurement ID. GA4 loads only after cookie consent,
+// alongside the Meta Pixel (no Tag Manager container is loaded on the site).
+export const GA4_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID || 'G-7QJXG87BFG';
+export const GA4_SCRIPT_URL = 'https://www.googletagmanager.com/gtag/js';
 
 // Bump CONSENT_VERSION whenever the set of trackers or the banner copy changes
 // materially; stored choices with an older version are ignored and the banner shows again.
-// v2: Google Tag Manager (GA4) added alongside the Meta Pixel.
+// v2: Google Analytics 4 added alongside the Meta Pixel.
 export const CONSENT_VERSION = 2;
 export const CONSENT_STORAGE_KEY = 'formiq-cookie-consent';
 

@@ -154,7 +154,7 @@ export default function PrivacyPage() {
                     <li>Provide personalized content and advertisements</li>
                   </ul>
                   <p className="text-muted-foreground leading-relaxed mt-4">
-                    Measurement tools (Meta Pixel and Google Analytics, loaded through Google Tag Manager) are only activated after you accept cookies in the cookie banner. You can change your choice at any time through the cookie settings link in the footer, or control cookies through your browser settings. Disabling cookies may affect website functionality.
+                    Measurement tools (Meta Pixel and Google Analytics 4) are only activated after you accept cookies in the cookie banner. You can change your choice at any time through the cookie settings link in the footer, or control cookies through your browser settings. Disabling cookies may affect website functionality.
                   </p>
                 </div>
               </section>
