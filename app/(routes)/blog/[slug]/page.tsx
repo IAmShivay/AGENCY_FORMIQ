@@ -4,13 +4,14 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { getBlogPost, getRelatedPosts, getBlogPosts, slugifyTaxonomy, BlogPost } from '@/lib/blog';
+import { getBlogTitleOverride, getRelatedServices } from '@/lib/blog-seo';
 import { sanitizeHtml } from '@/lib/sanitize';
 import { SEO_CONSTANTS, fitMetaDescription, fitTitleWithBrand } from '@/lib/seo';
 import StructuredData from '@/components/seo/StructuredData';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
-import { Calendar, Clock, Share2, Facebook, Twitter, Linkedin } from 'lucide-react';
+import { ArrowUpRight, Calendar, Clock, Share2, Facebook, Twitter, Linkedin } from 'lucide-react';
 import NewsletterForm from '../components/NewsletterForm';
 import SidebarNewsletterForm from '../components/SidebarNewsletterForm';
 
@@ -31,8 +32,9 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
 
   const canonicalUrl = `${SEO_CONSTANTS.SITE_URL}/blog/${post.slug}`;
 
-  // Document title fits 30–60 characters including the brand; the snippet description fits 120–160.
-  const title = fitTitleWithBrand(post.title);
+  // Document title fits 30–60 characters; legacy posts use a clean override when the full title would truncate.
+  // The snippet description fits 120–160 characters.
+  const title = getBlogTitleOverride(post.slug) ?? fitTitleWithBrand(post.title);
   const description = fitMetaDescription(post.excerpt, { pad: ' Read more on the FormiqStudio blog.' });
 
   return {
@@ -80,6 +82,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
   }
 
   const relatedPosts = await getRelatedPosts(post.slug, post.category);
+  const relatedServices = getRelatedServices(post);
   const safeContent = await sanitizeHtml(post.content);
   const postUrl = `${SEO_CONSTANTS.SITE_URL}/blog/${post.slug}`;
   const categorySlug = slugifyTaxonomy(post.category);
@@ -293,6 +296,42 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
                 <div className="prose max-w-none"
                      dangerouslySetInnerHTML={{ __html: safeContent }} />
 
+                <aside
+                  aria-labelledby="related-services-title"
+                  className="mt-10 rounded-[22px] border border-border bg-card p-6 md:p-8"
+                >
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground mb-2">
+                    Work with FormiqStudio
+                  </p>
+                  <h2
+                    id="related-services-title"
+                    className="font-display text-2xl font-semibold tracking-[-0.03em] mb-2"
+                  >
+                    Related services
+                  </h2>
+                  <p className="text-sm text-muted-foreground mb-5">
+                    The studio pages that go with this guide.
+                  </p>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {relatedServices.map((service) => (
+                      <li key={service.href}>
+                        <Link
+                          href={service.href}
+                          className="group flex h-full flex-col gap-2 rounded-2xl border border-border bg-background p-4 transition-colors hover:border-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                        >
+                          <span className="flex items-start justify-between gap-3 text-[15px] font-semibold text-foreground transition-colors group-hover:text-primary">
+                            {service.label}
+                            <ArrowUpRight
+                              className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary"
+                              aria-hidden="true"
+                            />
+                          </span>
+                          <span className="text-sm leading-relaxed text-muted-foreground">{service.description}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </aside>
 
                 <div className="mt-8 pt-6 border-t border-border">
                   <div className="flex flex-wrap gap-2">
