@@ -1,6 +1,6 @@
 # Draft — Wave 1 Europe native-language landing pages
 
-- **Status:** draft for approval — not implemented, not published.
+- **Status:** partly shipped 2027-01-02 (signed commit `013a9cc`, deployed). Live: Berlin `/webdesign-agentur-berlin`, München `/webdesign-agentur-muenchen`, Netherlands `/website-laten-maken`, France `/agence-web-france`. Held unpublished pending native proofreaders: Italy `/agenzia-web-italia`, Spain `/agencia-diseno-web-espana`.
 - **Prepared:** 2027-01-02
 - **Scope:** six native-language market landing pages:
   - Netherlands — `/website-laten-maken` (Dutch, `nl-NL`)
