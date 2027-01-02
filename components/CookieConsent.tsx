@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { getStoredConsent, loadMetaPixel, setConsent } from '@/lib/consent';
+import { applyConsent, getStoredConsent, setConsent } from '@/lib/consent';
 import {
   CONSENT_STATUS,
   OPEN_COOKIE_SETTINGS_EVENT,
@@ -29,7 +29,7 @@ export default function CookieConsent() {
   useEffect(() => {
     const stored = getStoredConsent();
     if (stored === CONSENT_STATUS.GRANTED) {
-      loadMetaPixel();
+      applyConsent(CONSENT_STATUS.GRANTED);
     } else if (stored === null) {
       setOpen(true);
     }
