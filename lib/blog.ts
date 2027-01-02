@@ -428,14 +428,13 @@ function byNewest(a: BlogPost, b: BlogPost): number {
 
 /**
  * Merge repo-local editorial posts with posts from Supabase.
- * A Supabase post wins if both share a slug, so editors can override a local article from the CMS.
+ * A repo-local post wins if both share a slug, so migrated articles are owned in code
+ * and a stale CMS row cannot overwrite them. CMS-only posts are still included.
  */
 function withLocalPosts(posts: BlogPost[]): BlogPost[] {
   const merged = new Map<string, BlogPost>();
   for (const post of posts) merged.set(post.slug, post);
-  for (const post of LOCAL_BLOG_POSTS) {
-    if (!merged.has(post.slug)) merged.set(post.slug, post);
-  }
+  for (const post of LOCAL_BLOG_POSTS) merged.set(post.slug, post);
   return Array.from(merged.values()).sort(byNewest);
 }
 
@@ -471,6 +470,10 @@ export async function getBlogPostsPaginated(page: number = 1): Promise<{ posts: 
 
 // Function to get a single blog post by slug
 export async function getBlogPost(slug: string): Promise<BlogPost | null> {
+  // Repo-local posts take precedence over Supabase for the same slug.
+  const local = LOCAL_BLOG_POSTS.find((post) => post.slug === slug);
+  if (local) return local;
+
   try {
     const { data, error } = await supabase
       .from('blog_posts')
@@ -483,7 +486,7 @@ export async function getBlogPost(slug: string): Promise<BlogPost | null> {
   } catch (error) {
     console.error('Error in getBlogPost:', error);
   }
-  return LOCAL_BLOG_POSTS.find((post) => post.slug === slug) || fallbackPosts.find((post) => post.slug === slug) || null;
+  return fallbackPosts.find((post) => post.slug === slug) || null;
 }
 
 // Function to get blog posts by category (case- and hyphen-insensitive)

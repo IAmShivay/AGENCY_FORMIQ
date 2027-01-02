@@ -21,7 +21,7 @@ export const BLOG_TITLE_OVERRIDES: Readonly<Record<string, string>> = {
   'instagram-marketing-local-businesses-10-post-ideas':
     'Instagram Marketing for Local Businesses: 10 Post Ideas',
   'google-my-business-optimization-rank-1-google-maps':
-    'Google My Business Optimization: Rank on Google Maps',
+    'Google Business Profile: How to Get Found on Google Maps',
   'facebook-ads-local-businesses-complete-guide-beginners':
     "Facebook Ads for Local Businesses: A Beginner's Guide",
 };

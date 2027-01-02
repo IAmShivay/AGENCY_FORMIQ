@@ -1,20 +1,17 @@
 import type { BlogPost } from '@/lib/blog';
+import { AUTHOR_SHIVAY as AUTHOR } from './authors';
+import { LEGACY_BLOG_POSTS } from './legacy-posts';
 
 /**
- * Repo-local editorial posts. They are merged into the blog getters in lib/blog.ts
- * (Supabase wins on slug collision) so new articles ship through code review.
+ * Repo-local editorial posts, merged into the blog getters in lib/blog.ts.
+ * Local posts win on slug collision, so articles ship and are edited through code
+ * review rather than the CMS. This includes the 15 legacy posts migrated from
+ * Supabase into content/blog/legacy-posts-*.ts.
  *
- * Rules: British English, real prices from lib/pricing.ts, question-style H2s,
- * an FAQ block that mirrors `faqs` (emitted as FAQPage JSON-LD), 5+ internal links.
+ * Rules: British or Indian English as appropriate, real prices from lib/pricing.ts,
+ * question-style H2s, an FAQ block that mirrors `faqs` (emitted as FAQPage JSON-LD),
+ * 5+ internal links.
  */
-
-const AUTHOR = {
-  id: 'studio-shivay',
-  name: 'Shivay Sharma',
-  role: 'Founder & full-stack developer',
-  avatar: '/images/default-avatar.svg',
-  bio: 'Shivay Sharma founded FormiqStudio in Durgapur, India, and leads the studio as a full-stack developer. He has designed and built websites, Shopify stores and web apps for clients in the UK, Europe, the US, the UAE and India.',
-};
 
 const UNSPLASH = (id: string) => `https://images.unsplash.com/${id}?w=800&h=450&fit=crop`;
 
@@ -24,12 +21,12 @@ const shopifyAgencyCostUkFaqs = [
   {
     question: 'Is a £2,000 Shopify store cheap or just small?',
     answer:
-      'Usually both. At that price expect a bought theme, some colour changes and a handful of products entered for you. Do not expect custom templates, conversion work, email flows or speed optimisation. It can be a sensible way to test a product, but plan for a proper build once the idea is proven.',
+      'Usually both. At that price you should expect a bought theme, some colour changes and a handful of products entered for you. You should not expect custom templates, conversion work, email flows or speed optimisation. It can be a sensible way to test a product, but budget for a proper build once you know the idea works.',
   },
   {
     question: 'Should I pay a fixed price or an hourly rate?',
     answer:
-      'Prefer a fixed price for a defined scope. It puts the risk of overrun on the studio and forces both sides to agree what is included. Hourly billing makes sense for open-ended support or small changes to an existing store.',
+      'Prefer a fixed price for a defined scope. It puts the risk of overrun on the studio and forces both sides to agree what is included. Hourly billing makes sense for open-ended support or for small changes to an existing store.',
   },
   {
     question: 'Is VAT added on top of the quote?',
@@ -44,7 +41,7 @@ const shopifyAgencyCostUkFaqs = [
   {
     question: 'Can an overseas studio build my UK store?',
     answer:
-      'Yes. The work happens in a shared Shopify store and our working day overlaps with UK mornings. What matters is whether the studio understands UK VAT, consumer law, cookie consent and how UK shoppers expect a checkout to behave. Ask to see live UK stores they have launched.',
+      'Yes. The work happens in a shared Shopify store and our working day overlaps with UK mornings. What matters is whether the studio understands UK VAT, consumer law, cookie consent and how UK shoppers expect a checkout to behave. Ask to see live UK stores they have launched, not just screenshots.',
   },
 ];
 
@@ -615,6 +612,7 @@ const geoGuideContent = `
 /* ------------------------------------------------------------------ Export */
 
 export const LOCAL_BLOG_POSTS: BlogPost[] = [
+  ...LEGACY_BLOG_POSTS,
   {
     id: 'local-shopify-agency-cost-uk-2026',
     title: 'How Much Does a Shopify Agency Cost in the UK in 2026?',
