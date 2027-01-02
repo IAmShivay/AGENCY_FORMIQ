@@ -101,7 +101,7 @@ export default function RootLayout({
               "https://twitter.com/formiqstudio",
               "https://www.facebook.com/formiqstudio",
               "https://www.instagram.com/formiqstudio_/",
-              "https://www.youtube.com/@formiqstudio"
+              "https://www.youtube.com/@formiq-studio"
             ]
           }}
         />
@@ -131,7 +131,7 @@ export default function RootLayout({
               "https://twitter.com/formiqstudio",
               "https://www.facebook.com/formiqstudio",
               "https://www.instagram.com/formiqstudio_/",
-              "https://www.youtube.com/@formiqstudio"
+              "https://www.youtube.com/@formiq-studio"
             ]
           }}
         />

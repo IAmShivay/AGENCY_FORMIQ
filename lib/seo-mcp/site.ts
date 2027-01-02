@@ -24,7 +24,7 @@ export const STUDIO = {
   sameAs: [
     'https://www.instagram.com/formiqstudio_/',
     'https://www.linkedin.com/company/formiqstudio',
-    'https://www.youtube.com/@formiqstudio',
+    'https://www.youtube.com/@formiq-studio',
     'https://www.facebook.com/formiqstudio',
   ],
   /** Markets the studio already states it works with. */

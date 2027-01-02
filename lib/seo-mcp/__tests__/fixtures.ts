@@ -23,7 +23,7 @@ const GOOD_JSONLD = {
       sameAs: [
         'https://www.linkedin.com/company/formiqstudio',
         'https://www.instagram.com/formiqstudio_/',
-        'https://www.youtube.com/@formiqstudio',
+        'https://www.youtube.com/@formiq-studio',
       ],
     },
     {

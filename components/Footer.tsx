@@ -13,7 +13,7 @@ const socialLinks = [
   { href: 'https://www.facebook.com/formiqstudio', icon: <FaFacebookF className="w-3.5 h-3.5" />, label: 'Facebook' },
   { href: 'https://www.instagram.com/formiqstudio_/', icon: <FaInstagram className="w-3.5 h-3.5" />, label: 'Instagram' },
   { href: 'https://www.linkedin.com/company/formiqstudio', icon: <FaLinkedinIn className="w-3.5 h-3.5" />, label: 'LinkedIn' },
-  { href: 'https://www.youtube.com/@formiqstudio', icon: <FaYoutube className="w-3.5 h-3.5" />, label: 'YouTube' },
+  { href: 'https://www.youtube.com/@formiq-studio', icon: <FaYoutube className="w-3.5 h-3.5" />, label: 'YouTube' },
 ];
 
 const LEGAL_COLUMN_TITLE = 'Legal';

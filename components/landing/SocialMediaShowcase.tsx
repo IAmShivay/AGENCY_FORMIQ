@@ -33,7 +33,7 @@ const platforms = [
   {
     name: 'YouTube',
     handle: '@formiqstudio',
-    href: 'https://www.youtube.com/@formiqstudio',
+    href: 'https://www.youtube.com/@formiq-studio',
     icon: <FaYoutube className="w-6 h-6" />,
     color: 'from-[#FF0000] to-[#CC0000]',
     iconColor: 'text-[#FF0000]',
